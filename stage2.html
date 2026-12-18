@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>출동! 노동감독관 — 법대로 파이터 STAGE 2</title>
+<meta name="claude:search" content="A document-inspection game for a high-school law class, in the style of Papers, Please. The player is a labor inspector at a desk: worker ID cards and timesheets arrive one by one, and the player stamps each one lawful or in violation of working-hour, rest-break and youth night-work rules, then confronts a warehouse manager in an objection-style hearing.">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 긴장감 있는 사무실 심사 게임 — 서류, 도장, 째깍째깍
+IDEA: Papers, Please 입국심사대를 노동감독관 책상으로
+PICTURE: 나무 책상 위에 놓이는 신분증·근무표, 쾅 찍히는 도장
+COLOUR/TYPE: 짙은 갈색 책상, 크림색 서류, 도장 빨강·초록; Black Han Sans + Noto Sans KR
+LAYOUT: 상단 상태줄 → 책상(서류 3장) → 도장 버튼 → 규정집 */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dd,#0d0b14);--ink:light-dark(#1a1626,#efeaf7);--y:#ffd23f;--red:#d42b2b;--grn:#1f8a4c;--paper:#fbf6e7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.ov{position:fixed!important;inset:0!important;z-index:60;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
+@media(max-width:700px){figcaption small{font-size:12.5px!important}.ln span,.tl .tk{font-size:12px!important}}.rules.one{grid-template-columns:1fr!important;max-width:560px;margin:0 auto}.rules.one .rc{animation:sldIn .35s ease}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 8px}
+.top h1{font:400 clamp(28px,5vw,44px)/1.05 "Black Han Sans",sans-serif;margin:0}
+.top p{margin:6px 0 0;font-size:15px;opacity:.8}
+.proto{display:inline-block;background:#ff4d4d;color:#fff;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:middle}
+</style>
+<header class="top"><h1>출동! 노동감독관</h1><p>법대로 파이터 STAGE 2 · 노동감독관 vs 한빛물류센터장 — 근무 기록 속 숨은 위반을 찾아 도장을 찍어라!</p></header>
+
+<style>
+.room{max-width:1100px;margin:0 auto 12px;border-radius:20px;overflow:hidden;background:linear-gradient(#3a2a1e,#24170f);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;min-height:600px;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;background:#1b120c;border-bottom:3px solid #000;font-weight:700}
+.bar .day{font:400 20px "Black Han Sans",sans-serif;color:var(--y)}
+.bar .sp{flex:1}
+.pill{background:#2e2016;border:2px solid #5b4330;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.pill b{color:var(--y)}
+#hearts{color:#ff4d4d;letter-spacing:2px}
+.ctime{position:relative;height:26px;background:#000}.ctime i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3fdc86,#ffd23f);transition:width .2s linear}
+.ctime i.low{background:#ff4d4d;animation:bl .4s steps(2) infinite}@keyframes bl{50%{opacity:.45}}
+.ctime span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 15px "Black Han Sans";color:#fff;text-shadow:1px 1px 0 #000}
+.cheat{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 16px;background:#1f2a1c;border-bottom:3px solid #000;font-weight:700;font-size:15px;color:#e6f5e0}
+.cheat b{color:#ffe14d}.cheat button{min-height:38px;border-radius:10px;border:2px solid #ffe14d;background:transparent;color:#ffe14d;font:700 14px "Noto Sans KR";padding:0 12px;cursor:pointer}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;width:100%;max-width:900px;margin:12px 0}
+.rc{background:#fffbe6;color:#1a1626;border:4px solid #000;border-radius:16px;padding:14px;box-shadow:0 6px 0 #000;text-align:center;position:relative}
+.rc .big{font:400 clamp(24px,2.8vw,30px)/1.15 "Black Han Sans",sans-serif;word-break:keep-all;color:#c01818;margin:4px 0 8px}.rc .ti{font:400 20px "Black Han Sans";color:#2747c9}
+.rr{list-style:none;margin:0;padding:0;text-align:left;font-size:16.5px;line-height:1.45}.rr li{display:flex;gap:8px;padding:5px 0;border-top:1px dashed #d8c9a3}
+.rr .ic{flex:none;width:26px;height:26px;border-radius:50%;background:#1a1626;color:#ffe14d;display:grid;place-items:center;font:700 13px "Noto Sans KR"}
+.rr b{color:#1a1626}.rr b.ng{color:#c01818}
+.idnote{background:#ffe14d;color:#111;border:3px solid #000;border-radius:10px;padding:6px 12px;font-weight:700;margin:0 0 8px!important}
+.rc.ck{cursor:pointer;font:inherit;padding-bottom:44px}.rc.ck:hover{transform:translateY(-2px)}.rc.ck:focus-visible{outline:4px solid #2747c9;outline-offset:3px}
+.rc .cktag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:400 16px "Black Han Sans";color:#c01818;white-space:nowrap}
+.rc.done{background:#eafff1;border-color:#0f6b3b}.rc.done .cktag{color:#0f6b3b;border:3px solid #0f6b3b;border-radius:8px;padding:0 10px;transform:translateX(-50%) rotate(-6deg);background:#fff;animation:st .25s ease-out}
+#bbrief:disabled{background:#777;color:#ddd;cursor:not-allowed}
+.rc.new{border-color:#ffd23f;box-shadow:0 6px 0 #000,0 0 0 4px #ffd23f}.rc.new:after{content:"NEW";position:absolute;top:-12px;right:12px;background:#ffd23f;color:#111;border:2px solid #000;border-radius:6px;padding:0 8px;font:400 14px "Black Han Sans"}
+.toastA{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;background:#d8ffe6;color:#0f6b3b;border:4px solid #000;border-radius:14px;padding:8px 20px;font:400 26px "Black Han Sans";box-shadow:0 6px 0 #000;display:none;text-align:center}
+.toastA.on{display:block;animation:pop .2s ease-out}.toastA small{display:block;font:700 15px "Noto Sans KR";color:#1a1626;max-width:520px;margin-top:4px}
+.snd{min-height:36px;border-radius:999px;border:2px solid #3fdc86;background:#14331f;color:#d6ffe6;font:700 13px "Noto Sans KR";padding:0 12px;cursor:pointer}.snd.off{border-color:#777;background:#333;color:#aaa}
+.desk{position:relative;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px;background:radial-gradient(circle at 30% 0%,rgba(255,220,140,.18),transparent 60%),repeating-linear-gradient(90deg,#6b4428 0 60px,#64401f 60px 120px)}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
+.doc{background:var(--paper);color:#1a1626;border-radius:10px;border:2px solid #2a1d14;box-shadow:0 6px 0 rgba(0,0,0,.35);padding:12px 14px;position:relative}
+.doc h3{margin:0 0 8px;font:400 18px "Black Han Sans",sans-serif;color:#5b3a1a;border-bottom:2px dashed #c9b48a;padding-bottom:4px}
+.slide{animation:slide .35s ease-out}@keyframes slide{from{transform:translateY(-30px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.idc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.face{flex:none;width:72px;height:86px;border-radius:8px;background:#cfd8ff;border:2px solid #2a1d14;position:relative;overflow:hidden}
+.face:before{content:"";position:absolute;left:18px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--skin,#ffd7b5);border:2px solid #2a1d14}
+.face:after{content:"";position:absolute;left:8px;top:50px;width:56px;height:44px;border-radius:28px 28px 0 0;background:var(--cl,#2d3c96);border:2px solid #2a1d14}
+.face2{flex:none;border:3px solid #2a1d14;border-radius:10px;overflow:hidden;line-height:0;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.idc .nm{font:400 24px "Black Han Sans",sans-serif}
+.age{font:400 34px "Black Han Sans",sans-serif;color:#c01818;line-height:1}
+.age small{font:700 14px "Noto Sans KR";color:#555}
+.teen{display:inline-block;margin-top:4px;background:#ffe14d;border:2px solid #000;border-radius:6px;padding:0 6px;font-size:12px;font-weight:900}
+.limtag{margin-top:6px;font-size:15px;font-weight:700;background:#fff0c2;border:2px solid #c9a227;border-radius:8px;padding:2px 8px;display:inline-block}.limtag b{color:#c01818}.limtag.ad{background:#e3ebff;border-color:#6f86d6}
+.box3{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:17px;font-weight:700}
+.box3 li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #c9b48a;border-radius:8px;padding:6px 10px}
+.box3 li span{font-size:22px;width:26px;text-align:center}.box3 li.ok{color:#1f8a4c}.box3 li.no{color:#c01818;border-color:#c01818}.box3 li.na{color:#9a8a6a}.box3 small{font-weight:400}
+.task{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#efe6cc;border:2px solid #2a1d14;border-radius:8px;padding:8px 12px}.task span{font-weight:700;color:#6b5a44}.task b{font:400 24px "Black Han Sans";color:#2d3c96}
+.vn{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;max-width:720px;width:100%;margin-top:12px}.vn.solo{justify-content:center}
+.vn figure{margin:0;text-align:center;transition:transform .25s,opacity .25s,filter .25s}.vn svg{width:140px;height:160px;border:4px solid #000;border-radius:16px;box-shadow:0 5px 0 #000;display:block}
+.vn figcaption{margin-top:6px;font-weight:900;font-size:14px;background:#fff;color:#1a1626;border:3px solid #000;border-radius:999px;padding:2px 10px;display:inline-block}
+.vn .me figcaption{background:#2d3c96;color:#fff}.vn .off{opacity:.45;filter:grayscale(.7);transform:scale(.88)}.vn .talk{transform:translateY(-6px)}.vn .talk svg{border-color:var(--y)}
+@media(max-width:560px){.vn svg{width:104px;height:119px}}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:16px}
+.rows dt{color:#6b5a44;font-weight:700}.rows dd{margin:0;font-weight:900}
+.yes{color:var(--grn)}.no{color:var(--red)}
+.tl{position:relative;height:46px;margin:12px 0 4px;background:#efe6cc;border:2px solid #2a1d14;border-radius:6px}
+.tl .seg{position:absolute;top:8px;height:26px;background:#2d3c96;border-radius:4px}
+.tl .brk{position:absolute;top:8px;height:26px;background:repeating-linear-gradient(45deg,#9be0b4 0 5px,#c9f0d7 5px 10px);border-radius:2px}
+.tl .ln{position:absolute;top:-6px;bottom:-6px;border-left:3px dashed #c01818}
+.tl .ln span{position:absolute;top:-18px;left:-22px;font-size:11px;font-weight:900;color:#c01818;white-space:nowrap}
+.tl .tk{position:absolute;bottom:-18px;font-size:11px;color:#6b5a44;transform:translateX(-50%)}
+.net{margin-top:20px;font:400 22px "Black Han Sans",sans-serif}
+.net b{color:#2d3c96}
+.memo{position:absolute;right:-6px;bottom:-14px;width:min(70%,220px);background:#fff27a;color:#222;border:2px solid #000;padding:6px 10px;transform:rotate(3deg);font-weight:700;font-size:14px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.memo b{display:block;font-size:12px;color:#8a5a00}
+.stamp{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-12deg);font:400 46px "Black Han Sans",sans-serif;border:6px solid currentColor;border-radius:12px;padding:0 18px;opacity:.85;pointer-events:none;animation:st .25s ease-out;background:rgba(255,255,255,.4)}
+@keyframes st{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);opacity:0}}
+.rule{background:#1f2a1c;border:2px solid #3f6b3a;color:#e6f5e0}
+.rule h3{color:#ffe14d;border-color:#3f6b3a}
+.rule ul{margin:0;padding-left:18px;font-size:15px}.rule li{margin:4px 0}.rule li.new{color:#ffe14d;font-weight:900}
+.rule .nw{display:inline-block;background:#ffe14d;color:#111;border-radius:4px;font-size:11px;padding:0 5px;margin-left:4px}
+</style>
+<div class="cab"><main class="room" id="room">
+  <div class="bar"><span class="day" id="dayl">1일 차</span><span class="pill">신뢰도 <b id="hearts">♥♥♥</b></span><span class="pill">점수 <b id="score">0</b></span><span class="pill">연속 <b id="stk">0</b></span><span class="pill">대기 줄 <b id="cnt">8명</b></span><span class="sp"></span><span class="pill" id="who">노동감독관</span><button class="snd" id="sndb" type="button">소리 ON</button></div>
+  <div class="ctime"><i id="ctb"></i><span id="ctt"></span></div>
+  <div class="cheat"><span id="cheat"></span><button type="button" id="brule">규정집 크게 보기</button><button type="button" id="bnav" style="margin-left:6px">단계 이동</button></div>
+  <div class="desk" id="desk"></div>
+
+<style>
+.ctl{padding:12px 16px 16px;background:#24170f;border-top:3px solid #000}
+.stamps{display:flex;gap:12px;flex-wrap:wrap}
+.sbtn{flex:1;min-width:150px;min-height:64px;border-radius:14px;border:4px solid #000;font:400 26px "Black Han Sans",sans-serif;cursor:pointer;box-shadow:0 6px 0 #000;color:#fff}
+.sbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.sbtn.ok{background:var(--grn)}.sbtn.ng{background:var(--red)}
+.sbtn:disabled{opacity:.4;cursor:default}.sbtn.picked{outline:4px solid #fff;outline-offset:-8px}
+.chips{display:none;margin-top:12px;gap:10px;flex-wrap:wrap;align-items:center}
+.chips.on{display:flex}
+.chips p{margin:0;width:100%;font-weight:700;color:#ffd6d6}
+.chip{min-height:48px;padding:0 16px;border-radius:12px;border:3px solid #ff8a8a;background:#3a1a1a;color:#fff;font:700 16px "Noto Sans KR";cursor:pointer}
+.chip.on{background:#ff4d4d;border-color:#fff}
+.go{min-height:48px;padding:0 20px;border-radius:12px;border:3px solid #000;background:var(--y);color:#111;font:400 20px "Black Han Sans",sans-serif;cursor:pointer;box-shadow:0 4px 0 #000}
+.fb{position:fixed;left:50%;top:50%;max-height:90vh;overflow:auto;transform:translate(-50%,-50%);width:min(92%,560px);z-index:20;border-radius:16px;border:4px solid #000;padding:16px 20px;box-shadow:0 10px 0 #000;display:none;color:#111}
+.fb.on{display:block;animation:pop .25s ease-out}@keyframes pop{from{transform:translate(-50%,-50%) scale(.8);opacity:0}}
+.fb.good{background:#d8ffe6}.fb.bad{background:#ffe1e1}
+.fb h4{margin:0 0 6px;font:400 28px "Black Han Sans",sans-serif}
+.fb p{margin:4px 0;font-size:16.5px}
+.fb button{margin-top:10px}
+</style>
+  <div class="ctl" id="ctl">
+    <div class="stamps"><button class="sbtn ok" id="bok" type="button">적법 도장</button><button class="sbtn ng" id="bng" type="button">위반 도장</button></div>
+    <div class="chips" id="chips"><p>무엇을 위반했나요? (여러 개 선택 가능)</p><span id="chipbox"></span><button class="go" id="bgo" type="button">확정</button><button class="chip" id="bback" type="button" style="border-color:#aaa;background:#333">← 다시 고르기</button></div>
+  </div>
+  <div class="fb" id="fb"></div><div class="toastA" id="ta"></div>
+
+<style>
+.ov{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(12,8,4,.94);overflow:auto}
+.ov.on{display:flex}
+.ov h2{font:400 clamp(26px,5vw,48px)/1.1 "Black Han Sans",sans-serif;color:var(--y);margin:0 0 10px;text-shadow:3px 3px 0 #000}
+.ov p{max-width:680px;margin:6px auto;font-size:17px}
+.ov .btn{margin-top:14px;min-height:52px;padding:0 28px;border-radius:12px;border:3px solid #000;background:var(--y);color:#111;font:400 22px "Black Han Sans",sans-serif;cursor:pointer;box-shadow:0 5px 0 #000}
+.ov input{font:16px "Noto Sans KR";min-height:46px;padding:0 12px;border-radius:10px;border:3px solid var(--y);text-align:center;width:min(260px,80vw)}
+.card{background:#fffbe6;color:#1a1626;border:3px solid #000;border-radius:12px;padding:12px 16px;text-align:left;max-width:640px;margin:10px auto;box-shadow:0 5px 0 #000}
+.card b{font:400 20px "Black Han Sans",sans-serif;color:#2747c9}
+.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}.card small{color:#666}
+.dlg{background:#1b120c;border:3px solid var(--y);border-radius:12px;padding:12px 16px;max-width:720px;width:100%;text-align:left;margin-top:12px}
+.dlg .w{display:inline-block;background:var(--y);color:#111;border-radius:6px;padding:0 8px;font:400 15px "Black Han Sans"}
+.dlg p{margin:6px 0 0;max-width:none}
+</style>
+  <div class="ov on ttl" id="ovTitle">
+    <div class="ttlbg" id="ttlBg" aria-hidden="true"></div>
+    <div class="siren l" aria-hidden="true"></div><div class="siren r" aria-hidden="true"></div>
+    <div class="ttlwrap">
+      <span class="stg">법대로 파이터 · STAGE 2</span>
+      <p class="big"><span class="go1">출동!</span>노동감독관</p>
+      <div class="vsrow"><figure class="tme"><div id="ttlMe"></div><figcaption>노동감독관 (나)</figcaption></figure><div class="vs">VS</div><figure class="tboss"><div id="ttlBoss"></div><figcaption>한빛물류센터장</figcaption></figure><div class="tstamp" aria-hidden="true">위반</div></div>
+      <p class="tag">연말 택배 대란, 아르바이트생들의 근무 기록이 수상하다!<br>서류 속에 숨은 위반을 찾아 <b>도장 쾅!</b></p>
+      <div class="trules"><span>⏱ 서류마다 제한 시간</span><span>♥ 틀리면 신뢰도 -1</span><span>🔎 찾은 위반 = 조사 증거</span><span>🪪 나이는 신분증으로</span></div>
+      <div class="tbtns"><button class="btn" id="bcont" type="button" hidden style="background:#3fdc86">이어서 하기 — 단계 고르기</button><button class="btn" id="bstart" type="button">근무 시작</button></div>
+    </div>
+  </div>
+  <div class="ov" id="ovStory"></div>
+  <div class="ov" id="ovDay"></div>
+  <div class="ov" id="ovBribe"></div>
+  <div class="ov" id="ovHear"></div>
+  <div class="ov" id="ovEnd" style="justify-content:flex-start"></div>
+</main></div>
+<p style="max-width:1100px;margin:0 auto;padding:0 max(4vw,14px) 28px;font-size:13px;opacity:.7">물류센터와 등장인물은 수업용 가상 설정입니다. 판정 기준은 근로기준법·최저임금법(교과서 102·103·106쪽) 범위로 단순화했습니다. 연장 근로는 '이번 주 다른 연장 근로 없음'을, 가산수당은 '상시 근로자 5명 이상 사업장'을 전제로 합니다.</p>
+
+<style>
+.hear{width:100%;max-width:820px}
+.jail{width:min(100%,420px);margin:4px auto 10px;animation:pop .4s ease-out}.jail svg{width:100%;height:auto;display:block;border:4px solid #000;border-radius:12px;box-shadow:0 6px 0 #000}.jail .tags{display:flex;justify-content:space-around;margin-top:6px;gap:6px;flex-wrap:wrap}.jail .tags span{background:#c01818;color:#fff;border:2px solid #000;border-radius:6px;padding:0 8px;font:400 15px "Black Han Sans"}
+.crewrow small{display:block;font-weight:400;font-size:11px;line-height:1.3;max-width:96px;margin:2px auto 0;opacity:.9}
+.crewrow{display:flex;gap:12px;max-width:900px;flex-wrap:wrap;justify-content:center;margin:6px 0}.crewrow figure{margin:0;text-align:center;font-weight:700;font-size:14px}.crewrow svg{width:90px;height:103px;border:3px solid #000;border-radius:10px}.crewrow span{display:inline-block;margin-top:2px;border-radius:6px;padding:0 6px;font-size:12px;border:2px solid #000}.crewrow span.t{background:#ffe14d;color:#111}.crewrow span.a{background:#9fb6ff;color:#111}
+.map{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.map span{background:#2e2016;border:2px solid #5b4330;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;color:#bba98f}
+.map span.done{background:#1f8a4c;border-color:#000;color:#fff}.map span.now{background:var(--y);color:#111;border-color:#000;animation:mpop .3s}@keyframes mpop{from{transform:scale(.7)}}
+.map i{align-self:center;color:#8a7350;font-style:normal}
+.job{background:#fffbe6;color:#1a1626;border:3px solid #000;border-radius:14px;padding:12px 16px;text-align:left;max-width:700px;width:100%;box-shadow:0 5px 0 #000}
+.job b{font:400 22px "Black Han Sans";color:#2747c9}.job ul{margin:6px 0;padding-left:20px}.job li{margin:3px 0}.job small{color:#666}
+.fix{background:#d8ffe6;color:#0f6b3b;border:3px solid #000;border-radius:12px;padding:8px 14px;margin-top:12px;font-weight:900;text-align:left}
+.fix.no{background:#ffe1e1;color:#c01818}
+.hp{height:22px;background:#2a1d14;border:3px solid #000;border-radius:8px;overflow:hidden;margin:6px 0 12px}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff4d4d,#ffa94d);transition:width .4s}
+.claim{background:#fff;color:#111;border:4px solid #000;border-radius:16px;padding:14px 18px;font-size:clamp(17px,2.4vw,22px);font-weight:900;box-shadow:0 6px 0 #000;position:relative}
+.claim:before{content:"물류센터장";position:absolute;top:-14px;left:14px;background:#c01818;color:#fff;font:400 14px "Black Han Sans";padding:1px 10px;border-radius:6px}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:16px}
+.ev{text-align:left;min-height:80px;background:var(--paper);color:#1a1626;border:3px solid #2a1d14;border-radius:12px;padding:10px 12px;cursor:pointer;font:700 15.5px/1.45 "Noto Sans KR";box-shadow:0 5px 0 #000}
+.ev b{display:block;font:400 17px "Black Han Sans";color:#5b3a1a}
+.dlg.crack{position:relative;animation:shk .4s}.dlg.crack p{text-decoration:line-through 3px #c01818;opacity:.55}
+.dlg.crack::after{content:'변명 깨짐!';position:absolute;right:12px;top:-16px;background:#c01818;color:#fff;font:400 22px "Black Han Sans";padding:2px 12px;border:3px solid #000;border-radius:8px;transform:rotate(6deg)}
+@keyframes shk{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.call{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff;color:#111;border:5px solid #000;border-radius:18px;box-shadow:0 8px 0 #000;padding:14px 20px;margin:20px 0;text-align:left}
+.call .num{font:400 clamp(54px,11vw,92px)/1 "Black Han Sans";color:#c01818;white-space:nowrap}
+.call b{font:400 clamp(22px,3.4vw,30px) "Black Han Sans";display:block}.call p{margin:4px 0 0;font-size:16px;line-height:1.5}.call .hr{display:inline-block;background:#ffe14d;border:2px solid #000;border-radius:8px;padding:1px 8px;font-weight:900}
+.fixb{display:block;width:100%;text-align:left;cursor:pointer;font:inherit}.fixb .tap{float:right;font-size:13px;opacity:.8}.fixb.read .tap{opacity:1}
+.fixp{display:none;background:#fffbe6;color:#1a1626;border:3px solid #000;border-top:0;border-radius:0 0 12px 12px;margin-top:-6px;padding:12px 14px}.fixp.on{display:block}
+.joy{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.joy figure{margin:0;text-align:center;font-weight:900;font-size:13px}.joy svg{width:88px;height:100px;border:3px solid #000;border-radius:12px}
+.joy figure.happy svg{animation:hop .6s ease-in-out 2}@keyframes hop{50%{transform:translateY(-10px)}}
+.joy .say{display:block;max-width:120px;font-weight:700;font-size:12px;background:#fff;border:2px solid #000;border-radius:10px;padding:3px 6px;margin-top:4px}
+.fixp .rl{margin-top:10px;background:#efe6cc;border-left:6px solid #2d3c96;padding:8px 10px;font-size:15px;line-height:1.55}
+.rdesk{width:100%;max-width:1000px;border-radius:14px}.rbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.tpanel{background:#fffbe6;color:#1a1626;border:3px solid #000;border-radius:14px;padding:12px 14px;max-width:720px;width:100%;text-align:left}.tpanel a{color:#2d3c96;font-weight:900}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}.tgrid button{min-height:44px;border:3px solid #000;border-radius:10px;background:#fff;font:700 15px 'Noto Sans KR';cursor:pointer}.tgrid button:hover{background:#ffe14d}
+.toastA .why{display:block;font-size:15px;line-height:1.4;margin-top:4px;text-align:left}.toastA{max-width:min(92vw,640px)}.toastA .why{font-family:'Noto Sans KR';font-weight:700;color:#1a1626}.toastA .why b{color:#c01818;font-weight:900;margin-right:4px}
+.tmod{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.tbox{position:relative;background:#fffbe6;color:#1a1626;border:4px solid #000;border-radius:16px;box-shadow:0 8px 0 #000;padding:16px 18px;width:min(760px,100%);max-height:92vh;overflow:auto;text-align:left;font-family:'Noto Sans KR',sans-serif}
+.tbox b.tt{font:400 24px "Black Han Sans",sans-serif;display:block;margin-bottom:6px}.tbox a{color:#2d3c96;font-weight:900}
+.tx{position:absolute;right:10px;top:8px;width:40px;height:40px;border:3px solid #000;border-radius:10px;background:#fff;font:900 18px sans-serif;cursor:pointer}
+.tbox input{font:700 20px 'Noto Sans KR',sans-serif;width:160px;min-height:46px;border:3px solid #000;border-radius:10px;padding:0 10px;letter-spacing:4px}
+.tbox .tb2{min-height:46px;padding:0 16px;border:3px solid #000;border-radius:10px;background:#ffe14d;font:900 16px 'Noto Sans KR',sans-serif;cursor:pointer;margin-left:6px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:8px}.tgrid button{min-height:46px;border:3px solid #000;border-radius:10px;background:#fff;color:#111;font:700 15px 'Noto Sans KR',sans-serif;cursor:pointer;margin:0;padding:0 8px;box-shadow:none}.tgrid button:hover{background:#ffe14d}.tgrid button.home{background:#2d3c96;color:#fff}
+#tfab{position:fixed;left:10px;bottom:10px;z-index:998;min-height:40px;padding:0 14px;border:3px solid #000;border-radius:999px;background:#2d3c96;color:#fff;font:900 14px 'Noto Sans KR',sans-serif;cursor:pointer;box-shadow:0 4px 0 #000}
+[hidden]{display:none!important}
+.mine{background:#fff;color:#1a1626;border:4px solid #2d3c96;border-radius:14px;padding:12px 16px;max-width:720px;width:100%;margin:12px auto 0;text-align:left;box-shadow:0 5px 0 #000;animation:pop .25s ease-out}
+.mine .w{display:inline-block;background:#2d3c96;color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}.mine p{margin:8px 0 0;font-size:clamp(17px,2.4vw,20px);line-height:1.6;font-weight:700}.mine p b{color:#c01818}
+.snl button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:6px 12px!important}.snl button small{font-weight:400;font-size:12px;opacity:.75}.snl button.lock{opacity:.4;cursor:not-allowed}
+.map{cursor:pointer}
+.objection{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:40;pointer-events:none}
+.objection.on{display:flex}
+.objection span{font:400 clamp(60px,12vw,130px) "Black Han Sans";color:#fff;background:#c01818;border:8px solid #000;padding:0 30px;transform:rotate(-8deg);box-shadow:0 12px 0 #000;animation:obj .5s ease-out}
+@keyframes obj{from{transform:rotate(-8deg) scale(3);opacity:0}}
+.res{max-width:900px;width:100%;text-align:left}
+.res h3{font:400 24px "Black Han Sans";color:var(--y);margin:18px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tile{background:#2e2016;border:2px solid #5b4330;border-radius:12px;padding:8px 12px}.tile span{display:block;font-size:14px;color:#d9c7ad}.tile b{font:400 24px "Black Han Sans"}
+.kit{background:var(--y);color:#111;border:4px solid #000;border-radius:16px;padding:14px;box-shadow:0 6px 0 #000}
+.kit .kh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.kit h3{color:#111;margin:0}
+#kitn{background:#111;color:var(--y);border-radius:8px;padding:0 12px;font:400 20px "Black Han Sans"}
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:10px}
+.kc{position:relative;text-align:left;display:flex;flex-direction:column;background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:12px 14px 12px 56px;min-height:80px;cursor:pointer;font:16px/1.45 "Noto Sans KR";box-shadow:0 4px 0 #111}
+.kc .n{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:#111;color:var(--y);display:grid;place-items:center;font:400 18px "Black Han Sans"}
+.kc b{font:400 19px/1.3 "Black Han Sans"}.kc .t{color:#c01818;font-weight:700;font-size:14px;margin-top:4px}.kc p,.kc em{display:none}
+.kc.done{background:#eafff1;border-color:#0f6b3b;padding-bottom:40px}.kc.done .t{display:none}.kc.done p{display:block;margin:6px 0 0}
+.kc.done em{display:block;position:absolute;right:10px;bottom:6px;font:400 18px "Black Han Sans";font-style:normal;color:#c01818;border:3px solid #c01818;border-radius:8px;padding:0 6px;transform:rotate(-8deg)}
+.log{width:100%;border-collapse:collapse;font-size:15px;background:#1b120c;border-radius:10px;overflow:hidden}
+.log td{padding:6px 10px;border-top:1px solid #3a2a1e;vertical-align:top}.log td:first-child{white-space:nowrap;font-weight:900}
+#again:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<style>
+/* ---- STAGE 1 「법대로 파이터」와 통일한 테마 ---- */
+.top{max-width:1040px;padding:20px max(4vw,14px) 10px}.top h1{font:400 clamp(30px,5vw,46px)/1.05 "Black Han Sans",sans-serif;letter-spacing:.5px}
+.cab{max-width:1040px;margin:0 auto 10px;padding:14px;background:linear-gradient(#2a2150,#120f22);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
+.cab .room{max-width:none;margin:0;border-radius:10px;border:3px solid #000;box-shadow:0 0 0 3px #3b2f6e}
+@media(max-width:560px){.cab{padding:8px;border-radius:16px}}
+.ov{justify-content:safe center;background:radial-gradient(circle,rgba(24,18,48,.985),rgba(6,4,14,1))}
+.bar{background:#120f22}.pill{background:#241d47;border-color:#6f61b5}.cheat{background:#1a1533;border-bottom-color:#000}.ctl{background:#1a1533}
+.dlg{background:#1a1533}.map span{background:#241d47;border-color:#6f61b5;color:#cfc8f0}
+.tile{background:#241d47;border-color:#6f61b5}.tile span{color:#cfc8f0}
+.job{max-width:420px;padding:10px 14px;border-radius:12px;font-size:clamp(13px,1.6vw,15px);line-height:1.45}
+.job b{font:400 clamp(16px,2.2vw,21px) "Black Han Sans",sans-serif;color:#2747c9}.job ul{margin:4px 0;padding-left:18px}.job em{font-style:normal;font-weight:900;color:#c01818}.job small{opacity:.7;color:inherit}
+.jobscene{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:900px;margin:6px 0}
+.spot{position:relative;text-align:center;padding:4px 30px 8px;background:radial-gradient(ellipse 60% 90% at 50% 0%,rgba(170,180,255,.5),transparent 75%)}
+.spot .p1{font:400 clamp(22px,3.4vw,32px) "Black Han Sans",sans-serif;color:var(--y);text-shadow:3px 3px 0 #000;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.spot svg{width:150px;height:171px;border:4px solid #000;border-radius:16px;box-shadow:0 6px 0 #000;display:block;margin:4px auto 0}
+.spot .you{margin-top:8px;font:400 clamp(20px,3vw,28px)/1.15 "Black Han Sans",sans-serif;color:#fff;text-shadow:3px 3px 0 #000}.spot .you span{color:var(--y)}
+@media(max-width:560px){.spot svg{width:110px;height:126px}}
+.ttl{background:radial-gradient(circle at 50% 35%,#2f2766,#0b0918 75%);overflow:hidden}
+.ttlbg{position:absolute;inset:0;opacity:.55;pointer-events:none}.ttlbg svg{width:100%;height:100%;display:block}
+.ttlwrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;max-width:820px}
+.stg{display:inline-block;background:#ff4d4d;color:#fff;border:3px solid #000;border-radius:999px;padding:2px 14px;font:400 16px "Black Han Sans",sans-serif;box-shadow:0 3px 0 #000}
+.ttl p.big{font:400 clamp(44px,9.5vw,100px)/1 "Black Han Sans",sans-serif;color:var(--y);text-shadow:4px 4px 0 #c01818,8px 8px 0 #000;margin:6px 0 4px;max-width:none;display:flex;align-items:center;gap:.15em;flex-wrap:wrap;justify-content:center}
+.ttl .go1{display:inline-block;font-size:.55em;background:#c01818;color:#fff;border:4px solid #000;border-radius:12px;padding:0 .25em;text-shadow:none;box-shadow:0 5px 0 #000;transform:rotate(-8deg);animation:wob 1.2s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-3deg) scale(1.06)}}
+.vsrow{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,40px);margin:6px 0}
+.vsrow figure{margin:0;text-align:center}.vsrow svg{width:clamp(96px,15vw,140px);height:auto;border:4px solid #000;border-radius:16px;box-shadow:0 6px 0 #000;display:block}
+.vsrow figcaption{margin-top:6px;display:inline-block;background:#fff;color:#111;border:3px solid #000;border-radius:999px;padding:1px 10px;font-weight:900;font-size:14px}
+.vsrow .tme figcaption{background:#2d3c96;color:#fff}.vsrow .tme{animation:inL .6s ease-out both}.vsrow .tboss{animation:inR .6s ease-out both}
+@keyframes inL{from{transform:translateX(-60px);opacity:0}}@keyframes inR{from{transform:translateX(60px);opacity:0}}
+.vs{font:400 clamp(40px,7vw,72px) "Black Han Sans",sans-serif;color:#ff4d4d;text-shadow:3px 3px 0 #fff,6px 6px 0 #000;animation:pop .5s .5s both}
+.tstamp{position:absolute;right:-12%;top:-10%;font:400 clamp(24px,4vw,40px) "Black Han Sans",sans-serif;color:#d42b2b;border:5px solid #d42b2b;border-radius:10px;padding:0 12px;background:rgba(255,255,255,.88);transform:rotate(14deg);animation:tst 3.2s ease-in infinite}
+@keyframes tst{0%,55%{opacity:0;transform:rotate(14deg) scale(2.4)}62%{opacity:1;transform:rotate(14deg) scale(.95)}66%,92%{opacity:1;transform:rotate(14deg) scale(1)}100%{opacity:0}}
+.ttl .tag{font-size:clamp(15px,2vw,19px);font-weight:700;margin:6px auto 2px}.ttl .tag b{color:var(--y)}
+.trules{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.trules span{background:#241d47;border:2px solid #6f61b5;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.tbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.siren{position:absolute;top:-30px;width:120px;height:120px;border-radius:50%;z-index:1;filter:blur(18px);animation:sir 1s steps(1) infinite;pointer-events:none}
+.siren.l{left:-20px;background:#ff2a2a}.siren.r{right:-20px;background:#2a5bff;animation-delay:.5s}@keyframes sir{50%{opacity:.15}}
+@media(max-width:560px){.tstamp{right:-2%;top:-18%}}
+@media (prefers-reduced-motion:reduce){.siren{animation:none;opacity:.5}}
+</style>
+<div id="tmod" class="tmod" hidden><div class="tbox"><button type="button" class="tx" id="tclose" aria-label="닫기">✕</button>
+<div id="tlock"><b class="tt">교사 모드</b><p>교사용 비밀번호를 입력하세요.</p><p><input id="tpin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button type="button" class="tb2" id="tok">확인</button></p><p id="terr" style="color:#c01818;font-weight:900"></p></div>
+<div id="tbody" hidden><b class="tt">교사 모드 — 원하는 장면으로 이동</b><p style="margin:0;font-size:14px">게임 중 언제든 왼쪽 아래 [교사] 버튼으로 이 창을 열 수 있어요. 이 창이 열려 있는 동안 게임은 멈춰요.</p><div class="tgrid"><button type="button" data-t="home" class="home">처음 화면으로</button><button type="button" data-t="story">사연·직업 카드부터</button><button type="button" data-t="d1">1일 차 규정·점검</button><button type="button" data-t="d2">2일 차 규정·점검</button><button type="button" data-t="d3">3일 차 규정·점검</button><button type="button" data-t="b1">1일 차 회유 (식사 접대)</button><button type="button" data-t="b2">2일 차 회유 (상품권)</button><button type="button" data-t="b3">3일 차 회유 (조카 취업)</button><button type="button" data-t="inj">산재 사고 장면</button><button type="button" data-t="hear">센터장 출석 조사</button><button type="button" data-t="end">시정 지시 결과·생존 키트</button></div>
+<p style="margin:10px 0 0"><a href="stage1.html">STAGE 1 「출동! 공인노무사」 열기 ↗</a> · <a href="stage3.html">STAGE 3 「출동! 탐사기자」 열기 ↗</a> · <a href="stage4.html">STAGE 4 「출동! 노동 변호사」 열기 ↗</a></p><p style="margin:10px 0 0"><button type="button" class="tb2" id="tlockb" style="margin:0;background:#fff">교사 모드 잠그기 (학생에게 넘기기 전)</button></p></div></div></div>
+<button type="button" id="tfab" hidden>교사</button>
+<div id="snav" class="tmod" hidden><div class="tbox"><button type="button" class="tx" id="snavX" aria-label="닫기">✕</button><b class="tt">단계 이동</b><p style="margin:0;font-size:14px">통과한 단계로 언제든 돌아가 다시 할 수 있어요. 아직 안 한 단계는 잠겨 있어요.</p><div class="tgrid snl" id="snavList"></div><p id="snavMsg" style="margin:10px 0 0"></p></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- sound ---------- */
+let AC=null,MASTER=null,muted=false,NB=null,bgmT=null,bstep=0,bnext=0;
+function ac(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  const c=AC.createDynamicsCompressor();c.connect(AC.destination);MASTER=AC.createGain();MASTER.gain.value=muted?0:1;MASTER.connect(c);
+  const n=AC.sampleRate;NB=AC.createBuffer(1,n,n);const a=NB.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1}
+  if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){AC=null}return AC}
+function nt(f,t,d,ty,v,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+d+.03)}
+function nz(t,d,v,fq){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;f.type='lowpass';f.frequency.value=fq||1500;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(MASTER);s.start(t,Math.random()*.5);s.stop(t+d+.03)}
+const T=()=>AC.currentTime;
+const SFX={stamp(){if(!ac())return;nz(T(),.18,.9,900);nt(90,T(),.15,'sine',.6,40)},good(){if(!ac())return;nt(784,T(),.1,'square',.12);nt(1175,T()+.08,.18,'square',.12)},bad(){if(!ac())return;nt(200,T(),.3,'sawtooth',.14,90)},
+  paper(){if(!ac())return;nz(T(),.12,.25,4000)},tick(){if(!ac())return;nt(1500,T(),.03,'square',.05)},obj(){if(!ac())return;nz(T(),.4,.9,1200);nt(330,T(),.4,'square',.18,660)},click(){if(!ac())return;nt(660,T(),.05,'square',.08)}};
+const MEL=[60,0,63,0,67,0,63,0,58,0,62,0,65,0,62,0,56,0,60,0,63,0,60,0,55,0,59,0,62,0,59,0];
+function bgm(on){if(!on){clearInterval(bgmT);bgmT=null;return}if(bgmT||!ac())return;bnext=T()+.05;bgmT=setInterval(()=>{const spb=60/112/2;while(bnext<T()+.15){const s=bstep%32,m=MEL[s];
+  if(m)nt(440*2**((m-69)/12),bnext,spb*1.6,'triangle',.07);if(s%8===0)nt(440*2**((m-24-69)/12)||110,bnext,spb*3,'square',.05);if(s%4===2)nz(bnext,.04,.08,6000);bnext+=spb;bstep++}},25)}
+function setMute(m){muted=m;if(MASTER)MASTER.gain.value=m?0:1;$('#sndb').textContent=m?'소리 OFF':'소리 ON';$('#sndb').classList.toggle('off',m);if(!m)SFX.good()}
+['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>ac(),{capture:true,passive:true}));
+$('#sndb').onclick=()=>setMute(!muted);
+
+/* ---------- rules (근로기준법 제43·50·53·54·69·70조, 최저임금법 — 교과서 102·103·106쪽) ---------- */
+const MINW=10700;
+const hm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+const dur=m=>Math.floor(m/60)+'시간'+(m%60?' '+(m%60)+'분':'');
+const won=n=>n.toLocaleString('ko-KR')+'원';
+/* ---------- 3일 차: 서류함·안전 (근로기준법 제17·64·65·66조, 시행령 별표 4) ---------- */
+const TASKS=[['상품 분류',0],['포장 작업',0],['바코드 스캔',0],['손수레로 박스 운반',0],['지게차 운전',1],['기름(유류) 통 취급',1]];
+function judge3(c){const teen=c.age<18,v=[],why=[],bad=[],W=(k,t)=>{why.push(t);bad.push([k,t])};
+  if(!c.contract){v.push('contract');W('contract','근로계약서를 쓰지 않았거나 근로자에게 한 부를 주지 않음 — 나이와 상관없이 누구나 받아야 함')}else why.push('근로계약서 작성·교부 — OK');
+  if(teen){if(!c.fam||!c.consent){v.push('docs');W('docs',`18세 미만은 가족관계증명서 + 친권자(부모) 동의서를 사업장에 갖춰야 하는데 ${!c.fam&&!c.consent?'둘 다':!c.fam?'가족관계증명서가':'부모 동의서가'} 없음`)}else why.push('18세 미만 서류(가족관계증명서·부모 동의서) — OK')}
+  else why.push('성인이라 가족관계증명서·부모 동의서는 필요 없음');
+  if(c.age<15){if(!c.permit15){v.push('permit15');W('permit15',`${c.age}세는 15세 미만이라 고용노동부 장관의 취직인허증이 있어야만 일할 수 있는데 없음`)}else why.push(`${c.age}세지만 취직인허증이 있어 일할 수 있음 — OK`)}
+  const t=TASKS[c.task];if(teen&&t[1]){v.push('danger');W('danger',`'${t[0]}'은(는) 18세 미만에게 금지된 위험 업무`)}else if(t[1])why.push(`'${t[0]}' — 성인이라 맡길 수 있음`);else why.push(`'${t[0]}' — 누구나 할 수 있는 업무`);
+  return{work:0,v,why,bad,teen}}
+function judge(c,day){if(day===3)return judge3(c);
+  const work=c.end-c.start-c.brk,teen=c.age<18,v=[],why=[],bad=[],W=(k,t)=>{why.push(t);bad.push([k,t])};
+  const lim=teen?(c.agree?480:420):(c.agree?1440:480);
+  if(work>lim){v.push('time');W('time',teen?`${c.age}세는 1일 7시간${c.agree?'(합의 시 1시간 연장 → 8시간)':''}까지인데 ${dur(work)} 일함`:`성인은 1일 8시간까지(연장은 당사자 합의 필요)인데 합의 없이 ${dur(work)} 일함`)}
+  else why.push(teen?(c.agree&&work>420?`근로 시간: ${c.age}세는 기본 7시간이지만 연장 합의가 있어 1시간 더 → 8시간까지 가능 (실제 근로 ${dur(work)}) — OK`:`근로 시간: ${c.age}세는 하루 7시간까지, 실제 근로 ${dur(work)} — OK`):(c.agree&&work>480?`근로 시간: 성인 기본 8시간이지만 연장 합의가 있어 더 일할 수 있음 (실제 근로 ${dur(work)}, 이번 주 다른 연장 근로가 없어 1주 12시간 한도 안) — OK`:`근로 시간: 성인은 하루 8시간까지, 실제 근로 ${dur(work)} — OK`));
+  const need=work>=480?60:work>=240?30:0;
+  if(c.brk<need){v.push('break');W('break',`실제 근로 ${dur(work)} → ${work>=480?'8시간 이상이라 1시간':'4시간 이상이라 30분'} 이상 쉬어야 하는데 휴게 ${c.brk}분뿐`)}else why.push(need?`휴게: 실제 근로 ${dur(work)} → ${need}분 이상 필요, ${c.brk}분 쉼 — OK`:`휴게: 실제 근로 ${dur(work)}(4시간 미만)이라 휴게 의무 없음`);
+  if(c.wage<MINW){v.push('wage');W('wage',`시급 ${won(c.wage)}은 2027년 최저임금 ${won(MINW)}보다 적음${c.wage===10320?' (작년 최저임금 그대로!)':''}`)}else why.push(`시급 ${won(c.wage)} — 최저임금 이상`);
+  if(day>=2){const night=c.end>22*60||c.start<6*60,hol=c.dayType==='주휴일';
+    if(teen&&(night||hol)){const what=night?'밤 10시 이후 야간':'휴일';if(!c.nc){v.push('nConsent');W('nConsent',`18세 미만의 ${what} 근로에는 본인 동의가 필요한데 없음`)}if(!c.permit){v.push('nPermit');W('nPermit',`18세 미만의 ${what} 근로에는 고용노동부 장관 인가가 필요한데 없음`)}if(c.nc&&c.permit)why.push(`${c.age}세지만 본인 동의 + 고용노동부 장관 인가가 둘 다 있어서 ${what} 근로 가능 — OK`)}
+    else if(!teen&&(night||hol))why.push('성인의 야간·휴일 근로 자체는 금지 대상이 아님');
+    const over=work>(teen?420:480),need=[over?'연장':'',night?'야간':'',hol?'휴일':''].filter(Boolean);
+    if(need.length&&!c.premium){v.push('premium');W('premium',`${need.join('·')} 근무가 있어 시급의 50% 이상을 더 주는 가산수당이 필요한데 미지급`)}
+    else if(need.length)why.push(`${need.join('·')} 근무 — 가산수당 지급 OK`);else if(!c.premium)why.push('연장·야간·휴일 근무가 없어 가산수당은 해당 없음 (미지급이어도 OK)')}
+  return{work,v,why,bad,teen};
+}
+const VN={time:'근로 시간 한도',break:'휴게 시간',wage:'최저임금',nConsent:'청소년 밤·휴일: 본인 동의 없음',nPermit:'청소년 밤·휴일: 장관 인가 없음',night:'청소년 야간·휴일',premium:'가산수당',contract:'근로계약서',docs:'18세 미만 서류',permit15:'취직인허증',danger:'청소년 위험 업무'};
+const ROSTER=[
+ ['민준',17,'고2 · 이번 진정을 낸 학생',{skin:'#ffd7b5',hair:'#2a1b14',style:'short',eyes:'dot',glasses:false,brow:'flat',mouth:'flat',blush:false,shirt:'#c0392b',freck:false,mole:false,wrinkle:false}],
+ ['하은',16,'고1 · 민준의 친구, 늘 웃는 얼굴',{skin:'#ffe3c8',hair:'#3b2416',style:'pony',eyes:'wide',glasses:false,brow:'up',mouth:'smile',blush:true,shirt:'#8e44ad',freck:false,mole:false,wrinkle:false}],
+ ['태오',17,'고2 · 축구화 사려고 시작',{skin:'#e0a878',hair:'#1a1a1a',style:'curly',eyes:'dot',glasses:false,brow:'flat',mouth:'smile',blush:false,shirt:'#2980b9',freck:false,mole:false,wrinkle:false}],
+ ['유나',16,'고1 · 손이 빠른 포장 에이스',{skin:'#ffd7b5',hair:'#5a3a22',style:'long',eyes:'smile',glasses:false,brow:'flat',mouth:'smile',blush:true,shirt:'#e67e22',freck:false,mole:false,wrinkle:false}],
+ ['서연',15,'고1 · 첫 아르바이트',{skin:'#f6c9a0',hair:'#2a1b14',style:'bob',eyes:'wide',glasses:true,brow:'up',mouth:'flat',blush:false,shirt:'#27ae60',freck:true,mole:false,wrinkle:false}],
+ ['도윤',14,'중학생 · 방학 아르바이트',{skin:'#ffe3c8',hair:'#3b2416',style:'short',eyes:'wide',glasses:false,brow:'up',mouth:'open',blush:true,shirt:'#f1c40f',freck:true,mole:false,wrinkle:false}],
+ ['건우',19,'대학생 · 등록금 모으는 중',{skin:'#ecb98c',hair:'#1a1a1a',style:'side',eyes:'dot',glasses:true,brow:'flat',mouth:'smile',blush:false,shirt:'#34495e',freck:false,mole:false,wrinkle:false}],
+ ['소율',22,'취업 준비하며 일함',{skin:'#ffd7b5',hair:'#7a4a2a',style:'bob',eyes:'smile',glasses:false,brow:'flat',mouth:'smile',blush:false,shirt:'#d35400',freck:false,mole:true,wrinkle:false}],
+ ['지수',23,'야간조 · 후배들을 잘 챙김',{skin:'#f6c9a0',hair:'#1a1a1a',style:'bob',eyes:'smile',glasses:true,brow:'flat',mouth:'smile',blush:false,shirt:'#16a085',freck:false,mole:true,wrinkle:false}],
+ ['재희',24,'지게차 면허 보유',{skin:'#e0a878',hair:'#2a1b14',style:'buzz',eyes:'dot',glasses:false,brow:'down',mouth:'smile',blush:false,shirt:'#7f8c8d',freck:false,mole:false,wrinkle:false}],
+ ['다인',31,'아이 둘 엄마 · 낮 근무',{skin:'#ffe3c8',hair:'#3b2416',style:'long',eyes:'dot',glasses:false,brow:'flat',mouth:'smile',blush:false,shirt:'#c2185b',freck:false,mole:false,wrinkle:false}],
+ ['현우',38,'트럭 상하차 담당',{skin:'#ecb98c',hair:'#2a1b14',style:'side',eyes:'dot',glasses:false,brow:'down',mouth:'flat',blush:false,shirt:'#6d4c41',freck:false,mole:true,wrinkle:true}],
+ ['박 반장',45,'15년 차 · 모두의 큰형님',{skin:'#ecb98c',hair:'#8a8a8a',style:'buzz',eyes:'dot',glasses:false,brow:'down',mouth:'flat',blush:false,shirt:'#2d3c96',freck:false,mole:false,wrinkle:true}]];
+const FORCE={1:{teenTime:'민준'},2:{night:'하은',prem:'지수'},3:{danger:'민준'}};let USED=new Set();
+function pick(day,kind){const f=FORCE[day]&&FORCE[day][kind];if(f&&!USED.has(f))return ROSTER.find(r=>r[0]===f);
+  const pool=ROSTER.filter(r=>(day===3||r[1]>=15)&&!USED.has(r[0])&&!Object.values(FORCE[day]||{}).includes(r[0]));return rnd(pool.length?pool:ROSTER.filter(r=>day===3||r[1]>=15))}
+const NAMES=['민준','지수','하은','도윤','서연','태오','유나','건우','소율','재희','현우','다인'];
+const SKIN=['#ffd7b5','#f0c39a','#e8b48a','#ffe0c4'];const CL=['#2d3c96','#1f8a4c','#c0392b','#8e44ad','#d35400','#16a085'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const same=(a,b)=>[...a].sort().join()===[...b].sort().join();
+const KIND={
+  legal:(c,r)=>!r.v.length,teenTime:(c,r)=>same(r.v,['time'])&&r.teen,adultTime:(c,r)=>same(r.v,['time'])&&!r.teen,
+  break:(c,r)=>same(r.v,['break']),prem:(c,r)=>same(r.v,['premium'])&&!r.teen,wage:(c,r)=>same(r.v,['wage']),night:(c,r)=>same(r.v,['nPermit'])&&c.nc,nightC:(c,r)=>r.v.includes('nConsent')&&r.v.every(k=>k==='nConsent'||k==='nPermit'),combo:(c,r)=>r.v.length>=2,
+  trap:(c,r)=>!r.v.length&&((r.teen&&c.permit&&c.nc&&(c.end>22*60||c.dayType==='주휴일'))||(r.teen&&c.agree&&r.work===480)||(!r.teen&&c.agree&&r.work>480)||(!r.teen&&(c.end>22*60||c.dayType==='주휴일'))||(c.premium===false&&r.work<=420&&c.end<=22*60&&c.dayType==='평일'))};
+/* 사람마다 다른 얼굴 (SVG) */
+const HAIRC=['#2a1b14','#3b2416','#1a1a1a','#5a3a22','#7a4a2a'],SKINS=['#ffd7b5','#f6c9a0','#ecb98c','#ffe3c8','#e0a878'];
+function mkFace(age){const r=rnd;return{skin:r(SKINS),hair:age>=45?r(['#8a8a8a','#a9a9a9','#5a5a5a']):r(HAIRC),style:r(age<18?['short','bob','pony','curly','side','long']:['short','side','bob','buzz','long','curly']),
+  eyes:r(['dot','dot','smile','wide']),glasses:Math.random()<.25,brow:r(['flat','up','down']),mouth:r(['smile','flat','open','smirk']),blush:Math.random()<.4,shirt:r(CL),freck:Math.random()<.2,mole:Math.random()<.15,wrinkle:age>=40}}
+function faceSVG(f){
+  const o='#2a1d14',S=f.skin,H=f.hair;let h='';
+  const back={long:`<path d="M24 60 Q20 120 34 140 L106 140 Q120 120 116 60 Z" fill="${H}" stroke="${o}" stroke-width="3"/>`,bob:`<path d="M26 58 Q22 100 34 108 L106 108 Q118 100 114 58 Z" fill="${H}" stroke="${o}" stroke-width="3"/>`,pony:`<ellipse cx="114" cy="74" rx="12" ry="26" fill="${H}" stroke="${o}" stroke-width="3"/>`}[f.style]||'';
+  h+=`<rect width="140" height="160" fill="#d9e4ff"/>`+back;
+  h+=`<path d="M30 160 Q30 122 70 118 Q110 122 110 160 Z" fill="${f.shirt}" stroke="${o}" stroke-width="3"/><path d="M58 120 L70 134 L82 120" fill="#fff" stroke="${o}" stroke-width="2.5"/>`;
+  h+=`<rect x="60" y="100" width="20" height="22" fill="${S}" stroke="${o}" stroke-width="3"/>`;
+  h+=`<ellipse cx="70" cy="70" rx="38" ry="42" fill="${S}" stroke="${o}" stroke-width="3"/>`;
+  h+=`<ellipse cx="32" cy="74" rx="6" ry="9" fill="${S}" stroke="${o}" stroke-width="3"/><ellipse cx="108" cy="74" rx="6" ry="9" fill="${S}" stroke="${o}" stroke-width="3"/>`;
+  const top={short:`<path d="M32 62 Q30 24 70 24 Q110 24 108 62 Q96 42 70 44 Q46 42 32 62 Z"/>`,side:`<path d="M32 66 Q28 22 72 24 Q112 26 108 60 Q86 38 50 50 Q40 54 32 66 Z"/>`,
+    bob:`<path d="M30 70 Q26 22 70 22 Q114 22 110 70 Q104 46 70 42 Q38 46 30 70 Z"/>`,pony:`<path d="M32 62 Q30 24 70 24 Q110 24 108 62 Q100 40 70 38 Q42 40 32 62 Z"/>`,
+    long:`<path d="M30 72 Q24 20 70 20 Q116 20 110 72 Q102 44 70 40 Q38 44 30 72 Z"/>`,buzz:`<path d="M34 56 Q34 28 70 28 Q106 28 106 56 Q90 40 70 40 Q50 40 34 56 Z" opacity=".85"/>`,
+    slick:`<path d="M30 64 Q26 18 70 20 Q114 18 110 64 Q106 34 70 32 Q36 34 30 64 Z"/><path d="M52 26 Q70 22 92 28" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>`,
+    curly:`<g>${[36,48,60,72,84,96,104].map((x,i)=>`<circle cx="${x}" cy="${i%2?34:40}" r="12"/>`).join('')}<circle cx="32" cy="56" r="10"/><circle cx="108" cy="56" r="10"/></g>`}[f.style];
+  h+=`<g fill="${H}" stroke="${o}" stroke-width="3">${top}</g>`;
+  if(f.wrinkle)h+=`<path d="M50 50 Q70 46 90 50" stroke="${o}" stroke-width="1.5" fill="none" opacity=".5"/>`;
+  const by=f.brow==='up'?-3:f.brow==='down'?3:0;
+  if(f.brow==='evil')h+=`<path d="M42 52 L63 62" stroke="${o}" stroke-width="5" stroke-linecap="round"/><path d="M98 52 L77 62" stroke="${o}" stroke-width="5" stroke-linecap="round"/>`;
+  else h+=`<path d="M46 ${58+by} L60 ${56}" stroke="${o}" stroke-width="3.5" stroke-linecap="round"/><path d="M94 ${58+by} L80 ${56}" stroke="${o}" stroke-width="3.5" stroke-linecap="round"/>`;
+  if(f.eyes==='smile')h+=`<path d="M48 70 Q54 64 60 70 M80 70 Q86 64 92 70" stroke="${o}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  else if(f.eyes==='narrow')h+=`<circle cx="55" cy="72" r="3.5" fill="${o}"/><circle cx="85" cy="72" r="3.5" fill="${o}"/><path d="M45 68 L64 71 M95 68 L76 71" stroke="${o}" stroke-width="3.5" stroke-linecap="round"/>`;
+  else if(f.eyes==='wide')h+=`<circle cx="54" cy="70" r="7" fill="#fff" stroke="${o}" stroke-width="2.5"/><circle cx="86" cy="70" r="7" fill="#fff" stroke="${o}" stroke-width="2.5"/><circle cx="55" cy="71" r="3.5" fill="${o}"/><circle cx="87" cy="71" r="3.5" fill="${o}"/>`;
+  else h+=`<circle cx="54" cy="70" r="4.5" fill="${o}"/><circle cx="86" cy="70" r="4.5" fill="${o}"/>`;
+  if(f.glasses)h+=`<g fill="none" stroke="${o}" stroke-width="3"><circle cx="54" cy="70" r="12"/><circle cx="86" cy="70" r="12"/><path d="M66 70 L74 70"/></g>`;
+  if(f.beard)h+=`<path d="M34 84 Q38 116 70 114 Q102 116 106 84 Q96 102 70 104 Q44 102 34 84Z" fill="${H}" stroke="${o}" stroke-width="2.5"/>`;
+  h+=`<path d="M70 76 Q66 86 72 88" stroke="${o}" stroke-width="2.5" fill="none"/>`;
+  h+={smile:`<path d="M56 96 Q70 108 84 96" stroke="${o}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,flat:`<path d="M60 99 L80 99" stroke="${o}" stroke-width="3.5" stroke-linecap="round"/>`,
+    open:`<ellipse cx="70" cy="99" rx="8" ry="6" fill="#7a2020" stroke="${o}" stroke-width="2.5"/>`,smirk:`<path d="M58 99 Q72 104 84 94" stroke="${o}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,grin:`<path d="M52 96 Q72 108 90 90 Q72 100 52 96 Z" fill="#fff" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><rect x="74" y="96" width="6" height="5" fill="#f2c230" stroke="${o}" stroke-width="1.5"/>`}[f.mouth];
+  if(f.stache)h+=`<path d="M50 90 Q60 82 70 88 Q80 82 90 90 Q80 94 70 91 Q60 94 50 90 Z" fill="${H}" stroke="${o}" stroke-width="2.5"/>`;
+  if(f.blush)h+=`<ellipse cx="46" cy="86" rx="7" ry="4" fill="#ff9a9a" opacity=".6"/><ellipse cx="94" cy="86" rx="7" ry="4" fill="#ff9a9a" opacity=".6"/>`;
+  if(f.freck)h+=`<g fill="#a0603a">${[[48,82],[52,86],[88,82],[92,86]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.6"/>`).join('')}</g>`;
+  if(f.mole)h+=`<circle cx="90" cy="96" r="2" fill="${o}"/>`;
+  return `<svg viewBox="0 0 140 160" width="120" height="137" aria-hidden="true">${h}</svg>`}
+const KIND3={legal:(c,r)=>!r.v.length,contract:(c,r)=>same(r.v,['contract']),docs:(c,r)=>same(r.v,['docs']),permit15:(c,r)=>same(r.v,['permit15']),danger:(c,r)=>same(r.v,['danger']),
+  combo:(c,r)=>r.v.length>=2,trap:(c,r)=>!r.v.length&&(c.age<15||(!r.teen&&TASKS[c.task][1]))};
+function gen3(kind){for(let k=0;k<6000;k++){const P=pick(3,kind),age=P[1],teen=age<18;
+    const c={name:P[0],age,contract:Math.random()<.75,fam:!teen||Math.random()<.75,consent:!teen||Math.random()<.75,permit15:age<15&&Math.random()<.6,task:Math.floor(Math.random()*TASKS.length),start:0,end:0,brk:0,wage:MINW};
+    const r=judge3(c);if(!KIND3[kind](c,r))continue;
+    if(teen&&TASKS[c.task][1]&&Math.random()<.6)c.memo=['센터장 메모','금방 배우던데요? 본인도 해 보고 싶대요~'];
+    else if(age<15&&!c.permit15&&Math.random()<.6)c.memo=['센터장 메모','키도 크고 성실해서 그냥 썼어요. 서류는 뭐…'];
+    else if(!c.contract&&Math.random()<.5)c.memo=['센터장 메모','계약은 말로 다 했어요. 종이가 뭐가 중요해요?'];
+    if(kind==='danger'&&P[0]==='민준'){c.task=4;c.memo=['센터장 메모','금방 배우던데요? 본인도 해 보고 싶대요~']}
+    if(!KIND3[kind](c,judge3(c)))continue;USED.add(P[0]);c.kind=kind;c.face=P[3];return c}return gen3('legal')}
+function gen(day,kind){if(day===3)return gen3(kind);
+  for(let k=0;k<4000;k++){
+    const P=pick(day,kind),age=P[1],teen=age<18;
+    const st=rnd(day===1?[9,10,12,13,14]:[9,10,13,14,15,16,17])*60+rnd([0,0,30]);
+    const gross=rnd([300,330,360,420,450,480,510,540,600]);
+    const brk=rnd([0,30,30,60,60]),wage=Math.random()<.22?rnd([9500,10000,10320]):rnd([10700,10700,11000,11500,12000]);
+    const agree=Math.random()<.3,dayType=day>=2&&Math.random()<.2?'주휴일':'평일',permit=day>=2&&teen&&Math.random()<.45,nc=day>=2&&teen&&Math.random()<.6,premium=day>=2?Math.random()<.6:true;
+    const c={name:P[0],age,start:st,end:st+gross,brk,wage,agree,dayType,permit,nc,premium,skin:rnd(SKIN),cl:rnd(CL)};
+    if(gross-brk<=0||c.end>26*60)continue;if(day===1&&c.end>22*60)continue;if(!teen&&agree&&gross-brk>600)continue;
+    const r=judge(c,day);if(!KIND[kind](c,r))continue;
+    if(teen&&Math.random()<.35)c.memo=['센터장 메모','얘 사실 18살이에요~ 성인처럼 써도 돼요!'];
+    if(day>=2&&teen&&(!c.permit||!c.nc)&&(c.end>22*60||dayType==='주휴일')&&Math.random()<.6)c.memo=['센터장 메모','본인이 원했어요! 인가는 나중에 받을게요~'];
+    if(c.wage===10320&&Math.random()<.6)c.memo=['센터장 메모','최저임금 맞춰서 준 거예요~ (작년 기준)'];
+    USED.add(P[0]);c.kind=kind;c.face=P[3];return c}
+  return gen(day,'legal');
+}
+const PLAN={1:['teenTime','adultTime','break','wage','combo','trap'],2:['night','nightC','prem','combo','teenTime','break','trap'],3:['contract','docs','permit15','danger','trap']};
+const LIM={1:20,2:16,3:18};const lim=d=>LIM[d]+((S&&S.extra&&S.extra[d])||0);
+const RULES=[
+  {d:1,ti:'성인 (18세 이상)',big:'하루 최대 8시간',rows:[['✔','8시간까지는 그냥 일해도 돼요'],['!','8시간을 넘기려면 본인과 회사의 <b>연장 근로 합의</b>가 있어야 해요'],['!','합의해도 연장은 <b>1주 12시간까지</b> (1주 최대 52시간). 하루 상한은 법에 따로 없어요'],['예','9시간 근무 + 합의 없음 → <b class="ng">위반</b>']]},
+  {d:1,ti:'18세 미만 (15·16·17세)',big:'하루 최대 7시간',rows:[['✔','7시간까지는 그냥 일해도 돼요'],['!','합의해도 <b>하루 1시간</b>만 더 → 최대 8시간'],['예','16세·17세 모두 똑같이 7시간! 8시간 근무 + 합의 없음 → <b class="ng">위반</b>']]},
+  {d:1,ti:'휴게 시간',big:'근무 중간에 쉬기',rows:[['⏱','<b>실제로 일한 시간</b>(쉬는 시간 빼고)이 <b>4시간 이상</b>이면 → 쉬는 시간 <b>30분 이상</b>'],['⏱','<b>실제로 일한 시간</b>이 <b>8시간 이상</b>이면 → 쉬는 시간 <b>1시간 이상</b>'],['예','실제 근로 5시간 → 30분 쉬면 OK · 실제 근로 9시간 → 30분만 쉬면 <b class="ng">위반</b>'],['✖','퇴근할 때 몰아서 주는 건 안 돼요']]},
+  {d:1,ti:'최저임금 (2027년)',big:'시급 10,700원 이상',rows:[['✔','10,700원 이상이면 OK'],['✖','10,320원(작년 최저임금) → <b class="ng">위반</b>'],['✖','1만 원도 10,700원보다 적으니 <b class="ng">위반</b>']]},
+  {d:2,ti:'18세 이상 — 연장·밤·휴일',big:'가산수당 50% 이상',rows:[['✔','성인은 밤 10시 이후·주휴일에도 일할 수 있어요'],['!','대신 <b>연장·야간(밤 10시~아침 6시)·휴일</b> 근무엔 시급의 <b>50% 이상</b>을 더 줘야 해요'],['예','시급 10,700원 → 그 시간엔 <b>16,050원</b> 이상'],['!','18세 미만이 인가를 받아 밤·휴일에 일할 때도 똑같이 가산']]},
+  {d:3,ti:'근로계약서 (누구나)',big:'쓰고, 한 부 주기',rows:[['!','청소년이든 성인이든 <b>근로계약서</b>를 써서 근로자에게 <b>한 부</b> 줘야 해요'],['✖','"계약은 말로 했잖아" → <b class="ng">위반</b>']]},
+  {d:3,ti:'18세 미만 서류',big:'증명서 + 부모 동의서',rows:[['!','<b>가족관계증명서</b>(나이 증명)와 <b>친권자(부모) 동의서</b>를 사업장에 갖춰야 해요'],['✖','둘 중 하나라도 없으면 <b class="ng">위반</b> (500만 원 이하 과태료)'],['✔','성인은 필요 없어요']]},
+  {d:3,ti:'15세 미만',big:'취직인허증 필수',rows:[['✖','15세 미만은 원칙적으로 일할 수 없어요 (15세 이상이어도 <b>중학생</b>이면 마찬가지)'],['!','고용노동부 장관이 내준 <b>취직인허증</b>이 있으면 예외로 가능'],['예','14세 + 취직인허증 있음 → 적법 / 없음 → <b class="ng">위반</b>']]},
+  {d:3,ti:'18세 미만 위험 업무',big:'지게차·기름 취급 X',rows:[['✖','<b>지게차 운전</b> — 18세 미만은 조종 면허를 받을 수 없는 운전 업무'],['✖','<b>기름(유류) 취급</b> 업무 (주유는 예외)'],['✔','분류·포장·바코드 스캔·손수레 운반은 OK'],['✔','성인은 지게차·기름 취급 업무를 맡을 수 있어요']]},
+  {d:2,ti:'18세 미만 — 밤·휴일',big:'밤 10시~아침 6시 금지',rows:[['?','<b>주휴일</b> = 일주일에 하루씩 꼭 쉬도록 정해 둔 날. 주 15시간 이상 일하면 쉬어도 임금이 나와요 (STAGE 1의 주휴수당이 바로 이날 임금!)'],['✖','밤 10시 이후, 아침 6시 이전에 일하면 안 돼요'],['✖','<b>주휴일</b>에 일하는 것도 안 돼요 '],['!','예외: <b>본인 동의 + 고용노동부 장관 인가</b> 둘 다 있으면 가능'],['?','위반이면 <b>무엇이 빠졌는지</b> 골라요: 본인 동의 없음 / 장관 인가 없음 (둘 다일 수도)']]}];
+const cheatLine=d=>d===3?'계약서: <b>누구나</b> 한 부 · 18세 미만: <b>가족관계증명서 + 부모 동의서</b> · 15세 미만: <b>취직인허증</b> · 18세 미만: <b>지게차·기름 취급 X</b>':'하루: 성인 <b>8시간</b>, 18세 미만 <b>7시간</b> · 휴게: 실제 근로 <b>4시간 이상 → 30분</b>, <b>8시간 이상 → 1시간</b> · 시급 <b>10,700원</b> 이상'+(d>=2?' · 18세 미만 <b>밤 10시~아침 6시·주휴일 근무 금지</b> · 연장·야간·주휴일 근무는 <b>가산수당 50%↑</b>':'');
+function rulesHTML(d,mark,check){return '<div class="rules">'+RULES.map((r,i)=>[r,i]).filter(([r])=>d===3?r.d===3:r.d<=d).map(([r,i])=>{const done=check&&S.rc&&S.rc.has(i);const tag=check?'button':'div';return `<${tag} ${check?`type="button" data-ri="${i}"`:''} class="rc ${mark&&r.d===d&&d===2?'new':''} ${check?'ck':''} ${done?'done':''}"><div class="ti">${r.ti}</div><div class="big">${r.big}</div><ul class="rr">${r.rows.map(x=>`<li><span class="ic">${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${check?'<span class="cktag">'+(done?'확인 ✓':'읽고 누르기 ▶')+'</span>':''}</${tag}>`}).join('')+'</div><p class="idnote">나이는 <b>신분증</b>으로만 판단해요. 센터장 메모는 판정 근거가 아니에요!</p>'}
+function brief(d,after){S.pause=true;S.rc=S.rc||new Set();$('#ovDay').style.justifyContent='flex-start';
+  const need=RULES.map((r,i)=>i).filter(i=>d===3?RULES[i].d===3:RULES[i].d<=d);const fresh=need.filter(i=>!S.rc.has(i));const list=fresh.length?fresh:need;let k=0;
+  const card=(r,i)=>`<div class="rules one"><div class="rc ${S.rc.has(i)?'done':''}"><div class="ti">${r.ti}</div><div class="big">${r.big}</div><ul class="rr">${r.rows.map(x=>`<li><span class="ic">${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul></div></div>`;
+  const draw=()=>{const i=list[k],r=RULES[i];S.rc.add(i);
+   $('#ovDay').innerHTML=mapHTML(d)+`<h2>${d}일 차 점검 전 — 규정집 확인</h2>${k===0?`<p><b style="color:#ffe14d">${d===3?'오늘은 근무 시간이 아니라 서류함과 맡은 업무를 봐요. 계산은 없어요!':(fresh.length<need.length?'오늘 새로 쓰는 규정만 하나씩 볼게요. 어제 본 규정은 점검 중 [규정집 크게 보기]로 다시 볼 수 있어요.':'청소년(18세 미만)과 성인은 규칙이 달라요. 규정을 하나씩 확인해요.')}</b></p>`:''}
+    <div class="sdots">${list.map((x,j)=>`<i class="${j<k?'ok':j===k?'cur':''}"></i>`).join('')}<span>${fresh.length?'새 규정':'규정'} ${k+1} / ${list.length}</span></div>${card(r,i)}
+    ${k===list.length-1?'<p class="idnote">나이는 <b>신분증</b>으로만 판단해요. 센터장 메모는 판정 근거가 아니에요!</p>':''}
+    <div class="snav">${k>0?'<button class="btn ghost" id="bbprev" type="button">◀ 이전</button>':''}<button class="btn" id="bbrief" type="button">${k<list.length-1?'다음 규정 ▶':`모두 확인! ${d}일 차 점검 시작`}</button></div>`;
+   show('#ovDay');$('#ovDay').scrollTop=0;SFX.good();
+   const pv=$('#bbprev');if(pv)pv.onclick=()=>{k--;draw()};
+   $('#bbrief').onclick=()=>{if(k<list.length-1){k++;draw();return}need.forEach(x=>S.rc.add(x));$('#ovDay').style.justifyContent='';SFX.good();show(null);S.pause=false;after()}};
+  draw()}
+
+/* ---------- state ---------- */
+const PFRESH=()=>({max:-1,evDay:{},stat:{},bd:{},cleanDay:{},injuryOk:0,fixes:null,hfail:0,hmiss:0,missed:{},hearScore:0,best:0});
+let P=PFRESH();try{const x=JSON.parse(localStorage.getItem('bdf_s2')||'null');if(x&&typeof x.max==='number')P={...PFRESH(),...x}}catch(e){}
+function psave(){if(P.temp)return;try{localStorage.setItem('bdf_s2',JSON.stringify(P))}catch(e){}}
+const evMerge=skip=>{const o={};for(const d in P.evDay){if(+d===skip)continue;for(const k in P.evDay[d])o[k]=(o[k]||0)+P.evDay[d][k]}return o};
+const evDiff=(a,b)=>{const o={};for(const k in a){const v=(a[k]||0)-(b[k]||0);if(v>0)o[k]=v}return o};
+const statSum=(skip,f)=>Object.entries(P.stat).filter(([d])=>+d!==skip).reduce((a,[,v])=>a+(v[f]||0),0);
+const missedAll=skip=>Object.entries(P.missed).filter(([d])=>+d!==skip).flatMap(([,v])=>v);
+let S,PN='';try{PN=localStorage.getItem('bdf_name')||''}catch(e){}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function newDay(d){USED=new Set();S.ev=evMerge(d);S.evStart={...S.ev};S.bd=P.bd;S.clean=Object.keys(P.cleanDay).length;S.right=statSum(d,'r');S.wrong=statSum(d,'w');S.score=statSum(d,'sc');S.missed=missedAll(d);S.base={r:S.right,w:S.wrong,sc:S.score};if(P.cleanDay[d])S.score+=300;P.max=Math.max(P.max,d);psave();if(d===3){S.injury=0;S.injuryOk=0}S.day=d;S.cases=PLAN[d].slice().sort(()=>Math.random()-.5).map(k=>gen(d,k));S.i=0;S.sel=new Set();S.dayRight=0;S.hearts=3;S.ct=lim(d)}
+function show(id){['#ovTitle','#ovStory','#ovDay','#ovBribe','#ovHear','#ovEnd'].forEach(o=>$(o).classList.toggle('on',o===id))}
+function bar(){$('#dayl').textContent=S.day+'일 차';$('#cnt').textContent=(S.cases.length-S.i)+'명';$('#score').textContent=S.score.toLocaleString();$('#stk').textContent=S.streak;
+  $('#hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);$('#who').textContent=(PN?PN+' ':'')+'노동감독관';
+  const LL=lim(S.day),p=Math.max(0,S.ct/LL*100);$('#ctb').style.width=p+'%';$('#ctb').classList.toggle('low',S.ct<=5);$('#ctt').textContent=S.lock?'':'판정 남은 시간 '+Math.ceil(S.ct)+'초 · 빨리 맞힐수록 보너스'}
+
+function tl(c){const a=6*60,b=26*60,p=m=>((m-a)/(b-a)*100).toFixed(2)+'%';const mid=c.start+Math.floor((c.end-c.start-c.brk)/2);
+  let h=`<div class="seg" style="left:${p(c.start)};width:calc(${p(c.end)} - ${p(c.start)})"></div>`;if(c.brk)h+=`<div class="brk" style="left:${p(mid)};width:calc(${p(mid+c.brk)} - ${p(mid)})"></div>`;
+  h+=`<div class="ln" style="left:${p(22*60)}"><span>밤 10시</span></div>`;[6,10,14,18,22].forEach(x=>h+=`<span class="tk" style="left:${p(x*60)}">${x}시</span>`);return h}
+function renderCase(){
+  const c=S.cases[S.i],day=S.day,work=c.end-c.start-c.brk;
+  if(day===3){const teen=c.age<18,ck=(ok,label,na)=>`<li class="${na?'na':ok?'ok':'no'}"><span>${na?'—':ok?'☑':'☐'}</span>${label}${na?' <small>(해당 없음)</small>':ok?'':' <b>없음</b>'}</li>`;
+    $('#desk').innerHTML=`
+    <section class="doc slide" id="d1"><h3>신분증</h3><div class="idc"><div class="face2">${faceSVG(c.face)}</div><div><div class="nm">${c.name}</div><div class="age">${c.age}세 <small>(만 나이)</small></div>${c.age<15?'<span class="teen" style="background:#ff8a8a">15세 미만</span>':teen?'<span class="teen">18세 미만</span>':'<div class="limtag ad">성인</div>'}</div></div></section>
+    <section class="doc slide" id="d2" style="animation-delay:.08s"><h3>서류함 · 업무 배치표</h3>
+      <ul class="box3">${ck(c.contract,'근로계약서 (작성·교부)')}${ck(c.fam,'가족관계증명서 (나이 증명)',!teen)}${ck(c.consent,'친권자(부모) 동의서',!teen)}${ck(c.permit15,'취직인허증 (15세 미만)',c.age>=15)}</ul>
+      <div class="task"><span>오늘 맡은 업무</span><b>${TASKS[c.task][0]}</b></div>
+      ${c.memo?`<div class="memo"><b>${c.memo[0]}</b>${c.memo[1]}</div>`:''}</section>`;
+    $('#cheat').innerHTML=cheatLine(3);$('#chips').classList.remove('on');S.sel.clear();$('#bok').disabled=$('#bng').disabled=false;S.ct=lim(3);S.lock=false;bar();SFX.paper();return}
+  $('#desk').innerHTML=`
+  <section class="doc slide" id="d1"><h3>신분증</h3><div class="idc"><div class="face2">${faceSVG(c.face)}</div><div><div class="nm">${c.name}</div><div class="age">${c.age}세 <small>(만 나이)</small></div>${c.age<18?`<span class="teen">18세 미만</span><div class="limtag">하루 <b>7시간</b>까지${day>=2?' · 밤 10시 이후 X':''}</div>`:'<div class="limtag ad">성인 · 하루 <b>8시간</b>까지</div>'}</div></div></section>
+  <section class="doc slide" id="d2" style="animation-delay:.08s"><h3>근무 기록표 · 한빛물류센터 (2027년)</h3>
+    <dl class="rows"><dt>일한 날</dt><dd class="${c.dayType==='주휴일'?'no':''}">${c.dayType==='주휴일'?'주휴일 <small style="font-weight:700;color:#6b5a44">(일주일에 하루 쉬기로 정해 둔 날)</small>':'평일 <small style="font-weight:400;color:#6b5a44">(원래 일하는 날)</small>'}</dd><dt>출근 → 퇴근</dt><dd>${hm(c.start)} → ${hm(c.end)}${c.end>=24*60?' (다음 날)':''}</dd><dt>휴게</dt><dd>${c.brk}분 <small style="font-weight:400">(근무 도중)</small></dd>
+    <dt>시급</dt><dd>${won(c.wage)}</dd><dt>연장 근로 합의</dt><dd class="${c.agree?'yes':'no'}">${c.agree?'있음':'없음'}</dd>${day>=2?`<dt>가산수당<br>(연장·야간·휴일 50%↑)</dt><dd class="${c.premium?'yes':'no'}">${c.premium?'지급':'미지급'}</dd>`:''}${day>=2&&c.age<18?`<dt>18세 미만 밤·휴일<br>본인 동의</dt><dd class="${c.nc?'yes':'no'}">${c.nc?'있음':'없음'}</dd><dt>18세 미만 밤·휴일<br>장관 인가</dt><dd class="${c.permit?'yes':'no'}">${c.permit?'있음':'없음'}</dd>`:''}</dl>
+    <div class="tl">${tl(c)}</div><div class="net">실제 근로 시간 <b>${dur(work)}</b> <small style="font:400 13px 'Noto Sans KR'">(휴게 제외)</small></div>
+    ${c.memo?`<div class="memo"><b>${c.memo[0]}</b>${c.memo[1]}</div>`:''}</section>
+  `;$('#cheat').innerHTML=cheatLine(day);
+  $('#chips').classList.remove('on');S.sel.clear();$('#bok').disabled=$('#bng').disabled=false;S.ct=lim(day);S.lock=false;bar();SFX.paper();
+}
+function chipsFor(day){const ks=day===3?['contract','docs','permit15','danger']:day>=2?['time','break','wage','nConsent','nPermit','premium']:['time','break','wage'];$('#chipbox').innerHTML=ks.map(k=>`<button type="button" class="chip" data-k="${k}">${VN[k]}</button>`).join(' ');
+  document.querySelectorAll('#chipbox .chip').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.k;S.sel.has(k)?S.sel.delete(k):S.sel.add(k);b.classList.toggle('on')})}
+function decide(ok){if(S.lock)return;const c=S.cases[S.i],r=judge(c,S.day);
+  if(!ok){if($('#chips').classList.contains('on'))return;$('#chips').classList.add('on');chipsFor(S.day);$('#bng').classList.add('picked');return}$('#chips').classList.remove('on');$('#bng').classList.remove('picked');finish(c,r,[],false)}
+const CONSEQ={miss:{contract:'계약서 위반을 놓쳤다… 근로 조건이 말로만 남아 나중에 다툼이 생겨도 증명하기 어렵다.',docs:'18세 미만 서류 위반을 놓쳤다… 부모도 모르는 채 청소년이 계속 일하게 된다.',permit15:'15세 미만 고용을 놓쳤다… 일하면 안 되는 나이의 학생이 계속 일한다.',danger:'위험 업무 배치를 놓쳤다… 청소년이 오늘도 위험한 일을 맡는다.',time:'근로 시간 위반을 놓쳤다… 진정인은 오늘도 한도를 넘겨 일하게 된다.',break:'휴게 위반을 놓쳤다… 쉬는 시간 없이 일하는 직원이 그대로 남는다.',wage:'최저임금 위반을 놓쳤다… 덜 받은 시급이 그대로 굳어 버린다.',night:'',nConsent:'본인 동의 없는 청소년 야간·휴일 근로를 놓쳤다… 오늘 밤에도 박스를 나르게 된다.',nPermit:'장관 인가 없는 청소년 야간·휴일 근로를 놓쳤다… 오늘 밤에도 박스를 나르게 된다.'},
+  fake:'멀쩡한 근무를 위반으로 찍었다! 센터장 항의: "감독관이 법도 모르나?"'};
+function finish(c,r,picked,timeout){
+  S.lock=true;$('#bng').classList.remove('picked');$('#bok').disabled=$('#bng').disabled=true;const good=!timeout&&same(r.v,picked);
+  SFX.stamp();$('#d2').insertAdjacentHTML('beforeend',`<div class="stamp" style="color:${timeout?'#777':picked.length?'#d42b2b':'#1f8a4c'}">${timeout?'시간 초과':picked.length?'위반':'적법'}</div>`);
+  if(good){S.right++;S.dayRight++;S.streak++;S.best=Math.max(S.best,S.streak);r.v.forEach(k=>S.ev[k]=(S.ev[k]||0)+1);if(r.v.includes('nConsent')||r.v.includes('nPermit'))S.ev.night=1;if(r.v.includes('time')&&r.teen)S.ev.teenTime=1;
+    const bonus=Math.round(Math.max(0,S.ct)*10),mult=1+.2*Math.min(5,S.streak-1),pts=Math.round((100+bonus)*mult);S.score+=pts;
+    later(()=>{SFX.good();$('#ta').className='toastA on';$('#ta').innerHTML=`${S.streak>=3?S.streak+'연속 정확!':'정확!'} +${pts}<small>${r.v.length?r.bad.map(b=>'<span class="why"><b>위반 · '+VN[b[0]]+'</b> '+b[1]+'</span>').join('')+'<span class="why" style="opacity:.8">증거 파일에 추가</span>':'적법 — '+(r.why.find(w=>/합의|인가|7시간까지|8시간까지|취직인허증이 있어|성인이라 맡길/.test(w))||r.why[0])}${bonus>=80?' · 신속 판정 보너스':''}</small>`;
+      later(()=>{$('#ta').className='toastA';next()},r.v.length?1800+1300*r.v.length:2300)},350);return}
+  S.wrong++;S.streak=0;S.hearts--;S.missed.push({c,r,day:S.day});
+  const missed=r.v.filter(k=>!picked.includes(k)),fake=picked.filter(k=>!r.v.includes(k));
+  const cons=timeout?'판정이 늦어 서류가 그냥 통과됐다…':missed.length?CONSEQ.miss[missed[0]]:CONSEQ.fake;
+  later(()=>{SFX.bad();$('#fb').className='fb on bad';
+    $('#fb').innerHTML=`<h4>${timeout?'시간 초과!':'판정 오류!'} 신뢰도 -1</h4><p style="color:#c01818;font-weight:900">${cons}</p><p><b>${c.name} (${c.age}세) → 정답: ${r.v.length?'위반 — '+r.v.map(k=>VN[k]).join(', '):'적법'}</b></p>${r.why.map(w=>{const b=r.bad.find(x=>x[1]===w);return b?'<p style="color:#c01818;font-weight:700">✖ ['+VN[b[0]]+'] '+w+'</p>':'<p>· '+w+'</p>'}).join('')}${c.memo?'<p style="color:#8a5a00">· 센터장 메모는 판정 근거가 아님 — 신분증과 서류로만 판단</p>':''}<button class="go" id="bnext" type="button">${S.hearts<=0?'결과 보기':'다음 서류 ▶'}</button>`;
+    $('#bnext').onclick=()=>{$('#fb').className='fb';if(S.hearts<=0){fail();return}next()};$('#bnext').focus()},400);
+}
+function fail(){window.CAR&&CAR.moodFail&&CAR.moodFail();S.pause=true;bgm(false);$('#ovDay').innerHTML=`<h2>감독 중단!</h2><p>신뢰도가 바닥났어요. 상부에서 "${S.day}일 차 점검을 처음부터 다시 하라"는 지시가 내려왔습니다.</p><p style="font-size:15px;opacity:.85">규정집을 다시 보고, 신분증 나이부터 확인하세요.</p><p style="font-weight:900;color:#3fdc86">다시 할 때는 서류 한 장당 판정 시간이 ${Math.min(20,((S.extra&&S.extra[S.day])||0)+10)>((S.extra&&S.extra[S.day])||0)?'10초 늘어나요':'최대로 늘어나 있어요'}! (지금 ${lim(S.day)}초 → ${LIM[S.day]+Math.min(20,((S.extra&&S.extra[S.day])||0)+10)}초)</p><button class="btn" id="bre" type="button">${S.day}일 차 다시 하기</button>`;
+  show('#ovDay');$('#bre').onclick=()=>{const d=S.day;S.extra=S.extra||{};S.extra[d]=Math.min(20,(S.extra[d]||0)+10);newDay(d);show(null);S.pause=false;bgm(true);renderCase()}}
+function next(){$('#fb').className='fb';S.lock=false;S.i++;
+  if(S.i>=S.cases.length){endDay();return}
+  if(BRIBE[S.day]&&S.i===BRIBE[S.day].at&&!S.bd[S.day]){S.bd[S.day]=1;bribe(S.day);return}
+  if(S.day===3&&S.i===2&&!S.injury){S.injury=1;injury();return}
+  renderCase()}
+$('#brule').onclick=()=>{SFX.click();const was=S.pause;S.pause=true;$('#ovBribe').style.justifyContent='flex-start';$('#ovBribe').innerHTML=`<h2>규정집</h2>${rulesHTML(S.day,false)}<button class="btn" id="bclr" type="button">닫고 계속 판정</button>`;show('#ovBribe');$('#bclr').onclick=()=>{$('#ovBribe').style.justifyContent='';show(null);S.pause=was}};
+$('#bok').onclick=()=>decide(true);$('#bng').onclick=()=>decide(false);
+$('#bback').onclick=()=>{SFX.click();S.sel.clear();$('#chips').classList.remove('on');$('#bng').classList.remove('picked')};
+$('#bgo').onclick=()=>{if(!S.sel.size){SFX.bad();return}finish(S.cases[S.i],judge(S.cases[S.i],S.day),[...S.sel],false)};
+
+function injury(){S.pause=true;SFX.obj();
+  const opts=[[0,'본인 실수로 다쳤으니 치료비는 본인이 내야 한다'],[0,'아르바이트생은 산재 보상 대상이 아니다'],[1,'일하다 다쳤으니 산재보험으로 치료비와 보상을 받을 수 있다. 회사가 막으면 안 된다']].sort(()=>Math.random()-.5);
+  $('#ovBribe').style.justifyContent='flex-start';
+  $('#ovBribe').innerHTML=`<h2 style="color:#ff6b6b">사고 발생!</h2><div class="dlg"><span class="w">상황</span><p>점검 도중, 민준이 박스를 옮기다 넘어져 발목을 다쳤다. 센터장이 민준에게 하는 말이 들린다.</p></div>
+  ${vnHTML('boss',['minjun','boss'],{minjun:{mouth:'open',brow:'up',eyes:'wide'},boss:{}})}
+  <div class="dlg"><span class="w">물류센터장</span><p>"네가 조심 안 해서 다친 거잖아. 병원비는 알아서 해. 산재 신청 같은 거 하면 곤란해지는 거 알지?"</p></div>
+  <p style="font-weight:900;color:#ffe14d">노동감독관으로서 민준에게 무엇이라고 알려 줄까?</p>
+  <div class="evs" style="max-width:820px;width:100%">${opts.map((o,i)=>`<button type="button" class="ev" data-ok="${o[0]}"><b>${['①','②','③'][i]}</b>${o[1]}</button>`).join('')}</div>`;
+  show('#ovBribe');$('#ovBribe').scrollTop=0;
+  document.querySelectorAll('#ovBribe .ev[data-ok]').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';S.injuryOk=ok;if(ok){SFX.good();S.score+=400}else{SFX.bad();S.hearts=Math.max(0,S.hearts-1)}
+    $('#ovBribe').innerHTML=`<h2>${ok?'정확해요! +400':'아니에요! 신뢰도 -1'}</h2>${vnHTML('me',['me','minjun'],{me:{mouth:'smile'},minjun:{mouth:'smile',eyes:'smile'}})}<div class="card" style="max-width:720px"><b>일하다 다치면 — 산업재해 보상</b><ul><li>일하다가 다치거나 병에 걸리면 사용자는 치료비 등 <b style="font:inherit;color:#c01818">보상</b>을 해야 해요 (근로기준법 제78조).</li><li>아르바이트생·청소년도 근로자라서 <b style="font:inherit;color:#c01818">산재보험</b>으로 치료비와 보상을 받을 수 있어요 (산업재해보상보험법).</li><li>"네가 조심 안 해서"라는 말로 보상을 막을 수 없어요. 일하다 다쳤다는 사실이 중요해요.</li></ul></div>
+    <div class="fix">${ok?'시정 지시: 민준의 부상을 산업재해로 처리하고 치료비·보상을 받을 수 있게 할 것':'민준에게 잘못 알려 줬어요… 결과 화면에서 다시 확인해요.'}</div><button class="btn" id="binj" type="button">점검 계속하기</button>`;$('#ovBribe').scrollTop=0;
+    $('#binj').onclick=()=>{$('#ovBribe').style.justifyContent='';show(null);S.pause=false;if(S.hearts<=0){fail();return}renderCase()}})}
+const BRIBE={
+ 1:{at:3,h:'점심시간, 센터장이 다가온다',say:'감독관님, 점검 끝나면 근처 한우집에 자리 잡아 놨습니다. 고생하시는데 식사 한 번 대접하게 해 주세요. 대신 서류는 좀 너그럽게…',take:'접대를 받는다',
+   gift:'식사·술 접대',crime:'뇌물 수수',law:'공무원이 직무에 관하여 뇌물을 받으면 <b style="font:inherit;color:#c01818">5년 이하의 징역 또는 10년 이하의 자격정지</b> (형법 제129조).',
+   pt:'돈이 아니어도 식사·술 같은 <b style="font:inherit">접대(향응)</b>도 직무와 관련해 받으면 뇌물이 될 수 있어요.'},
+ 2:{at:4,h:'잠깐만요, 감독관님!',say:'감독관님~ 연말이라 저희도 죽을 맛이에요. 이 상품권 받으시고, 남은 서류는 대충 \'적법\'으로 찍어 주시면 안 될까요?',take:'상품권을 받는다',
+   gift:'상품권',crime:'뇌물 수수',law:'공무원이 직무에 관하여 뇌물을 받으면 <b style="font:inherit;color:#c01818">5년 이하의 징역 또는 10년 이하의 자격정지</b> (형법 제129조).',
+   pt:'상품권은 현금과 다를 바 없는 <b style="font:inherit">금품</b>이에요. \'점검을 봐 달라\'는 대가로 받으면 직무에 관한 뇌물이에요.'},
+ 3:{at:4,h:'센터장의 마지막 부탁',say:'감독관님 조카분이 취업 준비 중이라면서요? 저희 본사 사무직 자리 하나 비었는데, 바로 넣어 드릴게요. 대신 이번 점검만 좀 조용히…',take:'조카 취업 제안을 받아들인다',
+   gift:'조카의 취업 자리',crime:'제3자 뇌물 제공',law:'공무원이 직무에 관하여 부정한 청탁을 받고 <b style="font:inherit">다른 사람(제3자)</b>에게 뇌물을 주게 해도 <b style="font:inherit;color:#c01818">5년 이하의 징역 또는 10년 이하의 자격정지</b> (형법 제130조).',
+   pt:'돈이 아니어도 <b style="font:inherit">취업 자리</b> 같은 이익도 뇌물이 될 수 있어요. 이익을 받는 사람이 감독관 본인이 아니라 가족·친척이어도 처벌돼요.'}};
+function bribe(d){S.pause=true;const B=BRIBE[d];
+  $('#ovBribe').style.justifyContent='flex-start';
+  $('#ovBribe').innerHTML=`<h2>${B.h}</h2>${vnHTML('boss',['me','boss'],{me:{brow:'up',mouth:'flat'},boss:{eyes:'smile',mouth:'grin'}})}<div class="dlg"><span class="w">물류센터장</span><p>${B.say}</p></div>
+  <p style="font-weight:900;color:#ffe14d">${d}일 차 회유 — 어떻게 할까?</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="bbr" type="button">거절한다</button><button class="btn" id="bbr2" type="button" style="background:#c9c9d6">${B.take}</button></div>`;show('#ovBribe');$('#ovBribe').scrollTop=0;SFX.paper();
+  $('#bbr').onclick=()=>{S.clean++;S.score+=300;SFX.good();P.cleanDay[d]=1;P.bd[d]=1;psave();
+    $('#ovBribe').innerHTML=`<h2>거절! +300</h2>${vnHTML('me',['me','boss'],{me:{brow:'down',mouth:'flat'},boss:{brow:'up',mouth:'open',eyes:'wide'}})}<div class="dlg"><span class="w">${VNAME('me')}</span><p>받지 않겠습니다. 점검은 규정대로 합니다.</p></div><div class="card" style="max-width:720px"><b>왜 거절해야 할까?</b><ul><li>${B.pt}</li></ul></div><button class="btn" id="bbk" type="button">점검 계속하기</button>`;$('#ovBribe').scrollTop=0;
+    $('#bbk').onclick=()=>{$('#ovBribe').style.justifyContent='';show(null);S.pause=false;renderCase()}};
+  $('#bbr2').onclick=()=>{bgm(false);SFX.obj();S.bribeTaken=1;
+    $('#ovBribe').innerHTML=`<h2 style="color:#ff4d4d">GAME OVER — 둘 다 철창으로?!</h2>${JAIL.replace('노동감독관 · 뇌물 수수','노동감독관 · '+B.crime)}
+    <div class="card" style="max-width:720px"><b style="color:#c01818">${B.gift}을(를) 받아들이는 순간 들통났다. 감독관은 ${B.crime}죄로, 센터장은 뇌물을 준 죄로 함께 재판에 넘겨졌다.</b>
+    <ul><li>${B.pt}</li>
+    <li><b style="font:inherit">감독관</b> — ${B.law}</li>
+    <li><b style="font:inherit">센터장(준 사람)</b> — 뇌물을 주거나 약속한 사람도 <b style="font:inherit;color:#c01818">5년 이하의 징역 또는 2천만 원 이하의 벌금</b> (형법 제133조).</li>
+    <li>뇌물을 받은 공무원은 형사 처벌과 별개로 무거운 징계도 받아요.</li></ul>
+    <p style="margin:8px 0 0;color:#1a1626"><b style="font:inherit">결과:</b> 당신은 이 사건에서 빠지게 되고, 민준의 진정 사건은 처음부터 다시 조사해야 한다. 그동안 직원들은 오늘도 그대로 일한다.</p></div>
+    <p>노동감독관의 힘은 <b>청렴</b>에서 나와요. 어떤 이유로든 금품·접대·이익은 받지 않습니다.</p>
+    <button class="btn" id="bbr3" type="button">처음부터 다시 점검하기</button>`;$('#ovBribe').scrollTop=0;
+    $('#bbr3').onclick=()=>{$('#ovBribe').style.justifyContent='';begin(true);brief(1,renderCase)}}}
+
+function endDay(){S.pause=true;{const d=S.day;P.evDay[d]=evDiff(S.ev,S.evStart);P.stat[d]={r:S.right-S.base.r,w:S.wrong-S.base.w,sc:S.score-S.base.sc};P.missed[d]=S.missed.filter(m=>m.day===d);P.best=Math.max(P.best,S.best);if(d===3)P.injuryOk=S.injuryOk?1:0;P.max=Math.max(P.max,d+1);psave()}
+  if(S.day===1){S.ev1={...S.ev};$('#ovDay').innerHTML=mapHTML(2)+`<h2>1일 차 종료</h2><p>정확 ${S.dayRight} / ${S.cases.length} · 점수 ${S.score.toLocaleString()} · 확보한 위반 서류 ${Object.entries(S.ev).filter(([k])=>k!=='night'&&k!=='teenTime').reduce((a,[,b])=>a+b,0)}장</p><p>2일 차에는 규정이 두 개(청소년 야간·휴일, 가산수당) 늘고, 판정 시간이 16초로 줄어들어요.</p><button class="btn" id="bd2" type="button">2일 차 규정 보기</button>`;
+    show('#ovDay');$('#bd2').onclick=()=>{newDay(2);brief(2,renderCase)};return}
+  if(S.day===2){$('#ovDay').innerHTML=mapHTML(3)+`<h2>2일 차 종료</h2><p>정확 ${S.dayRight} / ${S.cases.length} · 점수 ${S.score.toLocaleString()} · 확보한 위반 서류 ${Object.entries(S.ev).filter(([k])=>k!=='night'&&k!=='teenTime').reduce((a,[,b])=>a+b,0)}장</p><p>마지막 3일 차에는 근무 시간이 아니라 <b>서류함과 업무 배치</b>를 점검해요. 계산 없이, 서류가 있는지·위험한 일을 맡겼는지만 보면 돼요.</p><button class="btn" id="bd3" type="button">3일 차 규정 보기</button>`;
+    show('#ovDay');$('#bd3').onclick=()=>{newDay(3);brief(3,renderCase)};return}
+  hearing()}
+
+/* ---------- hearing (증거 제시) — 판정으로 모은 증거만 쓸 수 있음 ---------- */
+const FIX={"teenTime": ["민준(17세)의 하루 근무를 7시간 이하로 줄일 것", "민준은 계속 하루 8시간 넘게 일한다…"], "break": ["휴게 시간을 근무 도중에 주도록 근무표를 고칠 것", "직원들은 계속 쉬는 시간 없이 일한다…"], "wage": ["2027년 최저임금 10,700원으로 시급을 올리고 덜 준 임금을 지급할 것", "작년 시급이 그대로 유지된다…"], "night": ["18세 미만은 인가 없이 밤 10시 이후 일하지 않도록 할 것", "하은은 오늘 밤에도 11시까지 남는다…"], "premium": ["성인 직원의 연장·야간·휴일 근무에 가산수당(시급의 50% 이상)을 지급할 것", "지수는 밤에 일해도 시급 그대로 받는다…"], "danger": ["18세 미만에게 지게차 운전 같은 위험 업무를 맡기지 말 것", "민준은 내일도 지게차를 몬다…"]};
+const HEAR0=[
+  {need:'premium',c:'지수 씨는 성인이잖아요. 밤에 일하든 휴일에 일하든 시급은 똑같이 주면 되는 거 아닌가요?',e:[['가산수당 미지급 근무표','성인도 연장·야간·휴일엔 시급의 50% 이상을 더 받아야 함 (제56조)',1],['신분증: 23세 근로자','성인이라는 기록',0],['연장 근로 합의서','연장에 합의했다는 서류',0]]},
+  {need:'teenTime',c:'민준이는 다음 달이면 18살이에요. 거의 성인이니까 8시간 일해도 되잖아요!',e:[['신분증: 17세 근로자','지금 나이로 판단 → 18세 미만은 1일 7시간 한도',1],['연장 근로 합의서: 성인 직원','성인의 합의서',0],['휴게 기록: 60분','휴게는 충분했다는 기록',0]]},
+  {need:'break',c:'쉬는 시간이요? 일 다 끝나고 퇴근할 때 1시간 몰아서 줬습니다!',e:[['출근 기록: 14:00','몇 시에 출근했는지',0],['휴게 위반 근무표','휴게는 근로 시간 <u>도중에</u> 줘야 함 (제54조)',1],['주휴일 근무표','휴일에 일한 기록',0]]},
+  {need:'danger',c:'민준이가 지게차 좀 몰았다고 뭐 어때요? 본인도 해 보고 싶어 했고, 금방 배우던데요!',e:[['본인 희망 메모','본인이 원했다는 센터장 메모',0],['위험 업무 배치표: 18세 미만 지게차 운전','18세 미만에게는 지게차 운전 같은 위험 업무를 맡길 수 없음 — 본인이 원해도 마찬가지',1],['근로계약서 사본','계약서는 썼다는 서류',0]]},
+  {need:'wage_off',c:'최저임금이요? 작년 기준으로 10,320원 맞춰서 줬어요. 그 정도면 됐죠!',e:[['시급 위반 근무표','2027년 최저임금은 10,700원 — 작년 기준은 안 됨',1],['연장 근로 합의서','합의하고 연장했다는 서류',0],['신분증: 23세 근로자','성인 근로자의 나이',0]]},
+  {need:'night',c:'하은이가 밤 11시까지 일한 건 본인이 원해서였다고요! 동의서도 있어요!',e:[['본인 동의서만 있음','본인이 동의했으니 문제없다',0],['야간 위반 근무표: 인가 없음','본인 동의 + 장관 인가가 <u>둘 다</u> 필요',1],['주휴수당 지급 기록','주휴수당은 줬다',0]]}
+];
+const HEAR=[...HEAR0.slice(1).filter(h=>h.need!=='wage_off'),HEAR0[0]];
+function hearing(){bgm(false);S.fixes=[];S.ev=evMerge(0);S.right=statSum(0,'r');S.wrong=statSum(0,'w');S.score=statSum(0,'sc');S.missed=missedAll(0);S.injuryOk=P.injuryOk;S.clean=Object.keys(P.cleanDay).length;S.best=Math.max(S.best||0,P.best);P.max=Math.max(P.max,4);psave();
+  $('#ovHear').innerHTML=`<div class="hear">${mapHTML(4)}<h2>센터장 출석 조사</h2>${vnHTML('me',['me','boss'],{me:{brow:'down'},boss:{brow:'up',mouth:'open'}})}<p>사흘간의 현장 점검이 끝났다. 노동감독관은 사용자를 불러 <b>심문</b>할 수 있다. 센터장이 변명을 늘어놓으면, 점검에서 찾아낸 <b>위반 서류</b>로 반박하라.</p><p>반박에 성공할 때마다 <b style="color:#3fdc86">시정 지시</b>가 나가고, 민준과 하은의 근무가 실제로 바뀐다. 증거가 없으면 그 문제는 고칠 수 없다.</p><button class="btn" id="hgo" type="button">조사 시작</button></div>`;show('#ovHear');
+  $('#hgo').onclick=()=>{S.h=0;S.hp=100;S.hmiss=0;S.hfail=0;$('#ovHear').innerHTML=`<div class="hear">${mapHTML(4)}<h2 style="font-size:30px">센터장 출석 조사 — 변명을 깨라</h2><p style="margin:4px 0 2px;font-weight:900;color:#ffb3b3;font-size:14px">센터장의 변명 게이지 — 증거로 하나씩 깨면 줄어들어요</p><div class="hp"><i id="hhp" style="width:100%"></i></div><div id="hbox"></div></div><div class="objection" id="obj"><span>변명 깨기!</span></div>`;hRender()}}
+function hRender(){const q=HEAR[S.h],have=!!S.ev[q.need];
+  $('#hbox').innerHTML=`${vnHTML('boss',['me','boss'],{me:{brow:'down',mouth:'flat'}})}<div class="dlg" style="margin:8px auto 0"><span class="w">물류센터장</span><p style="font-size:18px;font-weight:700">“${q.c}”</p></div><div class="evs">${q.e.map((e,i)=>e[2]&&!have?`<button type="button" class="ev" disabled style="opacity:.6"><b>🔒 증거 없음</b>이 위반을 판정에서 놓쳐서 증거 파일에 없어요</button>`:`<button type="button" class="ev" data-i="${i}"><b>${e[0]}</b>${e[1]}</button>`).join('')}</div>${have?'':'<p style="color:#ffb3b3">증거가 없어 반박할 수 없어요… <button class="go" id="hskip" type="button">넘어가기</button></p>'}`;
+  if(!have)$('#hskip').onclick=()=>{S.hfail++;S.fixes.push([0,FIX[q.need][1],q.need]);S.h++;SFX.bad();S.h>=HEAR.length?finale():hRender()};
+  document.querySelectorAll('.ev[data-i]').forEach(b=>b.onclick=()=>{const e=q.e[+b.dataset.i];if(e[2]){SFX.obj();$('#obj').classList.add('on');S.hp-=100/HEAR.length;S.score+=400;$('#hhp').style.width=Math.max(0,S.hp)+'%';
+    S.fixes.push([1,FIX[q.need][0],q.need]);$('#hbox .dlg').classList.add('crack');$('#hbox .vn').outerHTML=vnHTML('me',['me','boss'],{me:{brow:'down',mouth:'open'},boss:{brow:'up',mouth:'open',eyes:'wide'}});const ev=$('#hbox .evs');if(ev)ev.remove();$('#hbox').insertAdjacentHTML('beforeend',`<div class="mine"><span class="w">${VNAME('me')}</span><p>센터장님, 이 서류를 보십시오.<br><b>「${e[0]}」</b><br>${e[1]}.<br>시정 지시를 내리겠습니다.</p></div><div class="fix">시정 지시 ${S.fixes.filter(f=>f[0]).length}: ${FIX[q.need][0]}</div><p><button class="btn" type="button" id="hnx">${S.h+1>=HEAR.length?'조사 마치기 →':'다음 변명 →'}</button></p>`);
+    later(()=>{$('#obj').classList.remove('on');const m=$('#hbox .mine');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})},900);
+    $('#hnx').onclick=()=>{$('#obj').classList.remove('on');S.h++;if(S.h>=HEAR.length)finale();else hRender()}}else{S.hmiss++;S.score=Math.max(0,S.score-100);SFX.bad();b.style.opacity=.35;b.disabled=true;b.insertAdjacentHTML('beforeend','<br><span style="color:#c01818">이걸로는 반박이 안 돼요! (-100)</span>')}})}
+
+/* ---------- finale ---------- */
+const KIT=[['성인: 1일 8시간·1주 40시간','당사자가 합의하면 1주 12시간까지 연장할 수 있어요.','근로기준법 제50·53조 · 교과서 103쪽'],
+  ['18세 미만: 1일 7시간·1주 35시간','합의하면 1일 1시간, 1주 5시간까지만 연장할 수 있어요.','근로기준법 제69조 · 교과서 106쪽'],
+  ['휴게: 실제 근로 4시간 이상 → 30분, 8시간 이상 → 1시간','쉬는 시간을 뺀 실제 근로 시간으로 따져요. 쉬는 시간은 일이 끝난 뒤가 아니라 근로 시간 도중에 줘야 해요.','근로기준법 제54조 · 교과서 103쪽'],
+  ['18세 미만 밤 10시~아침 6시·휴일 근로 금지','본인 동의와 고용노동부 장관 인가가 둘 다 있을 때만 예외예요.','근로기준법 제70조 · 교과서 106쪽'],
+  ['연장·야간·휴일엔 가산수당','성인도 연장, 밤 10시~아침 6시, 휴일에 일하면 시급의 50% 이상을 더 받아야 해요. (상시 5명 이상 사업장)','근로기준법 제56조'],
+  ['계약서는 누구나 · 18세 미만은 서류 더','근로계약서는 누구나 써서 한 부 받아야 해요. 18세 미만은 가족관계증명서와 부모 동의서도 필요하고, 15세 미만은 취직인허증이 있어야 일할 수 있어요.','근로기준법 제17·64·66조'],
+  ['청소년은 위험한 일 X · 다치면 산재','18세 미만은 지게차 운전·기름 취급 같은 위험 업무를 할 수 없어요. 일하다 다치면 아르바이트생도 산재보험으로 치료비와 보상을 받아요.','근로기준법 제65·78조 · 산업재해보상보험법'],
+  ['최저임금은 해마다 바뀐다','2027년은 시급 10,700원. 작년 기준(10,320원)으로 주면 위반이에요.','최저임금법 · 교과서 102쪽'],
+  ['출퇴근 시간은 내가 직접 기록','근무 시간을 캡처·메모해 두면 시간 위반을 증명하는 증거가 돼요. 막히면 ☎1350(고용노동부 고객상담센터, 평일 9~18시).','교과서 105쪽 · 고용노동부']];
+function finale(){if(!S.fromSave){P.fixes=S.fixes;P.hfail=S.hfail;P.hmiss=S.hmiss;P.hearScore=S.score-statSum(0,'sc');P.max=5;psave()}S.fromSave=0;
+  const tot=S.right+S.wrong,acc=tot?Math.round(S.right/tot*100):0,won4=HEAR.length-S.hfail;
+  const gr=acc>=90&&S.hfail===0&&S.hmiss===0?'S':acc>=75&&S.hfail<=1?'A':acc>=55?'B':'C';
+  $('#ovEnd').innerHTML=`<div class="res"><h2>${PN?esc(PN)+' 감독관, ':''}${S.hfail===0?"물류센터의 위반을 모두 바로잡았다!":'조사는 끝났지만 고치지 못한 문제가 남았다…'}</h2>
+  <div class="tiles"><div class="tile"><span>최종 등급</span><b style="color:#ffd23f">${gr}</b></div><div class="tile"><span>점수</span><b>${S.score.toLocaleString()}</b></div><div class="tile"><span>판정 정확도</span><b>${acc}%</b></div><div class="tile"><span>조사 반박</span><b>${won4} / ${HEAR.length}</b></div><div class="tile"><span>최고 연속</span><b>${S.best}</b></div><div class="tile"><span>회유 거절</span><b>${S.clean} / 3</b></div></div>
+  <p style="font-size:14px;opacity:.8">등급: S = 정확도 90% 이상 + 조사 전부 반박(헛짚기 없음) · A = 정확도 75% 이상 + 반박 실패 1회 이하 · B = 정확도 55% 이상</p>
+  ${mapHTML(5)}<h3>시정 지시 결과 — 하나씩 눌러 직원들의 변화와 규정을 확인!</h3><p id="fixn" style="font-weight:900;color:#ffe14d;margin:0"></p>${fixItems().map((f,i)=>`<button type="button" class="fix fixb ${f.ok?'':'no'}" data-f="${i}">${f.ok?'✓ ':f.pre}${f.text}<span class="tap">눌러서 확인 ▼</span></button><div class="fixp" id="fp${i}"><div class="joy">${f.who.map(n=>{const P=ROSTER.find(r=>r[0]===n);return `<figure class="${f.ok?'happy':''}">${faceSVG(f.ok?{...P[3],mouth:'smile',eyes:'smile',blush:true,brow:'up'}:{...P[3],mouth:'flat',eyes:'dot',brow:'up',blush:false})}<figcaption>${n} · ${P[1]}세<span class="say">${f.ok?f.say[f.who.indexOf(n)%f.say.length]:'아직 그대로예요…'}</span></figcaption></figure>`}).join('')}</div><div class="rl"><b>관련 규정 다시 읽기</b><br>${f.rule}</div></div>`).join('')}${CALL}
+  <h3>생존 키트 — 하나씩 눌러서 확인!</h3><div class="kit"><div class="kh"><span style="font-weight:700">일할 시간과 돈에 관한 ${KIT.length}가지</span><span id="kitn">0 / ${KIT.length}</span></div><div class="kits">${KIT.map((k,i)=>`<button type="button" class="kc"><span class="n">${i+1}</span><b>${k[0]}</b><span class="t">눌러서 확인 ▶</span><p>${k[1]}<br><small>${k[2]}</small></p><em>확인 ✓</em></button>`).join('')}</div></div>
+  <h3>직업 카드 · 노동감독관</h3><div class="card" style="margin:0;max-width:none"><ul><li>고용노동부 소속 공무원으로, 사업장이 노동 관계 법령을 지키는지 점검·감독해요.</li><li>사업장 현장 조사, 장부·서류 제출 요구, 사용자·근로자 심문을 할 수 있어요.</li><li>임금 체불 같은 진정 사건을 조사하고, 노동 관계 법령 위반 범죄는 직접 수사해요.</li><li>2026년 12월 8일부터 '근로감독관'에서 '노동감독관'으로 이름이 바뀌었어요.</li></ul><small>근거: 근로기준법 제101·102조, 「노동감독관 직무집행법」(2026. 12. 8. 시행)</small></div>
+  ${S.missed.length?`<h3>다시 볼 판정 (${S.missed.length}건) — 버튼을 눌러 그 판정만 다시 해 보기</h3><table class="log">${S.missed.map((m,i)=>`<tr><td>${m.c.name} ${m.c.age}세<br><small>${m.day}일 차</small></td><td id="mr${i}">${m.redo?'<b style="color:#3fdc86">✓ 다시 판정 성공!</b><br>':''}<button type="button" class="go" data-m="${i}">이 판정 다시 하기</button></td></tr>`).join('')}</table>`:''}
+  <div style="background:#2d3c96;color:#fff;border:3px solid #000;border-radius:14px;padding:12px 16px;font-weight:700;margin-top:12px"><b style="font:400 20px 'Black Han Sans'">NEXT · STAGE 3 「출동! 탐사기자」</b><br>이번엔 기자가 되어 카페 체인의 해고·차별·계약서 문제를 취재해요. <a href="stage3.html" style="color:#ffe14d">STAGE 3 열기 ↗</a></div><p style="margin-top:14px"><button class="btn" id="again" type="button" disabled>생존 키트 ${KIT.length}개를 모두 확인하면 열려요</button></p></div>`;
+  show('#ovEnd');$('#ovEnd').scrollTop=0;window.CAR&&CAR.finish(gr);
+  document.querySelectorAll('.kc').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;b.classList.add('done');SFX.good();const d=document.querySelectorAll('.kc.done').length;$('#kitn').textContent=d===KIT.length?'완료!':d+' / '+KIT.length;});
+  const nf=fixItems().length,fread=new Set(),gate=()=>{const k=document.querySelectorAll('.kc.done').length,a=$('#again');$('#fixn').textContent=`확인 ${fread.size} / ${nf}`;if(k===KIT.length&&fread.size===nf){a.disabled=false;a.textContent='다시 하기'}else{a.disabled=true;a.textContent=`시정 결과 ${fread.size}/${nf} · 생존 키트 ${k}/${KIT.length} 확인하면 열려요`}};
+  document.querySelectorAll('.fixb').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;$('#fp'+i).classList.toggle('on');if(!fread.has(i)){fread.add(i);b.classList.add('read');b.querySelector('.tap').textContent='확인 ✓';fixItems()[i].ok?SFX.good():SFX.click()}gate()});
+  document.querySelectorAll('.kc').forEach(b=>b.addEventListener('click',gate));gate();
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>redo(+b.dataset.m));
+  $('#again').onclick=()=>begin(true)}
+function redo(i){const m=S.missed[i],sv={day:S.day,cases:S.cases,i:S.i};S.day=m.day;S.cases=[m.c];S.i=0;renderCase();const html=$('#desk').innerHTML;$('#desk').innerHTML='';Object.assign(S,sv);
+  const ks=m.day===3?['contract','docs','permit15','danger']:m.day>=2?['time','break','wage','nConsent','nPermit','premium']:['time','break','wage'],pick=new Set(),top=$('#ovEnd').scrollTop;
+  $('#ovBribe').style.justifyContent='flex-start';
+  $('#ovBribe').innerHTML=`<h2>다시 판정 — ${m.c.name} (${m.day}일 차 서류)</h2><p style="font-size:15px">${cheatLine(m.day)}</p><div class="desk rdesk">${html}</div>
+    <div class="rbar" id="rb1"><button class="btn" type="button" id="rok" style="background:#1f8a4c;color:#fff">적법</button><button class="btn" type="button" id="rng" style="background:#d42b2b;color:#fff">위반</button></div>
+    <div class="rbar" id="rb2" hidden><span style="width:100%;text-align:center;font-weight:900">무엇을 위반했나요? (여러 개 가능)</span>${ks.map(k=>`<button type="button" class="chip" data-k="${k}">${VN[k]}</button>`).join('')}<button class="go" type="button" id="rgo">제출</button></div>
+    <div id="rres" style="max-width:820px;width:100%"></div><p><button class="btn" type="button" id="rbk">결과 화면으로 돌아가기</button></p>`;
+  show('#ovBribe');$('#ovBribe').scrollTop=0;
+  const done=ans=>{const ok=same(m.r.v,ans);ok?SFX.good():SFX.bad();if(ok)m.redo=1;$('#rb1').hidden=true;$('#rb2').hidden=true;
+    $('#rres').innerHTML=`<div class="card" style="max-width:none"><b style="color:${ok?'#1f8a4c':'#c01818'}">${ok?'정확해요!':'다시 생각해 봐요'} — 정답: ${m.r.v.length?'위반 — '+m.r.v.map(k=>VN[k]).join(', '):'적법'}</b><ul>${m.r.why.map(w=>'<li>'+w+'</li>').join('')}</ul></div>${ok?'':'<p><button class="go" type="button" id="rag">한 번 더 해 보기</button></p>'}`;
+    if(!ok)$('#rag').onclick=()=>redo(i)};
+  $('#rok').onclick=()=>done([]);$('#rng').onclick=()=>{$('#rb2').hidden=false;SFX.click()};
+  document.querySelectorAll('#rb2 .chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;pick.has(k)?pick.delete(k):pick.add(k);c.classList.toggle('on',pick.has(k));SFX.click()});
+  $('#rgo').onclick=()=>{if(!pick.size){SFX.bad();return}done([...pick])};
+  $('#rbk').onclick=()=>{$('#ovBribe').style.justifyContent='';show('#ovEnd');$('#ovEnd').scrollTop=top;const td=$('#mr'+i);if(td&&m.redo&&!td.querySelector('b')){td.insertAdjacentHTML('afterbegin','<b style="color:#3fdc86">✓ 다시 판정 성공!</b><br>')}}}
+const CALL=`<div class="call"><div class="num">☎ 1350</div><div><b>고용노동부 고객상담센터</b><p><span class="hr">국번 없이 1350</span> <span class="hr">평일 오전 9시 ~ 오후 6시</span></p><p>월급을 못 받았거나, 일하는 시간·휴게·수당이 법과 다르다면 — 혼자 참지 말고 전화로 상담하세요.</p></div></div>`;
+const FIXREL={teenTime:{who:['민준'],say:['이제 7시간만 일하고 숙제할 시간이 생겼어요!'],rule:'18세 미만은 하루 7시간, 1주 35시간까지. 합의해도 하루 1시간, 1주 5시간까지만 늘릴 수 있어요. (근로기준법 제69조)'},
+  break:{who:['민준','하은','지수','박 반장'],say:['일하는 중간에 쉬니까 살 것 같아요!','점심 먹을 시간이 생겼어요!','중간에 쉬니 실수가 줄었어요.','허리 좀 펴고 일하네!'],rule:'실제 근로 시간(쉬는 시간 제외)이 4시간 이상이면 30분 이상, 8시간 이상이면 1시간 이상 쉬어야 해요. 휴게는 퇴근할 때가 아니라 근로 시간 도중에 줘야 해요. (근로기준법 제54조)'},
+  night:{who:['하은'],say:['이제 밤늦게까지 일하지 않아도 돼요!'],rule:'18세 미만은 밤 10시~아침 6시와 휴일에 일할 수 없어요. 본인 동의와 고용노동부 장관 인가가 둘 다 있을 때만 예외예요. (근로기준법 제70조)'},
+  premium:{who:['지수','박 반장','현우'],say:['밤에 일한 만큼 수당을 받았어요!','휴일 근무 수당이 제대로 들어왔네!','연장 근로 수당, 처음 받아 봐요!'],rule:'연장 근로, 야간 근로(밤 10시~아침 6시), 휴일 근로에는 통상임금의 50% 이상을 더 줘야 해요. 상시 5명 이상 사업장에 적용돼요. (근로기준법 제56조)'},
+  danger:{who:['민준'],say:['위험한 지게차 대신 안전한 분류 일을 해요!'],rule:'18세 미만은 지게차 운전(18세 미만은 조종 면허를 받을 수 없는 운전 업무), 기름(유류) 취급(주유 제외) 같은 위험 업무를 할 수 없어요. (근로기준법 제65조, 시행령 별표 4)'},
+  wage:{who:['유나','태오','소율','다인'],say:['시급이 10,700원으로 올랐어요!','차액도 받았어요!','올해 최저임금, 이제 알아요!','장 볼 때 숨통이 트여요.'],rule:'2027년 최저임금은 시급 10,700원. 청소년·아르바이트도 똑같이 적용되고, 작년 기준(10,320원)으로 주면 위반이에요. (최저임금법)'},
+  contract:{who:['건우','재희','서연'],say:['계약서 한 부, 잘 보관할게요!','시급이랑 근무 시간이 다 적혀 있네요.','처음으로 계약서를 받았어요!'],rule:'일을 시작할 때 임금·근로 시간·휴일 등을 적은 근로계약서를 쓰고 근로자에게 한 부 줘야 해요. 청소년이든 성인이든 똑같아요. (근로기준법 제17조)'},
+  docs:{who:['하은','유나','서연'],say:['부모님도 제가 어디서 일하는지 아세요.','서류 다 냈어요!','동의서 받아 왔어요!'],rule:'18세 미만을 쓰려면 가족관계증명서(나이 증명)와 친권자(부모) 동의서를 사업장에 갖춰 둬야 해요. 없으면 500만 원 이하 과태료. (근로기준법 제66조·제116조)'},
+  permit15:{who:['도윤'],say:['취직인허증부터 받고 올게요!'],rule:'15세 미만은 원칙적으로 일할 수 없어요. 고용노동부 장관이 내준 취직인허증이 있을 때만 예외예요. (근로기준법 제64조)'},
+  injury:{who:['민준'],say:['산재로 치료비 걱정 없이 나았어요!'],rule:'일하다 다치거나 병에 걸리면 아르바이트생·청소년도 산재보험으로 치료비와 보상을 받을 수 있어요. "네가 조심 안 해서"라는 말로 막을 수 없어요. (근로기준법 제78조, 산업재해보상보험법)'}};
+function fixItems(){const L=S.fixes.map(f=>({k:f[2],ok:!!f[0],text:f[1],pre:'✗ 증거 부족: '}));
+  [['wage','모든 직원의 시급을 2027년 최저임금 10,700원 이상으로 올릴 것'],['contract','모든 직원에게 근로계약서를 써서 한 부씩 줄 것'],['docs','18세 미만 직원의 가족관계증명서와 부모 동의서를 갖출 것'],['permit15','취직인허증이 없는 15세 미만은 일하게 하지 말 것']].forEach(x=>L.push({k:x[0],ok:!!S.ev[x[0]],text:x[1],pre:'✗ 놓친 위반: '}));
+  L.push({k:'injury',ok:!!S.injuryOk,text:'민준의 부상을 산업재해로 처리하고 치료비·보상을 받게 할 것',pre:'✗ 잘못 안내: '});
+  return L.map(f=>({...f,...FIXREL[f.k]}))}
+
+/* ---------- mission map ---------- */
+const FACES={me:{skin:'#ffd7b5',hair:'#2a1b14',style:'side',eyes:'dot',glasses:false,brow:'flat',mouth:'smile',blush:false,shirt:'#2d3c96',freck:false,mole:false,wrinkle:false},
+  minjun:{skin:'#ffd7b5',hair:'#2a1b14',style:'short',eyes:'dot',glasses:false,brow:'flat',mouth:'flat',blush:false,shirt:'#c0392b',freck:false,mole:false,wrinkle:false},
+  boss:{skin:'#e9b98e',hair:'#8a8a8a',style:'side',eyes:'narrow',glasses:false,brow:'evil',mouth:'smirk',blush:false,shirt:'#3b2b3f',freck:false,beard:true,acc:'suit',wrinkle:true,stache:true}};
+const VNAME=k=>({me:(PN?esc(PN)+' ':'')+'노동감독관 (나)',minjun:'민준 · 17세 진정인',boss:'물류센터장'})[k];
+function vnHTML(talk,who,ov){ov=ov||{};return `<div class="vn ${who.length<2?'solo':''}">${who.map(k=>`<figure class="${k==='me'?'me':''} ${talk===k?'talk':talk?'off':''}">${faceSVG({...FACES[k],...(ov[k]||{})})}<figcaption>${VNAME(k)}</figcaption></figure>`).join('')}</div>`}
+const STEPS=['진정 접수','점검 1일 차','점검 2일 차','점검 3일 차','출석 조사','시정 지시'];
+const mapHTML=n=>'<div class="map">'+STEPS.map((t,i)=>`<span class="${i<n?'done':i===n?'now':''}">${i+1}. ${t}</span>`).join('<i>›</i>')+'</div>';
+const JOBSCENE=()=>`<div class="jobscene"><div class="spot"><div class="p1">PLAYER 1 ▼</div>${faceSVG(FACES.me)}<div class="you">${PN?esc(PN)+' ':''}노동감독관 (나)<br><span>= 바로 당신!</span></div></div>${JOB}</div>`;
+const JOB=`<div class="job"><b>직업 카드 · 노동감독관</b><ul><li>고용노동부 소속 공무원. 회사가 노동법을 지키는지 <em>점검·감독</em>해요.</li><li>사업장 현장 조사, 장부·서류 제출 요구, 사용자·근로자 심문을 할 수 있어요.</li><li>노동자가 낸 <em>진정 사건</em>을 조사하고, 위법을 찾으면 <em>시정 지시</em>를 내려요.</li><li>2026년 12월 8일부터 '근로감독관'에서 '노동감독관'으로 이름이 바뀌었어요.</li></ul><small>근거: 근로기준법 제101·102조, 「노동감독관 직무집행법」(2026. 12. 8. 시행)</small></div>`;
+const CREW=()=>`<div class="crewrow">${ROSTER.map(p=>`<figure>${faceSVG(p[3])}<figcaption>${p[0]} · ${p[1]}세<br><span class="${p[1]<18?'t':'a'}">${p[1]<18?'청소년 알바생':'성인 직원'}</span><small>${p[2]}</small></figcaption></figure>`).join('')}</div>`;
+const DOC=`<div class="job" style="background:#fff;border-style:double;border-width:6px"><b style="color:#c01818">진 정 서</b><ul><li>진정인: 민준 (17세) · 한빛물류센터 아르바이트</li><li>청소년: 하루 8시간 넘게 일함 · 밤 11시까지 일한 날도 있음</li><li>모두: 쉬는 시간은 퇴근할 때 몰아서 줌 · 시급은 작년 최저임금 그대로</li><li>성인 직원: 밤·휴일에 일해도 수당 없이 시급만 받음</li></ul><small>접수: 고용노동부 · 담당: 노동감독관</small></div>`;
+const JAIL=(()=>{const inspector={skin:'#ffd7b5',hair:'#2a1b14',style:'side',eyes:'wide',glasses:false,brow:'up',mouth:'open',blush:false,shirt:'#2d3c96',freck:false,mole:false,wrinkle:false},boss={skin:'#e9b98e',hair:'#1c1c1c',style:'slick',eyes:'wide',glasses:false,brow:'up',mouth:'open',blush:false,shirt:'#3b2b3f',freck:false,mole:true,wrinkle:true,stache:true};
+  const bars=Array.from({length:9},(_,i)=>`<rect x="${14+i*40}" y="0" width="10" height="200" rx="4" fill="#555" stroke="#111" stroke-width="3"/>`).join('');
+  return `<div class="jail"><svg viewBox="0 0 360 200" role="img" aria-label="철창 뒤의 감독관과 센터장"><rect width="360" height="200" fill="#3a3a44"/><g transform="translate(40,20)">${faceSVG(inspector).replace('fill="#d9e4ff"','fill="#4a4a55"').replace('<svg viewBox="0 0 140 160" width="120" height="137" aria-hidden="true">','<g>').replace('</svg>','</g>')}</g><g transform="translate(190,20)">${faceSVG(boss).replace('fill="#d9e4ff"','fill="#4a4a55"').replace('<svg viewBox="0 0 140 160" width="120" height="137" aria-hidden="true">','<g>').replace('</svg>','</g>')}</g>${bars}<rect x="0" y="0" width="360" height="14" fill="#555" stroke="#111" stroke-width="3"/><rect x="0" y="186" width="360" height="14" fill="#555" stroke="#111" stroke-width="3"/></svg><div class="tags"><span>노동감독관 · 뇌물 수수</span><span>물류센터장 · 뇌물 공여</span></div></div>`})();
+/* ---------- flow ---------- */
+const STORY=[
+  {m:0,w:'',crew:1,t:'[사연] 연말 택배 물량이 몰리는 한빛물류센터. 서하의 친구 민준·하은을 비롯한 청소년 아르바이트생과 성인 직원 13명이 함께 일한다.'},
+  {m:0,w:'',crew:1,t:'다들 성실하고, 서로 무거운 박스를 들어 주는 착한 사람들이다. 하지만 근로기준법은 잘 모른다. "원래 다 이렇게 하는 거겠지" 하며 아무 말 없이 일해 왔다.'},
+  {m:0,w:'민준',vn:['minjun'],ov:{minjun:{brow:'up',mouth:'open'}},t:'저는 매일 8시간 넘게 일하고, 어제는 밤 11시까지 박스를 옮겼어요. 쉬는 시간은 퇴근할 때 "몰아서" 준대요.'},
+  {m:0,w:'민준',vn:['minjun'],ov:{minjun:{brow:'sad',mouth:'flat'}},t:'밤 11시에 끝나니까 버스가 끊겨서 택시비로 18,000원을 냈어요. 그날 번 돈의 5분의 1 가까이가 날아간 거예요. 시급도 작년 그대로고요. 수학여행비 모으려고 시작한 알바인데….'},
+  {m:0,w:'',crew:1,t:'성인 직원 지수(23세)의 사정도 다르지 않다. 「밤 10시가 넘어 일하면 시급의 절반을 더 받아야 한대요. 저는 한 달에 밤에만 40시간을 일하는데, 시급 10,700원이면 덜 받은 돈이 21만 4천 원이에요. 월세가 30만 원인데….」'},
+  {m:0,w:'민준',vn:['minjun'],ov:{minjun:{brow:'up',mouth:'flat',eyes:'wide'}},t:'지수 누나랑 박 반장님 같은 어른들도 밤이랑 휴일에 일하는데, 수당 없이 시급만 받는대요. 이거 다 괜찮은 거예요?'},
+  {m:0,w:'',doc:1,t:'민준은 ☎1350(고용노동부 고객상담센터)에 전화해 상담을 받고, 고용노동부에 진정서를 냈다. 하지만 진정서만으로는 아무것도 바뀌지 않는다. 누군가 센터에 가서 근무 기록을 확인하고, 위반을 밝혀내고, 바로잡으라고 지시해야 한다.'},
+  {m:0,job:1,w:'',t:'그 일을 하는 사람이 바로 노동감독관. 이번 판에서 당신은 민준의 사건을 맡은 노동감독관이 됩니다.'},
+  {m:0,name:1,job:1,w:'',t:'이 노동감독관의 이름을 정해 주세요. 앞으로 화면에 이 이름으로 등장해요.'},
+  {m:0,w:'@P',vn:['me','minjun'],t:'민준 학생, 진정서 잘 읽었어요. 내가 직접 센터에 가서 기록을 확인할게요. 법을 어긴 게 있으면 바로잡도록 지시할 수 있어요.'},
+  {m:0,w:'민준',vn:['me','minjun'],ov:{minjun:{mouth:'smile',eyes:'smile'}},t:'정말요? 감독관님, 꼭 부탁드려요! 하은이랑 형, 누나들도 다 같이 일하는 곳이에요.'},
+  {m:1,w:'',t:'다음 날 아침. 당신은 민준의 진정서를 들고 한빛물류센터로 향했다. 정문 앞에는 택배 트럭이 줄지어 서 있다.'},
+  {m:1,w:'물류센터장',vn:['me','boss'],ov:{boss:{eyes:'smile',brow:'flat',mouth:'grin'}},t:'아이고, 감독관님이 여기까지 웬일로…? 저희는 다 법대로 해요~ 요즘 연말이라 좀 바빠서 그렇지.'},
+  {m:1,w:'@P',vn:['me','boss'],ov:{me:{brow:'down',mouth:'flat'}},t:'진정이 접수되어 점검 나왔습니다. 노동감독관은 사업장을 조사하고 서류를 요구할 수 있어요. 청소년이든 성인이든, 지난 이틀간 근무한 직원 전원의 신분증과 근무 기록을 보여 주세요.'},
+  {m:1,w:'물류센터장',vn:['me','boss'],ov:{boss:{brow:'up',mouth:'open',eyes:'wide'}},t:'(작게) …큰일 났네. 서류 정리 좀 해 둘걸.'},
+  {m:1,w:'@P',vn:['me','boss'],ov:{boss:{mouth:'smirk'}},t:'임무는 세 가지. ① 사흘 동안 센터의 근무 기록과 서류함을 한 장씩 점검해 위반을 찾고, ② 찾은 위반 서류로 센터장을 불러 출석 조사를 하고, ③ 시정 지시를 내려 센터 직원들의 근무를 바로잡는다. 청소년과 성인은 규칙이 다르니 나이부터 확인!'},
+  {m:1,w:'',t:'게임 규칙: 서류마다 제한 시간 안에 [적법] 또는 [위반] 도장! 틀리면 신뢰도 ♥ -1 (3번이면 그날 다시). 정확히 찾은 위반만 마지막 조사의 증거가 돼요. 다음 화면에서 판정 기준(규정집)을 먼저 볼게요.'}];
+function storyAt(i){const l=STORY[i];const w=l.w==='@P'?(PN?PN+' 노동감독관':'노동감독관')+' · 나':l.w==='민준'?'민준 · 진정인':l.w||'NARRATION';
+  $('#ovStory').innerHTML=`<h2>STAGE 2 · 출동! 노동감독관</h2>${mapHTML(l.m)}${l.crew?CREW():''}${l.job?JOBSCENE():''}${l.doc?DOC:''}${l.vn?vnHTML({'민준':'minjun','물류센터장':'boss','@P':'me'}[l.w]||'',l.vn,l.ov):''}<div class="dlg"><span class="w">${esc(w)}</span><p>${l.t}</p>${l.name?'<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="pname2" maxlength="8" placeholder="예: 김하늘" style="font:16px Noto Sans KR;min-height:44px;padding:0 12px;border-radius:10px;border:3px solid #ffd23f;width:min(220px,60vw)"><button class="go" id="pnok" type="button">이 이름으로 시작</button></p>':''}</div><p style="font-size:13px;opacity:.7">${i+1} / ${STORY.length} · ${l.name?'이름을 입력하세요':'눌러서 계속 ▶'}</p>`;show('#ovStory');SFX.click();
+  if(l.name){$('#pname2').value=PN;$('#pnok').onclick=e=>{e.stopPropagation();PN=($('#pname2').value||'').trim().slice(0,8);try{localStorage.setItem('bdf_name',PN)}catch(x){}S.si++;storyAt(S.si)};setTimeout(()=>{try{$('#pname2').focus()}catch(x){}},50)}}
+function begin(skip){S={day:1,cases:[],i:0,right:0,wrong:0,streak:0,best:0,missed:[],sel:new Set(),bribed:0,bd:{},clean:0,pause:false,lock:false,si:0,score:0,ev:{},ev1:{},hearts:3,ct:20};
+  newDay(1);if(skip){show(null);bgm(true);renderCase();return}S.pause=true;storyAt(0)}
+$('#ovStory').onclick=e=>{if(STORY[S.si].name)return;S.si++;if(S.si>=STORY.length){bgm(true);brief(1,renderCase)}else storyAt(S.si)};
+function goStep(n){ac();EP++;$('#fb').className='fb';$('#ta').className='toastA';$('#obj')&&$('#obj').classList.remove('on');['#ovDay','#ovBribe'].forEach(o=>$(o).style.justifyContent='');$('#snav').hidden=true;
+  if(n===0){begin(false);return}
+  begin(true);S.pause=true;show(null);
+  if(n<=3){newDay(n);brief(n,renderCase);return}
+  S.day=3;if(n===4){hearing();return}
+  S.ev=evMerge(0);S.right=statSum(0,'r');S.wrong=statSum(0,'w');S.missed=missedAll(0);S.injuryOk=P.injuryOk;S.clean=Object.keys(P.cleanDay).length;S.best=P.best;
+  S.fixes=P.fixes||[];S.hfail=P.hfail;S.hmiss=P.hmiss;S.score=statSum(0,'sc')+P.hearScore;S.fromSave=1;finale()}
+function navOpen(){if(S&&!S.pause){S.pause=true;S.navPaused=1}
+  $('#snavList').innerHTML=STEPS.map((t,i)=>{const ok=i<=P.max&&!(i===5&&!P.fixes);return `<button type="button" ${ok?`data-go="${i}"`:'disabled'} class="${ok?'':'lock'}">${i+1}. ${t}<small>${ok?(i<P.max||i===5?'다시 하기':'지금 단계'):'아직 잠김'}</small></button>`}).join('');
+  document.querySelectorAll('#snavList [data-go]').forEach(b=>b.onclick=()=>{const n=+b.dataset.go;$('#snavMsg').innerHTML=`<b>${n+1}. ${STEPS[n]}</b>(으)로 이동할까요?<br><small>${n>=1&&n<=3?'이 날을 다시 점검하면 이 날의 점수와 증거만 새 결과로 바뀌어요. 다른 날의 결과는 그대로예요.':n===4?'출석 조사를 다시 하면 시정 지시 결과가 새로 바뀌어요.':n===0?'사연부터 다시 봐요. 지금까지의 결과는 그대로 남아요.':'저장된 시정 지시 결과를 다시 봐요.'}</small><br><button type="button" class="tb2" id="snavGo" style="margin:8px 0 0">이동하기</button>`;$('#snavGo').onclick=()=>goStep(n)});
+  $('#snavMsg').innerHTML='';$('#snav').hidden=false}
+function navClose(){$('#snav').hidden=true;if(S&&S.navPaused){S.navPaused=0;S.pause=false}}
+$('#snavX').onclick=navClose;$('#snav').addEventListener('click',e=>{if(e.target===$('#snav'))navClose()});
+$('#bnav').onclick=()=>{SFX.click();navOpen()};
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.map');if(m&&P.max>=1){e.stopPropagation();navOpen()}},true);
+const EVALL={teenTime:1,time:1,break:1,wage:1,night:1,nPermit:1,premium:1,danger:1,contract:1,docs:1,permit15:1};
+let EP=0;const later=(f,ms)=>{const e=EP;return setTimeout(()=>{if(e===EP)f()},ms)};
+function tjump(t){ac();EP++;$('#fb').className='fb';$('#ta').className='toastA';$('#obj')&&$('#obj').classList.remove('on');['#ovDay','#ovBribe'].forEach(o=>$(o).style.justifyContent='');
+  if(t==='home'){bgm(false);if(S)S.pause=true;P=PFRESH();try{const x=JSON.parse(localStorage.getItem('bdf_s2')||'null');if(x)P={...PFRESH(),...x}}catch(e){}titleSync();show('#ovTitle');return}
+  P={...PFRESH(),temp:1};
+  if(!PN)PN='선생님';if(t==='story'){begin(false);return}
+  begin(true);S.pause=true;show(null);
+  const d=t==='d1'||t==='b1'?1:t==='d2'||t==='b2'?2:3;
+  if(d>=2){P.evDay[1]={teenTime:1,time:1,break:1,wage:1};P.bd[1]=1;P.cleanDay[1]=1}if(d>=3){P.evDay[2]={night:1,nPermit:1,premium:1};P.bd[2]=1;P.cleanDay[2]=1}P.max=d;
+  if(t==='hear'||t==='end'){P.evDay={1:{...EVALL}};P.bd={1:1,2:1,3:1};P.cleanDay={1:1,2:1,3:1};S.clean=3;P.injuryOk=1;P.stat={1:{r:18,w:0,sc:0}};P.max=4;S.injury=1;S.day=3;S.hfail=0;S.hmiss=0;
+    if(t==='hear'){hearing();return}S.fixes=HEAR.map(h=>[1,FIX[h.need][0],h.need]);finale();return}
+  newDay(d);
+  if(t[0]==='d'){brief(d,renderCase);return}
+  if(t[0]==='b'){S.i=BRIBE[d].at;S.bd[d]=1;bgm(true);renderCase();bribe(d);return}
+  if(t==='inj'){S.i=2;S.injury=1;bgm(true);renderCase();injury();return}}
+window.__storyOn=()=>{const o=document.getElementById('ovStory');return !!(o&&o.classList.contains('on')&&S&&S.si!=null&&S.si<STORY.length)};window.__skipStory=()=>{if(!window.__storyOn())return;for(let i=S.si;i<STORY.length;i++){if(STORY[i].name&&!PN){S.si=i;storyAt(i);return}}S.si=STORY.length;bgm(true);brief(1,renderCase)};window.__SFX=SFX;try{window.__FC=()=>[FACES,faceSVG]}catch(e){}let TPAUSED=false;function tPause(){if(S&&!S.pause){S.pause=true;TPAUSED=true}}function tResume(){if(TPAUSED&&S){S.pause=false}TPAUSED=false}
+/* ---------- 교사 모드: 제목 5번 연속 탭 → 비밀번호 ---------- */
+const TH=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),TPH=8068241;
+let TUN=false;try{TUN=sessionStorage.getItem('bdf_t')==='1'}catch(e){}
+const tq=id=>document.getElementById(id);
+function tSync(){tq('tlock').hidden=TUN;tq('tbody').hidden=!TUN;tq('tfab').hidden=!TUN}
+function tOpen(){tPause();tq('tmod').hidden=false;tSync();tq('terr').textContent='';if(!TUN)setTimeout(()=>{try{tq('tpin').focus()}catch(e){}},50)}
+function tClose(){tq('tmod').hidden=true;tResume()}
+(()=>{let taps=[];document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('h1,.ttlwrap,.go1,.ttl')))return;const n=Date.now();taps=taps.filter(t=>n-t<3000);taps.push(n);if(taps.length>=5){taps=[];tOpen()}});
+  addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&(e.key==='Y'||e.key==='y')){e.preventDefault();tOpen()}},true)})();
+tq('tclose').onclick=tClose;tq('tmod').addEventListener('click',e=>{if(e.target===tq('tmod'))tClose()});tq('tfab').onclick=tOpen;
+const tTry=()=>{if(TH(tq('tpin').value.trim())===TPH){TUN=true;try{sessionStorage.setItem('bdf_t','1')}catch(e){}tq('tpin').value='';tSync()}else{tq('terr').textContent='비밀번호가 맞지 않아요.';tq('tpin').value=''}};
+tq('tok').onclick=tTry;tq('tpin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tTry()}});
+tq('tlockb').onclick=()=>{TUN=false;try{sessionStorage.removeItem('bdf_t')}catch(e){}tSync();tClose()};
+document.querySelectorAll('#tmod [data-t]').forEach(b=>b.onclick=()=>{tq('tmod').hidden=true;TPAUSED=false;tjump(b.dataset.t)});
+tSync();
+function titleSync(){delete $('#bstart').dataset.sure;const c=P.max>=1&&!P.temp;$('#bcont').hidden=!c;$('#bstart').textContent=c?'처음부터 새로 하기':'근무 시작'}
+$('#bstart').onclick=()=>{ac();const B=$('#bstart');if(P.max>=1&&!P.temp&&!B.dataset.sure){B.dataset.sure='1';B.textContent='한 번 더 누르면 기록을 지우고 새로 시작해요';return}delete B.dataset.sure;P=PFRESH();psave();begin(false)};
+$('#bcont').onclick=()=>{ac();navOpen()};titleSync();
+(function ttlInit(){try{$('#ttlMe').innerHTML=faceSVG({...FACES.me,brow:'down',mouth:'smirk'});$('#ttlBoss').innerHTML=faceSVG(FACES.boss);
+  let g='';const box=(x,y,w,h,c)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="#000" stroke-width="3"/><rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="#e8d3a4" opacity=".8"/></g>`;
+  const cs=['#b07a45','#c48a52','#9c6a3a','#d39a5e'];
+  [20,1060].forEach(sx=>{for(let r=0;r<3;r++){const y=170+r*150;g+=`<rect x="${sx}" y="${y}" width="200" height="10" fill="#5b4b8a"/>`;for(let c=0;c<3;c++){const w=50+((r+c)%2)*12;g+=box(sx+8+c*64,y-w*.9,w,w*.9,cs[(r*3+c)%4])}}});
+  g+=`<rect x="0" y="660" width="1280" height="26" fill="#3b2f6e"/><g class="belt">`;for(let i=-1;i<13;i++)g+=box(i*110,616,54,44,cs[(i+4)%4]);g+=`</g>`;
+  $('#ttlBg').innerHTML=`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><style>.belt{animation:belt 6s linear infinite}@keyframes belt{to{transform:translateX(110px)}}@media(max-width:600px){
+ .bar{gap:4px 6px;padding:6px 8px}.bar .day{font-size:17px;flex-basis:100%}.pill{font-size:12px;padding:1px 8px}.bbtn,.bar .snd{min-height:30px!important;font-size:12px!important;padding:0 8px!important}
+ #pname,#who{display:none}
+ .map{gap:4px;margin-bottom:4px}.map i{display:none}.map span:not(.now){font-size:0;padding:0;width:14px;height:14px;border-width:2px}.map span.now{font-size:13px}
+}
+@media(max-width:600px){.crewrow{gap:4px 6px!important}.crewrow figure{width:30%!important;font-size:12px!important}.crewrow svg{width:56px!important;height:64px!important;border-width:2px!important}.crewrow small{display:none!important}.crewrow span{font-size:10.5px;padding:0 4px}}
+</style>${g}</svg>`}catch(e){}})();
+
+
+
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Enter'&&$('#pnok'))$('#pnok').click();return}
+  if(e.key==='Enter'&&$('#ovStory').classList.contains('on')){$('#ovStory').click();return}
+  if(e.key==='m'||e.key==='M')setMute(!muted)});
+
+/* per-case timer */
+let last=performance.now();setInterval(()=>{const now=performance.now(),dt=(now-last)/1000;last=now;
+  if(!S||S.pause||S.lock||document.querySelector('.ov.on'))return;S.ct-=dt;if(S.ct<=5&&Math.ceil(S.ct)!==S.lt){S.lt=Math.ceil(S.ct);SFX.tick()}
+  if(S.ct<=0){S.ct=0;$('#chips').classList.remove('on');finish(S.cases[S.i],judge(S.cases[S.i],S.day),[],true)}
+  bar()},100);
+}
+</script>
+
+<script>
+/* ===== 법대로 파이터 커리어 (공통 성장 시스템) ===== */
+(function(){
+const HUB='index.html';const SUBMIT='https://script.google.com/macros/s/AKfycbwAxFqAfPHxw0Ka3-U_p6xUayzz7KN6ia2oqkLaYtlzxed5dOJJGuOxr3Z4r4wOW1TSdg/exec';const SAME=!/^https?:/.test(HUB);
+const NOSTORE=(()=>{try{localStorage.setItem('bdf_probe','1');localStorage.removeItem('bdf_probe');return false}catch(e){return true}})();
+const INAPP=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|everytimeApp|DaumApps|BAND\//i.test(navigator.userAgent||'');
+function warnHTML(){const w=[];if(NOSTORE)w.push('⚠️ 이 브라우저는 기록 저장이 막혀 있어요(사생활 보호 모드 등). 새로고침하면 진행이 사라지니 <b>결과 화면의 코드를 꼭 적어 두세요.</b>');
+ if(INAPP)w.push('📱 카카오톡 같은 앱 안에서 열렸어요. 기록이 잘 이어지려면 오른쪽 위 메뉴(⋮ 또는 공유)에서 <b>「다른 브라우저로 열기」</b>로 크롬·사파리에서 여세요.');
+ return w.map(x=>`<p class="car-warn">${x}</p>`).join('')}const KITS=[[["시급 10,700원 확인", "2027년 최저임금은 시급 10,700원. 청소년·단기·주말 알바도 예외 없이 똑같아요. 최저임금보다 적게 주면 사용자는 3년 이하 징역 또는 2천만 원 이하 벌금을 받을 수 있어요(함께 받을 수도 있음).", "최저임금법 제6조·제28조 · 교과서 102쪽"], ["계약서는 쓰고, 한 부 받기", "일을 시작할 때 시급·근로 시간·휴일 등을 적은 근로계약서를 쓰고 한 부를 꼭 받아 두세요. 말로만 한 약속은 나중에 증명하기 어려워요. 18세 미만이면 부모님 동의서와 나이 증명서도 필요해요.", "근로기준법 제17조·제66조 · 교과서 106~107쪽"], ["주 15시간 + 개근 = 주휴수당", "1주 소정 근로 시간이 15시간 이상이고 정해진 근무일을 모두 나오면 1주에 1회 이상 유급 휴일이 생겨요. 청소년도 성인과 똑같아요.", "근로기준법 제55조 · 교과서 106쪽"], ["월급은 내 통장으로, 전액, 매달", "임금은 ① 본인에게 직접<br>② 돈으로<br>③ 전액을<br>④ 매월 1회 이상 정한 날에 줘야 해요. 상품권·물건 지급, 접시 값 공제, 부모님 통장 송금, 몇 달 몰아주기는 모두 안 돼요. 미성년자도 임금은 스스로 청구할 수 있어요.", "근로기준법 제43조·제68조 · 교과서 103·106쪽"], ["사장님 말이 다 갑질은 아니다", "부모님 동의서 요구, 8시간 근무 시 1시간 휴게, 매달 정한 날 전액 입금, 계약서 한 부 교부는 모두 법대로 하는 거예요. 무엇이 위법인지 구별하는 눈이 진짜 실력이에요.", "근로기준법 제17·43·54·66조"], ["증거 남기기", "급여명세서, 출퇴근 기록, 사장님과 주고받은 문자를 캡처해 두세요. 진정할 때 가장 큰 무기예요.", "교과서 105쪽"], ["막히면 ☎1350", "월급을 못 받았다면 고용노동부에 임금 체불 진정을 하거나 「근로 기준법」 위반으로 고소할 수 있어요. 상담: 고용노동부 고객상담센터(국번 없이, 평일 9~18시).", "교과서 105쪽 · 고용노동부"]], [["성인: 1일 8시간·1주 40시간", "당사자가 합의하면 1주 12시간까지 연장할 수 있어요.", "근로기준법 제50·53조 · 교과서 103쪽"], ["18세 미만: 1일 7시간·1주 35시간", "합의하면 1일 1시간, 1주 5시간까지만 연장할 수 있어요.", "근로기준법 제69조 · 교과서 106쪽"], ["휴게: 실제 근로 4시간 이상 → 30분, 8시간 이상 → 1시간", "쉬는 시간을 뺀 실제 근로 시간으로 따져요. 쉬는 시간은 일이 끝난 뒤가 아니라 근로 시간 도중에 줘야 해요.", "근로기준법 제54조 · 교과서 103쪽"], ["18세 미만 밤 10시~아침 6시·휴일 근로 금지", "본인 동의와 고용노동부 장관 인가가 둘 다 있을 때만 예외예요.", "근로기준법 제70조 · 교과서 106쪽"], ["연장·야간·휴일엔 가산수당", "성인도 연장, 밤 10시~아침 6시, 휴일에 일하면 시급의 50% 이상을 더 받아야 해요. (상시 5명 이상 사업장)", "근로기준법 제56조"], ["계약서는 누구나 · 18세 미만은 서류 더", "근로계약서는 누구나 써서 한 부 받아야 해요. 18세 미만은 가족관계증명서와 부모 동의서도 필요하고, 15세 미만은 취직인허증이 있어야 일할 수 있어요.", "근로기준법 제17·64·66조"], ["청소년은 위험한 일 X · 다치면 산재", "18세 미만은 지게차 운전·기름 취급 같은 위험 업무를 할 수 없어요. 일하다 다치면 아르바이트생도 산재보험으로 치료비와 보상을 받아요.", "근로기준법 제65·78조 · 산업재해보상보험법"], ["최저임금은 해마다 바뀐다", "2027년은 시급 10,700원. 작년 기준(10,320원)으로 주면 위반이에요.", "최저임금법 · 교과서 102쪽"], ["출퇴근 시간은 내가 직접 기록", "근무 시간을 캡처·메모해 두면 시간 위반을 증명하는 증거가 돼요. 막히면 ☎1350(고용노동부 고객상담센터, 평일 9~18시).", "교과서 105쪽 · 고용노동부"]], [["해고에는 정당한 이유", "회사 마음대로 해고할 수 없어요. 해고에는 정당한 이유가 있어야 해요. (상시 5명 이상 사업장)", "근로기준법 제23조 · 교과서 103쪽"], ["해고는 30일 전에 예고", "3개월 이상 일한 근로자를 해고하려면 30일 전에 알리거나, 30일분 이상의 통상임금을 줘야 해요. 직원 수와 상관없이 적용돼요.", "근로기준법 제26조 · 교과서 103쪽"], ["해고는 서면으로", "해고 사유와 시기를 서면으로 알려야 해요. 말로만 한 해고는 효력이 없어요. (상시 5명 이상 사업장)", "근로기준법 제27조 · 교과서 103쪽"], ["차별 금지", "성별, 국적, 신앙, 사회적 신분을 이유로 근로 조건을 차별할 수 없어요. 최저임금만 넘으면 되는 게 아니에요.", "근로기준법 제6조 · 교과서 103쪽"], ["법보다 나쁜 계약은 그 부분만 무효", "서명했더라도 법 기준보다 불리한 조항은 그 부분만 무효이고, 그 부분은 법 기준을 따라요.", "근로기준법 제15조 · 교과서 103쪽"], ["부당 해고는 3개월 안에 노동위원회", "부당 해고를 당하면 해고된 날부터 3개월 안에 지방 노동 위원회에 구제 신청을 하거나, 법원에 해고 무효 확인 소송을 낼 수 있어요.", "근로기준법 제28조 · 교과서 105쪽"]], [["근로 3권", "근로자는 단결권(노조 만들기·가입), 단체 교섭권(근로 조건 교섭), 단체 행동권(파업·태업)을 가져요.", "헌법 제33조 · 교과서 104쪽"], ["정당한 쟁의 행위는 책임 없음", "절차를 거친 정당한 쟁의 행위는 위법성이 조각되어 법적 책임을 지지 않아요. 단, 폭력·파괴 행위는 정당하지 않아요.", "노동조합법 제4조 · 교과서 104쪽"], ["부당 노동 행위 금지", "노조 가입·활동·파업 참가를 이유로 한 해고·불이익, 노조 가입·탈퇴를 고용 조건으로 삼기, 정당한 이유 없는 교섭 거부는 금지예요.", "노동조합법 제81조 · 교과서 104쪽"], ["구제 절차 3·10·15", "지방 노동 위원회 3개월 이내 → 불복 시 중앙 노동 위원회 10일 이내 → 불복 시 행정 소송 15일 이내. 법원에 해고 무효 확인 소송도 낼 수 있어요.", "근로기준법 제28조 · 노동조합법 제82조 · 교과서 105쪽"], ["노동 위원회", "근로자 위원·사용자 위원·공익 위원으로 구성된 합의제 행정 기관. 노사 분쟁을 조정하고 판정해요.", "교과서 105쪽"], ["화해는 신중하게", "판정 전에 서로 양보해 빨리 끝낼 수 있지만, 한번 성립하면 다시 구제 신청하거나 불복할 수 없어요.", "노동위원회법 제16조의3 · 교과서 105쪽"]]];
+KITS.push([["판별 열쇠", "① 회사끼리 합쳐져 경쟁이 사라졌나? → 기업 결합<br>② 여러 회사가 서로 짰나? → 담합<br>③ 1위 기업이 혼자 가격·생산량을 조절했나? → 지위 남용<br>④ 특정 거래 상대에게 부당한 조건을 강요했나? → 불공정 거래 행위", "교과서 114쪽을 바탕으로 정리"], ["공정 거래 위원회", "독점과 불공정 거래에 관한 사안을 심의·의결하는 정부 기관이에요. 법을 어긴 기업에 시정 명령이나 과징금을 부과하기도 해요.", "교과서 113쪽"], ["시장 지배적 지위 남용", "시장 지배적 사업자가 제품의 가격과 생산량을 부당하게 조절하는 행위는 금지돼요.", "독점 규제 및 공정 거래에 관한 법률 · 교과서 114쪽"], ["경쟁 제한적 기업 결합", "합병 등을 통해 일정한 거래 분야에서 실질적으로 경쟁을 제한하는 기업 결합은 금지돼요.", "독점 규제 및 공정 거래에 관한 법률 · 교과서 114쪽"], ["부당한 공동 행위(담합)", "기업끼리 짜고 가격을 정하거나 올리고, 시장을 나누어 경쟁을 피하는 행위는 금지돼요.", "독점 규제 및 공정 거래에 관한 법률 · 교과서 114쪽"], ["불공정 거래 행위", "거래 거절·차별 취급, 경쟁 사업자 배제·부당한 고객 유인, 계열 회사만 유리하게 거래, 끼워팔기는 금지돼요.", "독점 규제 및 공정 거래에 관한 법률 · 교과서 114쪽"], ["공정한 경쟁은 모두의 것", "공정한 경쟁은 기업이 더 나은 제품과 서비스를 내놓게 하고 경제 전체의 효율을 높여요. 경쟁을 막는 행위는 시장의 건전한 기능을 해치고 소비자에게 피해를 줘요.", "교과서 113쪽"]],
+[["소비자의 8가지 권리", "「소비자 기본법」은 안전할 권리, 알 권리, 선택할 권리, 의견을 반영시킬 권리, 피해를 보상받을 권리, 필요한 교육을 받을 권리, 단체를 조직하고 활동할 권리, 안전하고 쾌적한 환경에서 소비할 권리를 보장해요.", "소비자 기본법 · 교과서 115쪽"], ["온라인 구매는 7일 청약 철회", "통신 판매로 산 물건은 계약 서면을 받은 날, 또는 물건을 받은 날부터 7일 안에 마음이 바뀌어도 청약을 철회할 수 있어요. 매장에서 산 물건은 단순 변심 철회권은 없지만, 고장·불량이면 교환·환불·수리를 요구할 수 있어요.", "전자 상거래법 제17조 · 교과서 115쪽"], ["이런 판매는 금지", "거짓·과장·기만으로 유인하기, 청약 철회·계약 해지 방해하기, 주문 없이 물건 보내고 대금 청구하기는 금지돼요.", "전자 상거래법 · 교과서 115쪽"], ["먼저 사업자에게, 안 되면 소비자원", "사업자와 자율적으로 보상을 합의할 수 있어요. 신체·재산 피해뿐 아니라 정신적 피해도 보상받을 수 있어요. 안 되면 소비자 단체나 한국 소비자원의 도움을 받아요.", "교과서 116쪽"], ["☎ 1372 · 한국 소비자원 피해 구제", "국번 없이 1372(소비자 상담 센터)로 상담 → 피해 구제 신청 → 사업자 통보 → 사실 조사 → 합의 권고 → (합의 안 되면) 소비자 분쟁 조정 위원회 조정", "교과서 116쪽"], ["마지막 방법은 민사 소송", "조정 내용이 만족스럽지 않으면 민사 소송을 제기해 손해 배상을 청구할 수 있어요.", "교과서 116쪽"]],
+[["화재 조사관", "화재 현장을 감식해 불이 처음 난 곳과 원인을 밝혀요. 감식 결과는 책임을 가리는 중요한 증거가 돼요.", "교과서 116쪽 「법으로 보는 세상」"], ["제조물 책임법 제3조", "제조업자는 제조물의 결함으로 생명·신체 또는 재산에 손해를 입은 사람에게 손해를 배상해야 해요.", "제조물 책임법 제3조 ① · 교과서 116쪽"], ["세 가지만 보여 주면 결함으로 봐 줘요", "① 평소처럼 제대로 쓰다가 피해가 났다<br>② 원인이 제조사가 책임지는 곳(제품 안쪽 등)에 있다<br>③ 제품에 문제가 없었다면 보통 일어나지 않을 피해다. 이 세 가지를 보이면 특별한 사정이 없는 한 결함과 그로 인한 피해가 추정돼요.", "제조물 책임법 제3조의2 · 교과서 116쪽"], ["제품 자체 손해는 다른 길로", "망가진 그 제품 자체의 손해는 이 법의 배상에서 빠져요. 이때는 산 곳에 교환·환불·수리를 요구하고, 안 되면 한국 소비자원에 피해 구제를 신청해요.", "제조물 책임법 제3조 ① · 교과서 25쪽·116쪽"], ["왜 추정해 줄까?", "소비자 개인이 제품 결함을 직접 증명하고 제조사에 보상을 요구하기는 매우 어려워요. 그래서 세 가지 사실만 증명하면 결함을 추정해 줘요.", "교과서 116쪽"], ["특수 불법 행위", "「제조물 책임법」은 민법 외에 특수 불법 행위 책임을 정한 법 중 하나예요.", "교과서 29쪽"]]);
+const SAGA=[
+ {ic:'🛒',who:'서하 · 고2 · 한빛마트 겨울방학 알바',pro:'하루 6시간, 주 5일. 첫 월급으로 엄마 패딩을 사 드리려 했는데, 통장에 찍힌 돈은 105만 원.',stake:'계산한 154만 원보다 <b>49만 원</b> 적어요. 시급을 9,000원(최저임금 10,700원)으로 계산하고, 접시 값을 빼고, 주휴수당도 안 줬대요.',epi:'서하는 덜 받은 49만 원을 모두 받았다. 그 돈으로 엄마 생신에 따뜻한 패딩을 선물했다. 「모르면 당하는 거였구나.」 서하는 다음 알바부터 근로계약서를 꼭 쓰고 한 부를 받아 두기로 했다.',call:'☎ 1350'},
+ {ic:'📦',who:'민준 · 17세 · 물류센터 아르바이트',pro:'연말 택배 물량 때문에 매일 8시간 넘게, 어제는 밤 11시까지 박스를 옮겼어요. 쉬는 시간은 퇴근할 때 「몰아서」 준대요.',stake:'18세 미만은 밤 10시~아침 6시에 원칙적으로 일할 수 없어요. 형·누나들은 밤과 휴일에 일하고도 수당을 못 받았고요.',epi:'시정 지시 뒤 물류센터는 쉬는 시간을 일하는 도중에 주고, 청소년 직원은 밤 10시 전에 퇴근시켰다. 밀린 수당을 받은 지수 누나는 민준에게 치킨을 샀다. 「네가 1350에 전화한 덕분이야.」',call:'☎ 1350'},
+ {ic:'☕',who:'민서 · 22세 · 카페 바리스타',pro:'1년 넘게 일한 카페에서 「내일부터 나오지 마」 한마디로 잘렸어요. 서류 한 장 없이요.',stake:'다음 달 월세와 교통비가 당장 막막해요. 같은 일을 하는데 시급이 낮은 동료, 계약서에 속은 동료도 있어요.',epi:'기사가 나가자 비슷한 일을 겪은 사람들의 제보가 이어졌다. 민서는 기사를 들고 노동조합을 만들자는 동료들과 마주 앉았다. 「혼자가 아니었네요.」',call:'☎ 1350'},
+ {ic:'✊',who:'지호 · 19세 · 브루하우스 조합원',pro:'동료들과 노동조합을 만들자마자 사장님이 「이번 달까지만 나오라」고 했어요. 파업에 참여한 동료들은 월급이 깎였고요.',stake:'한 달 120시간 일해서 받는 128만 4천 원으로 등록금을 모으고 집 월세도 보태요. 잘리면 당장 다음 달부터 막막해요.',epi:'노동 위원회는 해고가 부당하다고 판정했다. 지호는 원래 자리로 돌아갔고, 해고 기간에 받지 못한 임금도 받게 됐다. 위원장 안과 조합원들은 첫 단체 교섭 날짜를 잡았다.',call:'☎ 1350'},
+ {ic:'🍦',who:'지우 · 고등학생 소비자 · 동네 문구점 사장님',pro:'어느 가게 아이스크림을 골라도 값이 똑같이 올랐어요. 단골 문구점은 큰 쇼핑몰 압박에 물건을 못 받아 문 닫을 위기래요.',stake:'경쟁이 사라지면 소비자는 비싸게 사고, 작은 가게는 실력과 상관없이 밀려나요.',epi:'시정 명령이 내려지자 회사들은 다시 각자 값을 정했고, 편의점마다 할인 행사가 돌아왔다. 문구점 사장님은 다시 물건을 받아 가게 불을 켰다.',call:'공정 거래 위원회'},
+ {ic:'👟',who:'서하 · STAGE 1의 그 서하',pro:'노무사님 덕분에 지켜 낸 첫 월급으로 「오늘만 90% 할인」 운동화를 샀어요. 그런데 사진과 다른 물건이 오고, 주문도 안 한 양말값까지 내래요.',stake:'알바로 힘들게 번 돈이에요. 환불 버튼은 숨겨져 있고, 쇼핑몰은 「세일 상품이라 환불 불가」라고 해요.',epi:'서하는 운동화값을 돌려받고, 양말값 청구도 취소됐다. 서하는 친구들 단톡방에 「환불 불가라고 써 있어도 7일 안이면 돼. 막히면 1372!」라고 남겼다.',call:'☎ 1372'},
+ {ic:'🔥',who:'갑 · 화재 피해 가족',pro:'집을 비운 사이 비데에서 불이 나 화장실이 다 탔어요. 연기를 마신 이웃분들은 병원에 다녀왔고요.',stake:'수리비만 약 600만 원(가상)에 이웃 병원비까지…. 「제조사 잘못을 증명해 오라」는데, 비데 속을 어떻게 알아요?',epi:'제조사는 감식 결과를 인정하고 화장실 수리비와 이웃들의 병원비를 배상했다. 망가진 비데는 산 가게에서 새것으로 바꿔 받았다. 갑은 이웃들에게 떡을 돌리며 사과했다.',call:'☎ 1372'}];
+function albumHTML(){return `<h3>📬 사연 앨범 · 내가 도운 사람들 ${SAGA.filter((s,i)=>D.g[i]>0).length} / ${SAGA.length}</h3><div class="car-album">${SAGA.map((s,i)=>D.g[i]>0?`<details class="alb on"><summary><span class="sg-ic">${s.ic}</span><b>${s.who}</b></summary><p>${s.epi}</p><p class="sg-call">${s.call}</p></details>`:`<div class="alb off"><span class="sg-ic">🔒</span><b>STAGE ${i+1}을 끝내면 열려요</b></div>`).join('')}</div>`}
+function sagaCard(){const s=SAGA[ST-1];if(!s)return'';return `<div class="car-saga"><div class="sg-ic">${s.ic}</div><div><b>📮 오늘의 사연 · ${s.who}</b><p>${s.pro}</p><p class="sg-st">💥 ${s.stake}</p></div></div>`}
+function openEpi(){const s=SAGA[ST-1];if(!s||sessionStorage.getItem('bdf_epi'+ST))return;try{sessionStorage.setItem('bdf_epi'+ST,'1')}catch(e){}
+ const m=modal(`<div class="car-epi"><div class="sg-ic big">${s.ic}</div><h3>📬 그 뒤 이야기</h3><p class="who">${s.who}</p><p>${s.epi}</p><p class="sg-call">비슷한 일을 겪는다면? <b>${s.call}</b></p><div class="car-row" style="justify-content:center"><button type="button" class="car-btn" id="carEpiOk">결과 보기</button></div></div>`);m.querySelector('#carEpiOk').onclick=()=>m.remove()}
+const JOBS=[['💼','공인노무사','STAGE 1 · 출동! 공인노무사'],['🪪','노동감독관','STAGE 2 · 출동! 노동감독관'],['📰','탐사기자','STAGE 3 · 출동! 탐사기자'],['⚖️','노동 변호사','STAGE 4 · 출동! 노동 변호사'],['🔎','공정 거래 조사관','STAGE 5 · 출동! 공정 거래 조사관'],['🎧','소비자 상담원','STAGE 6 · 출동! 소비자 상담원'],['🔥','화재 조사관','STAGE 7 · 출동! 화재 조사관']];const NST=JOBS.length;
+const ITEMS=[['🪴','화분',40,1],['🕰️','벽시계',60,1],['🖼️','근로기준법 액자',80,1],['☕','커피 머신',120,1],['🧶','러그',100,1],['📚','책장',150,1],['🪟','큰 창문',200,2],['🛋️','소파',250,2],['🐈','고양이 마스코트',300,2],['🏆','트로피',400,3],['🌈','네온 간판',500,3],['⚖️','황금 저울',700,4],
+ ['💡','스탠드 조명',90,1],['🚰','정수기',110,1],['📋','사건 화이트보드',220,2],['🎨','하늘색 벽지',180,2],['🪵','원목 마루',200,2],['🖥️','대형 모니터',260,2],['🪑','상담 테이블',280,2],
+ ['📜','헌법 제33조 액자',350,3],['🐠','수족관',450,3],['🐕','강아지 마스코트',420,3],['🔐','증거 금고',380,3],['🌌','별밤 벽지',400,3],['🌴','야자수 화분',360,3],
+ ['🟥','레드 카펫',600,4],['✨','샹들리에',0,'S2'],['🏅','명예의 전당 진열장',0,'G4'],['🌃','야경 창문',650,4],['🥇','황금 명패',0,'S4'],
+ ['🧯','소화기',250,-1],['📺','광고 감시 모니터',350,-1],['🛒','쇼핑 카트',300,-1],['🎧','상담 헤드셋 거치대',400,-2],['🗓️','7일 달력',380,-2],['🧪','감식 키트',420,-2],['🚒','미니 소방차',600,-3],['🏛️','소비자 권리 현판',550,-3],['🪩','미러볼',500,-3],['🎖️','소비자 수호 훈장',0,'C3'],['🪧','청약 철회 7일 포스터',180,-1],['🧾','영수증 보관함',150,-1],['🌿','몬스테라 화분',220,-1],['💺','상담 대기 의자',260,-1],['☎️','1372 상담 전화',320,-2],['🔍','상품 검사대',380,-2],['📢','공정 거래 배너',340,-2],['🛍️','쇼핑백 더미',300,-2],['🧸','곰 인형 마스코트',450,-3],['📊','피해 줄이기 상황판',520,-3],['🏆','소비자 보호 트로피',600,-3],['🌈','무지개 러그',480,-3],['💡','펜던트 조명',420,-3],['🎗️','소비자 수호자 명패',0,'CS1']];
+const TIERS=[[1,'💼 노동 상담실(위층) · 근로자 파트 배지 1개부터'],[2,'💼 노동 상담실 · 근로자 파트 배지 2개부터'],[3,'💼 노동 상담실 · 근로자 파트 배지 3개부터'],[4,'💼 노동 상담실 · 근로자 파트 완주(배지 4개)'],[-1,'🛒 소비자 상담실(아래층) · 소비자 파트 배지 1개부터'],[-2,'🛒 소비자 상담실 · 소비자 파트 배지 2개부터'],[-3,'🛒 소비자 상담실 · 소비자 파트 완주(배지 3개)'],['C','🎯 도전 아이템 · 조건을 달성하면 보수 없이 바로 받아요']];
+const MED=[[300,'🥉','동메달'],[600,'🥈','은메달'],[900,'🥇','금메달'],[1200,'💎','다이아 메달']];
+const medal=(d,i)=>{const v=d.c[i]*20;let m=-1;MED.forEach((x,k)=>{if(v>=x[0])m=k});return m};
+const nS=d=>d.g.filter(x=>x===4).length,nG=d=>[0,1,2,3].filter(i=>medal(d,i)>=2).length;
+const REQ={CS1:['소비자 파트에서 S등급 1개',d=>[4,5,6].some(i=>d.g[i]===4),d=>`소비자 파트 S등급 ${[4,5,6].filter(i=>d.g[i]===4).length}/1`],S2:['S등급 2개',d=>nS(d)>=2,d=>`S등급 ${nS(d)}/2`],S4:['S등급 4개',d=>nS(d)>=4,d=>`S등급 ${nS(d)}/4`],G4:['근로자 파트 네 스테이지 모두 🥇금메달 이상',d=>nG(d)>=4,d=>`금메달 이상 ${nG(d)}/4`],C3:['소비자 파트 세 스테이지 모두 S등급',d=>[4,5,6].filter(i=>d.g[i]===4).length>=3,d=>`소비자 파트 S등급 ${[4,5,6].filter(i=>d.g[i]===4).length}/3`]};
+const hasI=(d,i)=>i<30?((d.it>>i)&1):i<42?(((d.it2|0)>>(i-30))&1):(((d.it3|0)>>(i-42))&1),setI=(d,i)=>{if(i<30)d.it|=1<<i;else if(i<42)d.it2=(d.it2|0)|(1<<(i-30));else d.it3=(d.it3|0)|(1<<(i-42))};
+const pad7=e=>{const f=a=>{const r=(a||[]).map(x=>x|0);while(r.length<NST)r.push(0);return r.slice(0,NST)};return{g:f(e.g),c:f(e.c),it:e.it|0,it2:e.it2|0,it3:e.it3|0}};
+function grant(d){const got=[];ITEMS.forEach((x,i)=>{if(typeof x[3]==='string'&&!hasI(d,i)&&REQ[x[3]][1](d)){setI(d,i);got.push(x[1])}});return got}
+const wkB=d=>[0,1,2,3].filter(i=>d.g[i]>0).length,csB=d=>[4,5,6].filter(i=>d.g[i]>0).length,partOK=(d,n)=>n>=0?wkB(d)>=n:csB(d)>=-n;
+const reqOK=(d,x)=>typeof x[3]==='number'?partOK(d,x[3]):REQ[x[3]][1](d);
+const GR=['','C','B','A','S'],STAR={0:0,1:0,2:1,3:2,4:3},BONUS={1:50,2:100,3:200,4:300};
+const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let ST=null,D=pad7({}),R={coins:0,combo:0,done:0},cfg={};
+const load=()=>{const d=LS('bdf_car');if(d&&Array.isArray(d.g))D=pad7(d);const r=LS('bdf_run');if(r&&r.st===ST)R={coins:r.coins|0,combo:r.combo|0,done:r.done|0}};
+const save=()=>{LS('bdf_car',D);if(cfg.onChange)try{cfg.onChange(D)}catch(e){}LS('bdf_run',{st:ST,coins:R.coins,combo:R.combo,done:R.done})};
+const spent=d=>ITEMS.reduce((a,x,i)=>a+(hasI(d,i)?x[2]:0),0);
+const UNIT=20;const GBON={1:100,2:300,3:600,4:1000};const gbon=d=>d.g.reduce((a,x)=>a+(GBON[x]|0),0);const recs=d=>d.c.reduce((a,x)=>a+x*UNIT,0);const wallet=d=>Math.max(0,recs(d)+gbon(d)-spent(d));
+const stars=d=>d.g.reduce((a,x)=>a+STAR[x],0),badges=d=>d.g.filter(x=>x>0).length;
+const rank=d=>{const b=badges(d),s=stars(d);if(!b)return'예비 직업인';const wk=[0,1,2,3].every(i=>d.g[i]>0),cs=[4,5,6].every(i=>d.g[i]>0);if(wk&&cs)return s>=19?'전설의 생활 법 전문가':'생활 법 전문가';if(wk&&s>=10)return'전설의 노동 전문가';if(cs&&s>=7)return'소비자 보호 전문가';if(s>=9)return'에이스';if(s>=6)return'베테랑';if(s>=3)return'정식 전문가';return'수습'};
+const mult=()=>R.combo>=6?2:R.combo>=3?1.5:1;
+/* ---- 코드 ---- */
+/* 코드: 큰 정수 문법 없이 비트 배열로 계산 (오래된 휴대폰 브라우저 호환) */
+const hexBits=(hex,len)=>{const b=[];for(let i=hex.length-1;i>=0;i--){const v=parseInt(hex[i],16);for(let k=0;k<4;k++)b.push((v>>k)&1)}while(b.length<len)b.push(0);return b.slice(0,len)};
+const numOf=(bits,from,len)=>{let v=0;for(let i=len-1;i>=0;i--)v=v*2+(bits[from+i]||0);return v};
+const sumOf=(bits,n)=>{let s=0;for(let i=0;i<n;i++)s=(s*31+numOf(bits,i*8,8)+7)%256;return s};
+const bitsOf=t=>{const b=[];for(let i=0;i<t.length;i++){const v=AB.indexOf(t[i]);if(v<0)return null;for(let k=0;k<5;k++)b.push((v>>k)&1)}return b};
+const M70=hexBits('2B5A3C96E1B7D4',70),M52=hexBits('5A3C96E1B7',52),M112=hexBits('2B5A3C96E1B7D4F0A5C3E19B7D2A',112),M132=hexBits('2B5A3C96E1B7D4F0A5C3E19B7D2A6E1C9',132);
+function enc(d){d=pad7(d);const b=[];const put=(v,w)=>{for(let k=0;k<w;k++)b.push(Math.floor(v/Math.pow(2,k))%2)};d.g.forEach(g=>put(g,3));d.c.forEach(c=>put(Math.min(127,c),7));put((d.it>>>0)%1073741824,30);put((d.it2>>>0)%4096,12);put((d.it3>>>0)%1048576,20);
+  for(let i=0;i<132;i++)b[i]^=M132[i];const k=sumOf(b,17);put(k,8);let s='';for(let i=0;i<28;i++)s+=AB[numOf(b,i*5,5)];return s.match(/.{4}/g).join('-')}
+function decOld(t){const b=bitsOf(t);if(!b)return null;const ck=numOf(b,52,8);const n=b.slice(0,52).concat([0,0,0,0,0,0,0,0]);if(sumOf(n,7)!==ck)return null;for(let i=0;i<52;i++)n[i]^=M52[i];
+  let p=0;const get=w=>{const v=numOf(n,p,w);p+=w;return v};const g=[0,0,0,0].map(()=>get(3)),c=[0,0,0,0].map(()=>Math.round(get(7)/2)),it=get(12);if(g.some(x=>x>4))return null;return{g,c,it}}
+function dec28(t){const b=bitsOf(t);if(!b)return null;const ck=numOf(b,132,8);const n=b.slice(0,132);if(sumOf(n,17)!==ck)return null;for(let i=0;i<132;i++)n[i]^=M132[i];
+  let p=0;const get=w=>{const v=numOf(n,p,w);p+=w;return v};const g=[0,0,0,0,0,0,0].map(()=>get(3)),c=[0,0,0,0,0,0,0].map(()=>get(7)),it=get(30),it2=get(12),it3=get(20);if(g.some(x=>x>4))return null;return{g,c,it,it2,it3}}
+function dec(str){const r=dec0(str);return r?pad7(r):null}
+function dec24(t){const b=bitsOf(t);if(!b)return null;const ck=numOf(b,112,8);const n=b.slice(0,112);if(sumOf(n,14)!==ck)return null;for(let i=0;i<112;i++)n[i]^=M112[i];
+  let p=0;const get=w=>{const v=numOf(n,p,w);p+=w;return v};const g=[0,0,0,0,0,0,0].map(()=>get(3)),c=[0,0,0,0,0,0,0].map(()=>get(7)),it=get(30),it2=get(12);if(g.some(x=>x>4))return null;return{g,c,it,it2}}
+function dec0(str){const t=String(str||'').toUpperCase().replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V');if(t.length===12)return decOld(t);if(t.length===24)return dec24(t);if(t.length===28)return dec28(t);if(t.length!==16)return null;
+  const b=bitsOf(t);if(!b)return null;const ck=numOf(b,70,8);if(b[78]||b[79])return null;const n=b.slice(0,70).concat([0,0]);if(sumOf(n,9)!==ck)return null;for(let i=0;i<70;i++)n[i]^=M70[i];
+  let p=0;const get=w=>{const v=numOf(n,p,w);p+=w;return v};const g=[0,0,0,0].map(()=>get(3)),c=[0,0,0,0].map(()=>get(7)),it=get(30);if(g.some(x=>x>4))return null;return{g,c,it}}
+const merge=e=>{e=pad7(e);D=pad7(D);D.g=D.g.map((x,i)=>Math.max(x,e.g[i]));D.c=D.c.map((x,i)=>Math.max(x,e.c[i]));D.it|=e.it;D.it2=(D.it2|0)|(e.it2|0);save()};
+/* ---- 화면 ---- */
+const css=`.car-hud{position:fixed;right:10px;bottom:10px;z-index:997;display:flex;gap:6px;align-items:center;padding:5px 12px;border:3px solid #000;border-radius:999px;background:#ffd23f;color:#1a1030;font:900 14px 'Noto Sans KR',sans-serif;box-shadow:0 4px 0 #000;pointer-events:none;transition:transform .15s}
+.car-rk{width:100%;font-size:14px}.car-rk td,.car-rk th{text-align:center;padding:5px 3px}.car-rk tr.me td{background:#fff3cd;font-weight:900}.car-rko{margin-top:6px}.car-hud.bump{transform:scale(1.18)}@keyframes carIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes carPop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}.car-enter>*{animation:carIn .38s ease-out both}.car-enter>*:nth-child(2){animation-delay:.04s}.car-enter>*:nth-child(3){animation-delay:.08s}.car-enter>*:nth-child(n+4){animation-delay:.12s}.ov.car-enter>*{animation:carIn .32s ease-out both}.kc{position:relative;min-height:58px;transition:background .25s,transform .12s}.kc:active{transform:translateY(2px)}.kc:not(.done){font-size:0!important;background:#fff8dc!important;border-style:dashed!important}.kc:not(.done) small{display:none!important}.kc b{font-size:19px!important;line-height:1.35}.kc .ck{font-size:13px!important;font-weight:900;padding:2px 8px;border-radius:999px;background:#ffe14d;color:#1a1030!important;float:right;margin:0 0 4px 6px}.kc.done{font-size:16px!important;line-height:1.7;color:#1a1626!important;animation:carPop .3s ease-out}.kc.done .ck{background:#d9f7e4;color:#1f8a4c!important}.kc.done small{font-size:13.5px!important;color:#555!important;margin-top:6px}.law{font-size:16px!important;line-height:1.7!important}.fixp{font-size:16px;line-height:1.7}.fixp.on{animation:carIn .3s ease-out}.fix,.fixb{font-size:16px!important}.dlg p{line-height:1.7}@media (prefers-reduced-motion:reduce){.car-enter>*,.ov.car-enter>*,.kc.done,.fixp.on{animation:none!important}}.car-skip{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:12px;z-index:998;display:flex;flex-direction:column;align-items:center;min-height:44px;padding:6px 14px;border:3px solid #000;border-radius:12px;background:#fff;color:#1a1030;font:900 15px 'Noto Sans KR',sans-serif;box-shadow:0 4px 0 #000;cursor:pointer}.car-skip small{font-size:11.5px;font-weight:700;color:#555}.car-skip[hidden],.car-hb[hidden],.car-hint[hidden]{display:none!important}.car-hb{min-height:40px;padding:0 12px;border:2px solid #ffd23f;border-radius:999px;background:#ffd23f;color:#1a1030;font:900 14px 'Noto Sans KR',sans-serif;cursor:pointer;margin-left:4px}.car-hint{position:fixed;inset:0;z-index:1000;background:rgba(10,8,20,.72);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 10px}.car-hin{max-width:620px;margin:0 auto;background:#fffaf0;color:#1a1626;border:4px solid #000;border-radius:16px;padding:16px;box-shadow:0 6px 0 #000;font-family:'Noto Sans KR',sans-serif}.car-hin h3{margin:0 0 4px;font:900 19px 'Noto Sans KR',sans-serif;color:#3b2f6e}.car-hk{border:2px solid #3b2f6e;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}.car-hk b{font-size:15.5px}.car-hk p{margin:4px 0;font-size:14.5px;line-height:1.55}.car-hk small{font-size:12.5px;color:#555}#carHx{width:100%!important;min-height:46px!important;margin-top:6px!important}@media(max-width:600px){.bar .day{display:none!important}.bar .bbtn,.bar .snd,.bar #sndb{padding:0 9px!important;font-size:12.5px!important}.bar{gap:4px 5px!important}}@media(max-width:700px){.car-hud{transition:transform .15s,opacity .4s}.car-hud.hide{opacity:0}.bar button,.bar .bbtn,.bar .snd{min-height:40px!important}#carBox .car-sf input{width:100%!important;min-width:0;letter-spacing:normal}}#carBox .car-sf{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}@media(max-width:700px){#carBox .car-sf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.car-hud .cb{background:#1a1030;color:#ffd23f;border-radius:999px;padding:0 7px;font-size:12px}
+.car-fl{position:fixed;z-index:1001;pointer-events:none;font:900 20px 'Noto Sans KR',sans-serif;color:#ffd23f;-webkit-text-stroke:1px #000;text-shadow:0 2px 0 #000;animation:carfl .9s ease-out forwards}
+@keyframes carfl{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-60px);opacity:0}}
+.car-box{width:100%;max-width:1200px;margin:14px auto;background:#fffaf0;color:#1a1626;border:3px solid #000;border-radius:16px;box-shadow:0 6px 0 #000;padding:14px 16px;text-align:left;font-family:'Noto Sans KR',sans-serif}
+#carBox h3{margin:0 0 4px;font:900 20px 'Noto Sans KR',sans-serif;color:#3b2f6e}.car-box .car-sub{margin:0 0 10px;font-size:14px;color:#555}
+.car-earn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.car-earn span{background:#efe9ff;border:2px solid #3b2f6e;border-radius:10px;padding:4px 10px;font-weight:900;font-size:14px}
+.car-earn span.big{background:#ffd23f}
+.car-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}@media(max-width:700px){.car-grid{grid-template-columns:1fr}}
+.car-ofs{padding:4px 0}@media(min-width:701px){.car-grid>div:first-child .car-badges{grid-template-columns:repeat(7,1fr);gap:4px}.car-grid>div:first-child .car-bd{font-size:10.5px;padding:4px 1px}.car-grid>div:first-child .car-bd i{font-size:20px}.car-grid>div:first-child{position:sticky;top:6px;align-self:start;max-height:calc(100vh - 12px);overflow:auto;z-index:3;background:#fffaf0;scrollbar-width:thin}}.car-ownd{margin:0 0 6px;font-size:13px;font-weight:800;color:#1f5a33;background:#d9f7e4;border:2px solid #1f8a4c;border-radius:10px;padding:4px 8px;line-height:1.8}.car-ownd span{font-size:18px;margin-right:2px}.car-ownd.all{text-align:center}.car-office .car-it.car-new{animation:carNew 1.2s ease 2}@keyframes carNew{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 3px #ff7a00)}}.car-newmsg{margin:4px 0 0;background:#ffd23f;border:2px solid #000;border-radius:10px;padding:4px 10px;font-weight:900;font-size:14px;text-align:center;animation:carPop .3s ease}.car-ofs .car-office{max-height:calc(100vh - 230px);min-height:300px;width:auto;max-width:100%;margin:0 auto}@media(max-width:700px){.car-grid>div:first-child{display:contents}.car-ofs{position:sticky;top:0;z-index:5;background:#fffaf0;padding:4px 0 6px;box-shadow:0 8px 8px -8px rgba(0,0,0,.45)}.car-ofs .car-office{max-height:34vh;width:auto;max-width:100%;margin:0 auto}.car-grid>div:last-child .car-wal{position:static;border:0}.car-rank .rkw{display:inline!important}}.car-brk{margin:-2px 0 8px;font-size:12.5px;line-height:1.5;color:#5a4f6e}.car-brk small{font-size:11.5px;color:#6b6280}@media(prefers-reduced-motion:reduce){.car-office .car-it.car-new{animation:none;filter:drop-shadow(0 0 6px #ffd23f)}}
+.car-recb{cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:14px!important;min-height:44px;line-height:1.45;flex-basis:100%;max-width:max-content}.car-recb u{font-weight:900;color:#ffd23f}.car-mycode{font:900 20px ui-monospace,monospace;letter-spacing:1px;background:#1a1030;color:#ffd23f;border-radius:10px;padding:10px;text-align:center;word-break:break-all;user-select:all;-webkit-user-select:all}
+.sdots{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 8px}.sdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid #ffd23f}.sdots i.ok{background:#3fdc86}.sdots i.cur{background:#ffd23f;transform:scale(1.25)}.sdots span{font-weight:900;color:#ffd23f;font-size:14px;margin-left:4px}
+.sld{width:100%;max-width:640px;box-sizing:border-box;margin:0 auto;background:#fffaf0;color:#1a1626;border:3px solid #000;border-top:10px solid var(--c,#ffd23f);border-radius:16px;padding:16px 18px;box-shadow:0 6px 0 #000;font:700 17px/1.7 'Noto Sans KR',sans-serif;text-align:left;animation:sldIn .35s ease}
+.sld h3{margin:0 0 6px;font-size:21px;line-height:1.35}.sld .tag{display:inline-block;background:var(--c,#3b2f6e);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:900;margin-bottom:6px}.sld .row{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#efe9ff;animation:sldIn .35s ease both}.sld .row b{display:block;font-size:13.5px;color:#3b2f6e}.sld .row.h{background:#ffe3e0}.sld .row.h b{color:#b3261e}.sld .row:nth-child(3){animation-delay:.12s}.sld .row:nth-child(4){animation-delay:.24s}.sld .row:nth-child(5){animation-delay:.36s}.sld .row:nth-child(6){animation-delay:.48s}.sld small{color:#555;font-size:13px}
+.sld.shut{padding:0;border-style:dashed;border-top-style:solid}.sfront{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;min-height:170px;justify-content:center;background:none;border:0;cursor:pointer;font:900 20px/1.4 'Noto Sans KR',sans-serif;color:#1a1626;padding:18px}.sfront .big{font-size:52px}.sk2{font-size:15px;color:#8a6400;animation:carPulse 1.2s ease-in-out infinite}
+.btn.ghost{background:#fff!important;color:#1a1626!important}.snav{display:flex;gap:8px;justify-content:center;margin:12px 0 0}.snav .btn{margin:0}
+@keyframes sldIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes carPulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.sld,.sld .row{animation:none}.sk2{animation:none}}
+.car-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0 0 14px}.alb{border:3px solid #000;border-radius:12px;background:#fff;padding:8px 10px;font:700 14px/1.55 'Noto Sans KR',sans-serif;box-shadow:0 3px 0 #000}.alb summary{display:flex;gap:8px;align-items:center;cursor:pointer;list-style:none;min-height:40px}.alb summary::-webkit-details-marker{display:none}.alb .sg-ic{font-size:28px}.alb.off{opacity:.5;display:flex;gap:8px;align-items:center}.alb p{margin:6px 0 0}
+#carMood{position:fixed;left:10px;bottom:10px;z-index:996;display:flex;gap:6px;align-items:center;background:#fffaf0;color:#1a1626;border:3px solid #000;border-radius:14px;padding:4px 10px 4px 4px;box-shadow:0 4px 0 #000;pointer-events:none;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s;font:700 13px 'Noto Sans KR',sans-serif;max-width:220px}#carMood.on{opacity:1;transform:none}#carMood svg{flex:none;width:46px;height:52px;border-radius:8px;border:2px solid #000;background:#fff}#carMood .mf{flex:none;font-size:36px}#carMood b{display:block;font-size:12px;color:#5a3b9e}#carMood span{display:block}#carMood i{display:block;height:6px;margin-top:3px;border-radius:3px;background:linear-gradient(90deg,#3fdc86 var(--m),#ddd var(--m));width:110px}#carMood.bad{border-color:#c01818}#carMood.ok{border-color:#1f8a4c}@media(prefers-reduced-motion:reduce){#carMood{transition:none;transform:none}}
+.cab{color-scheme:light;color:#1a1626}.sld .tag{background:#fff!important;background:color-mix(in srgb,var(--c,#3b2f6e) 22%,#fff)!important;color:#1a1626!important;border:2px solid var(--c,#3b2f6e)}.tbar span{color:#fff!important;text-shadow:0 0 3px #000,0 0 2px #000,0 1px 0 #000}[class*=car-],#carMood{color-scheme:light}.car-saga{flex-basis:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fffaf0;color:#1a1626;border:3px solid #000;border-left:8px solid #ff8f1f;border-radius:12px;padding:8px 12px;box-shadow:0 4px 0 #000;font:700 14px/1.55 'Noto Sans KR',sans-serif;max-width:640px;margin:0 auto 4px;animation:sldIn .4s ease}.car-saga b{font-size:14.5px;color:#b3261e}.car-saga p{margin:3px 0 0;display:block!important;font-size:14px!important;color:#1a1626!important;line-height:1.55!important;max-height:none!important}.sg-st{background:#ffe3e0;border-radius:8px;padding:4px 8px}.sg-ic{font-size:34px!important;line-height:1;flex:none;width:44px;text-align:center}.sg-ic.big{font-size:56px;text-align:center}.car-epi{text-align:center;font:700 16px/1.7 'Noto Sans KR',sans-serif}.car-epi h3{margin:4px 0}.car-epi .who{color:#5a3b9e;font-weight:900;margin:0}.car-epi p{text-align:left}.car-epi .who{text-align:center}.sg-call{background:#efe9ff;border-radius:10px;padding:6px 10px;text-align:center!important}.sg-call b{font-size:20px;color:#b3261e}@media(prefers-reduced-motion:reduce){.car-saga{animation:none}}
+.car-rank .rkw{display:none;color:#8a6400}html body,html body *{word-break:keep-all;overflow-wrap:break-word}
+.car-office{width:100%;border:3px solid #000;border-radius:12px;display:block;background:#f3e9d2}
+.car-rank{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0;font-weight:900}.car-rank b{font-size:18px;color:#7a3cff}
+.car-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.car-bd{text-align:center;border:2px solid #000;border-radius:12px;padding:6px 2px;background:#fff;font-size:12px;font-weight:900;line-height:1.3}
+.car-bd i{display:block;font-style:normal;font-size:26px}.car-bd em{display:inline-block;font-style:normal;background:#1a1030;color:#ffd23f;border-radius:6px;padding:0 6px;margin-top:2px}.car-bd.off{opacity:.35;filter:grayscale(1)}.car-bd.now{box-shadow:0 0 0 3px #ffd23f}
+.car-shop{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}@media(max-width:330px){.car-shop{grid-template-columns:repeat(2,1fr)}}
+#carBox .car-shop button{margin:0;width:auto;box-shadow:none;border:2px solid #000;border-radius:10px;background:#fff;padding:6px 4px;font:800 12px 'Noto Sans KR',sans-serif;cursor:pointer;line-height:1.3;color:#1a1626;min-height:58px}
+#carBox .car-shop button i{display:block;font-style:normal;font-size:22px}#carBox .car-shop button.own{background:#d9f7e4;border-color:#1f8a4c}#carBox .car-shop button:disabled:not(.own){opacity:.45;cursor:not-allowed}
+.car-wal{font:900 22px 'Noto Sans KR',sans-serif;margin:0 0 6px;position:sticky;top:0;z-index:2;background:#fffaf0;padding:6px 8px;border-bottom:2px solid #e6dcc4;border-radius:0 0 10px 10px}.car-wal small{font-size:13px;color:#666;font-weight:700}
+.car-agrow{display:flex!important;flex-wrap:nowrap;max-width:880px;gap:10px;justify-content:center;align-items:stretch;margin:16px auto}.car-agrow>*{margin:0!important;flex:1 1 0;max-width:420px}@media(max-width:600px){.car-agrow{flex-direction:column;align-items:stretch}.car-agrow>*{max-width:none}}
+.car-next{display:inline-flex;align-items:center;justify-content:center;border:3px solid #000;border-radius:12px;background:#3fdc86;color:#0d2a18;font:400 clamp(16px,2.4vw,22px) 'Black Han Sans','Noto Sans KR',sans-serif;padding:10px 22px;min-height:44px;box-shadow:0 5px 0 #000;text-decoration:none;cursor:pointer}.car-next.dis{background:#555;color:#ddd;cursor:not-allowed;box-shadow:0 5px 0 #000}.car-dis{opacity:.45;pointer-events:none;text-decoration:line-through}
+.car-chase{margin:0 0 12px;background:#eafff1;border:2px solid #1f8a4c;border-radius:12px;padding:8px 12px;font-size:14px}.car-chase ul{margin:4px 0 0;padding-left:18px}.car-chase li{margin:2px 0}
+.car-send{margin-top:12px;padding:12px;border:3px solid #1f8a4c;border-radius:12px;background:#eafff1}.car-send>b{font-size:17px;color:#1f5a33}.car-send p{margin:4px 0;font-size:14px}.car-sf{display:grid;grid-template-columns:1fr 1fr 2fr;gap:6px;margin-top:6px}.car-sf label{display:flex;flex-direction:column;font-weight:900;font-size:12px;gap:2px}.car-sf input{font:800 16px 'Noto Sans KR',sans-serif;padding:7px;border:2px solid #000;border-radius:8px;width:100%;box-sizing:border-box}@media(max-width:420px){.car-sf{grid-template-columns:1fr 1fr}.car-sf label:last-child{grid-column:1/-1}}
+.car-title.out{margin:12px auto 4px}.car-title[hidden]{display:none!important}
+button,a,.cc,.bin,.qcard,.hs,.chip,.rnode,.ev,.kc,.kitc,.sk,[data-m],.car-shop button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+.sk,[data-m],#ultb,.pad,.pad *,.bin,.qcard,.sw,#sw{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.car-warn{flex-basis:100%;margin:4px 0;background:#fff3cd;color:#5a3b00;border:2px solid #b8860b;border-radius:10px;padding:6px 10px;font:700 13px/1.45 'Noto Sans KR',sans-serif;text-align:left}
+.car-office.edit{touch-action:none;outline:3px dashed #7a3cff;outline-offset:2px}.car-office.edit .car-it{cursor:grab}.car-office.edit .car-it:hover,.car-office .car-it.drag{filter:drop-shadow(0 0 4px #7a3cff) drop-shadow(0 0 2px #fff)}.car-office .car-it.drag{cursor:grabbing}.car-sc{transform-box:fill-box;transform-origin:50% 100%}.car-office .car-it.sel{filter:drop-shadow(0 0 3px #7a3cff) drop-shadow(0 0 6px #ffd23f)}.car-sz{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0;padding:6px 8px;background:#efe9ff;border:2px solid #7a3cff;border-radius:10px;font-weight:900;font-size:14px}.car-sz span{flex:1 1 100%}.car-sz b{min-width:46px;text-align:center}#carBox .car-sz button,.car-sz button{margin:0;width:auto;min-height:40px;padding:4px 12px;border:2px solid #000;border-radius:8px;background:#fff;font:900 14px 'Noto Sans KR',sans-serif;box-shadow:none;cursor:pointer;color:#1a1626}.car-sz button:disabled{opacity:.4;cursor:not-allowed}.car-edhint{margin:4px 0 0;font-size:13px;font-weight:800;color:#5a3b9e}
+.car-tier{margin:10px 0 4px;font-weight:900;font-size:13px;color:#3b2f6e}.car-tier.off{color:#999}.car-lock{margin:0 0 8px;background:#fff3cd;border:2px solid #b8860b;color:#5a3b00;border-radius:10px;padding:6px 10px;font-weight:900;font-size:13px}.car-got{margin:0 0 8px;background:#fff3cd;border:2px solid #ffd23f;border-radius:10px;padding:6px 10px;font-weight:900;font-size:14px;color:#5a3b00}.car-shop button small{font-size:12px;font-weight:700;color:#666}.car-own{margin:0;font-size:13px;font-weight:800;color:#555}.car-code{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px;border:3px dashed #3b2f6e;border-radius:12px;background:#f3efff}
+.car-code b{font:900 clamp(13px,3.6vw,22px) ui-monospace,Consolas,monospace;letter-spacing:.5px;color:#1a1030;white-space:normal;overflow-wrap:anywhere;max-width:100%}.car-peek{margin:0 0 6px;font-size:20px;letter-spacing:4px;opacity:.45;filter:grayscale(1)}.car-code p{flex-basis:100%;margin:0;font-size:13px;color:#444}
+.car-btn,#carBox .car-btn,.car-title .car-btn{margin:0!important;width:auto!important;border:3px solid #000!important;border-radius:10px!important;background:#ffd23f!important;color:#1a1030!important;font:900 14px 'Noto Sans KR',sans-serif!important;padding:6px 12px!important;cursor:pointer!important;box-shadow:0 3px 0 #000!important;min-height:38px!important}
+.car-btn.alt,#carBox .car-btn.alt,.car-title .car-btn.alt{background:#fff!important}.car-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.car-title{margin:12px auto 0;max-width:520px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font:800 14px 'Noto Sans KR',sans-serif;color:#fff}
+.car-title .car-mini{background:rgba(0,0,0,.35);border:2px solid #ffd23f;border-radius:999px;padding:4px 12px}
+.car-m{position:fixed;inset:0;z-index:1002;background:rgba(10,6,24,.75);display:flex;align-items:center;justify-content:center;padding:14px}
+.car-m>div{background:#fffaf0;color:#1a1626;border:3px solid #000;border-radius:16px;box-shadow:0 6px 0 #000;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:16px;position:relative;font-family:'Noto Sans KR',sans-serif;text-align:left}
+.car-m .car-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;cursor:pointer}
+.car-m input{font:900 20px ui-monospace,Consolas,monospace;letter-spacing:2px;padding:8px;border:3px solid #000;border-radius:10px;width:100%;box-sizing:border-box;text-transform:uppercase}
+.car-dex h4{margin:12px 0 6px;font-size:15px}.car-dex .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.car-dex button{border:2px solid #000;border-radius:10px;background:#fff;padding:8px;text-align:left;font:800 13px 'Noto Sans KR',sans-serif;cursor:pointer;color:#1a1626}
+.car-dex button.lock{background:#ddd;color:#888;cursor:not-allowed}.car-dex .car-dd{grid-column:1/-1;background:#f3efff;border:2px solid #3b2f6e;border-radius:10px;padding:8px 10px;font-size:14px}
+.car-cert{border:8px double #b8860b;border-radius:10px;padding:18px;text-align:center;background:linear-gradient(#fffdf3,#fff4d6)}
+.car-cert h2{font:900 26px 'Noto Sans KR',serif;margin:0 0 6px;color:#5a3b00}.car-cert .nm{margin:10px 0}.car-cert .nm input{font:900 26px 'Noto Sans KR',sans-serif;text-align:center;border:0;border-bottom:3px dashed #b8860b;background:transparent;color:#1a1030;width:min(320px,90%);padding:2px 4px;outline:none}.car-cert .nm input:focus{border-bottom-style:solid}.car-cert .nm input::placeholder{color:#c9a85a;font-size:18px}.car-nmh{margin:-4px 0 6px;font-size:13px;font-weight:900;color:#b8860b}
+.car-msg{font-weight:900;margin-top:8px}.car-tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.car-tt td,.car-tt th{border:1px solid #999;padding:4px 6px;text-align:center}`;
+function addCss(){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}
+let hud,lastXY=null;
+function hudR(){if(!hud)return;const best=ST>0?D.c[ST-1]*UNIT:0;hud.innerHTML=`💰 이번 판 ${R.coins.toLocaleString()}${mult()>1?` <span class="cb">🔥×${mult()}</span>`:''}${best?(R.coins>best?' <span class="cb">🆕 기록 경신 중!</span>':` <span style="font-size:12px;opacity:.75">/ 최고 ${best.toLocaleString()}</span>`):''}`;hud.style.display=(R.done||document.querySelector('.ov.on'))?'none':'';if(matchMedia('(max-width:700px)').matches){if(!R.coins){hud.classList.add('hide');return}hud.classList.remove('hide');clearTimeout(hudR.t);hudR.t=setTimeout(()=>hud.classList.add('hide'),2600)}}
+function flo(t){const x=lastXY?lastXY[0]:window.innerWidth-70,y=lastXY?lastXY[1]-20:window.innerHeight-60;const e=document.createElement('div');e.className='car-fl';e.textContent=t;e.style.left=Math.min(window.innerWidth-40,Math.max(40,x))+'px';e.style.top=Math.max(30,y)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
+let MOOD=30;const VKEY=[null,'minjun','minseo','jiho','cus','seoha','gap'];
+function react(ok,fail){try{if(R.done&&!fail)return;MOOD=fail?0:Math.max(0,Math.min(100,MOOD+(ok?7:-6)));let el=document.getElementById('carMood');if(!el){el=document.createElement('div');el.id='carMood';document.body.appendChild(el)}
+ const k=VKEY[ST-1],nm=(SAGA[ST-1]||{}).who||'';const nmS=nm.split(' · ')[0];
+ const ov=ok?{mouth:'smile',eyes:'smile',brow:'up'}:{mouth:'open',brow:'sad',eyes:'wide'};let face='';
+ try{const fc=window.__FC&&window.__FC();if(k&&fc&&fc[0][k])face=`<svg viewBox="0 0 140 160">${fc[1](Object.assign({},fc[0][k],ov))}</svg>`}catch(e){}
+ if(!face)face=`<span class="mf">${ok?'😊':'😢'}</span>`;
+ const L=fail?['이대로는 도움을 못 받아요… 다시 도와주세요']:ok?['고마워요!','희망이 보여요!','맞아요, 그거예요!','조금 마음이 놓여요']:['어떡하죠…','그게 아닌 것 같아요…','다시 봐 주세요…'];
+ el.className=ok?'ok on':'bad on';el.innerHTML=`${face}<div><b>${nmS}</b><span>${L[Math.floor(Math.random()*L.length)]}</span><i style="--m:${MOOD}%"></i></div>`;
+ clearTimeout(react.t);react.t=setTimeout(()=>el.classList.remove('on'),fail?3000:1500)}catch(e){}}
+function moodFail(){react(false,true)}
+function hit(ok){react(ok);if(R.done)return;if(ok){R.combo++;const g=Math.round(20*mult());R.coins+=g;flo('+'+g+'💰'+(mult()>1?' 🔥':''));if(hud){hud.classList.add('bump');setTimeout(()=>hud.classList.remove('bump'),150)}}else R.combo=0;save();hudR()}
+function restart(){R={coins:0,combo:0,done:0};save();hudR()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const name=()=>{const n=LS('bdf_name');return typeof n==='string'?n:(()=>{try{return localStorage.getItem('bdf_name')||''}catch(e){return''}})()};
+/* 사무실 그림 */
+const posLoad=()=>{try{return JSON.parse(localStorage.getItem('bdf_pos')||'{}')||{}}catch(e){return{}}};const posSave=P=>{try{localStorage.setItem('bdf_pos',JSON.stringify(P))}catch(e){}};let EDIT=false;
+const FY=256,FL2={33:[-140,58],31:[-100,-6]};let SEL=-1;
+function office(d){const o=i=>hasI(d,i);const POS=posLoad();const G=(i,str)=>{if(i===16||i===23)return str;const q=POS[i]||[0,0];const sc=+q[2]||1;const g=`<g class="car-it" data-i="${i}" transform="translate(${q[0]} ${q[1]})"><g class="car-sc" style="transform:scale(${sc})">${str}</g></g>`;if(i>=30){const f=FL2[i]||[0,0];return `<g transform="translate(${f[0]} ${FY+f[1]})">${g}</g>`}return g};const rk=rank(d);const W=o(23)?'#2b2358':o(15)?'#cfe8ff':'#f3e9d2';
+ let s=`<svg class="car-office" viewBox="0 0 480 ${FY+240}" role="img" aria-label="내 사무실: 위층 노동 상담실, 아래층 소비자 상담실"><rect width="480" height="160" fill="${W}"/>`;
+ if(o(23))s+=G(23,[[30,20],[90,60],[150,14],[330,24],[420,50],[260,10],[200,60],[460,18],[120,130],[440,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff6a8"/>`).join(''));
+ s+=`<rect y="160" width="480" height="80" fill="#c9a27a"/>`;
+ if(o(16))s+=G(16,[0,1,2,3,4,5,6,7].map(k=>`<rect y="${160+k*10}" width="480" height="10" fill="${k%2?'#b98a5c':'#a87a4c'}"/>`).join(''));
+ s+=`<path d="M0 160H480" stroke="#6b4422" stroke-width="3"/>`;
+ s+=`<rect y="240" width="480" height="${FY-240}" fill="#3b2f6e"/><text x="8" y="${240+(FY-240)/2+4}" font-size="10" font-weight="900" fill="#ffd23f">▲ 노동 상담실 (근로자 파트)   ▼ 소비자 상담실 (소비자 파트)</text><g transform="translate(0 ${FY})"><rect width="480" height="160" fill="#e6f2ff"/><rect y="160" width="480" height="80" fill="#d8cfc0"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>`<path d="M${k*40} 160V240" stroke="#c4b9a6" stroke-width="1"/>`).join('')}<path d="M0 160H480" stroke="#7a6a55" stroke-width="3"/><rect x="170" y="128" width="160" height="44" fill="#3b7dd8" stroke="#000" stroke-width="2"/><rect x="166" y="122" width="168" height="8" fill="#fffaf0" stroke="#000" stroke-width="1.5"/><text x="250" y="156" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">소비자 상담 창구</text>${(d.it2||d.it3)?'':'<text x="240" y="84" text-anchor="middle" font-size="12" fill="#5a6a86" font-weight="800">소비자 파트 소품을 놓으면 이 방이 채워져요</text>'}</g>`;
+ if(o(51))s+=G(51,`<ellipse cx="250" cy="218" rx="120" ry="18.0" fill="#e74c3c"/><ellipse cx="250" cy="218" rx="104" ry="15.4" fill="#ff9f43"/><ellipse cx="250" cy="218" rx="88" ry="12.8" fill="#ffd23f"/><ellipse cx="250" cy="218" rx="72" ry="10.2" fill="#3fdc86"/><ellipse cx="250" cy="218" rx="56" ry="7.6" fill="#3b7dd8"/><ellipse cx="250" cy="218" rx="40" ry="5.0" fill="#9b5cff"/>`);
+ if(o(10))s+=G(10,`<text x="240" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#ff7ae0" stroke="#fff" stroke-width=".6" style="filter:drop-shadow(0 0 4px #ff7ae0)">법대로 노동 사무소</text>`);
+ if(o(26))s+=G(26,`<g transform="translate(418 0)"><path d="M0 0V16" stroke="#8a6400" stroke-width="2"/><path d="M-18 22Q0 40 18 22Z" fill="#ffcf33" stroke="#8a6400" stroke-width="1.5"/>${[-14,-5,5,14].map(x=>`<circle cx="${x}" cy="32" r="3" fill="#fff6a8" stroke="#ffcf33"/>`).join('')}<circle cx="0" cy="44" r="18" fill="#fff6a8" opacity=".25"/></g>`);
+ if(o(28))s+=G(28,`<rect x="20" y="40" width="96" height="74" fill="#1b2a5a" stroke="#5a3b1e" stroke-width="5"/>${[[26,80,14,32],[42,66,12,46],[56,86,16,26],[74,72,12,40],[88,60,22,52]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#33447a"/>`).join('')}${[[30,90],[46,74],[60,94],[78,80],[94,70],[100,90]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="3" fill="#ffe66b"/>`).join('')}<circle cx="96" cy="52" r="6" fill="#fff6a8"/><path d="M68 40V114M20 77H116" stroke="#5a3b1e" stroke-width="3"/>`);
+ else if(o(6))s+=G(6,`<rect x="20" y="40" width="96" height="74" fill="#9fdcff" stroke="#5a3b1e" stroke-width="5"/><path d="M68 40V114M20 77H116" stroke="#5a3b1e" stroke-width="3"/><circle cx="42" cy="60" r="9" fill="#fff6a8"/>`);
+ if(o(14))s+=G(14,`<rect x="126" y="40" width="70" height="52" fill="#fff" stroke="#888" stroke-width="3"/><text x="161" y="56" text-anchor="middle" font-size="8" font-weight="900" fill="#c01818">사건 메모</text><path d="M134 64h40M134 72h30M134 80h44" stroke="#3b7dd8" stroke-width="2"/>`);
+ if(o(2))s+=G(2,`<rect x="214" y="36" width="56" height="40" fill="#fffaf0" stroke="#b8860b" stroke-width="4"/><text x="242" y="55" text-anchor="middle" font-size="9" font-weight="900" fill="#1a1030">근로기준법</text><text x="242" y="68" text-anchor="middle" font-size="7" fill="#555">제1조 목적</text>`);
+ if(o(19))s+=G(19,`<rect x="280" y="40" width="40" height="44" fill="#fffaf0" stroke="#3b2f6e" stroke-width="3"/><text x="300" y="58" text-anchor="middle" font-size="8" font-weight="900" fill="#1a1030">헌법</text><text x="300" y="72" text-anchor="middle" font-size="8" font-weight="900" fill="#c01818">제33조</text>`);
+ if(o(1))s+=G(1,`<circle cx="346" cy="38" r="14" fill="#fff" stroke="#1a1030" stroke-width="3"/><path d="M346 38V29M346 38L352 42" stroke="#1a1030" stroke-width="2.5"/>`);
+ if(o(5))s+=G(5,`<rect x="370" y="70" width="86" height="90" fill="#8a5a2b" stroke="#000" stroke-width="2"/>`+[86,114,142].map(y=>`<rect x="374" y="${y}" width="78" height="2" fill="#000"/>`+[0,1,2,3,4,5,6].map(k=>`<rect x="${376+k*11}" y="${y-16}" width="8" height="15" fill="${['#e94b4b','#3b7dd8','#3fdc86','#ffd23f','#9b5cff','#ff9f43'][(k+y)%6]}"/>`).join('')).join(''));
+ if(o(27))s+=G(27,`<rect x="330" y="92" width="38" height="68" fill="#5a3b1e" stroke="#000" stroke-width="2"/><rect x="334" y="96" width="30" height="60" fill="#cfe8ff" opacity=".6"/>${JOBS.map((j,k)=>`<text x="${k<4?341:357}" y="${110+(k%4)*13}" text-anchor="middle" font-size="10">${d.g[k]?j[0]:'·'}</text>`).join('')}`);
+ if(o(25))s+=G(25,`<rect x="110" y="206" width="300" height="24" fill="#c0392b" stroke="#7a1e14" stroke-width="2"/><path d="M110 210H410M110 226H410" stroke="#ffcf33" stroke-width="1.5"/>`);
+ if(o(4))s+=G(4,`<ellipse cx="250" cy="214" rx="86" ry="15" fill="#e98fa8" stroke="#a0465f" stroke-width="2"/>`);
+ if(o(12))s+=G(12,`<path d="M8 186V96" stroke="#333" stroke-width="3"/><path d="M-2 98h20l-5-14h-10z" fill="#ffe66b" stroke="#000" stroke-width="1.5"/><ellipse cx="8" cy="187" rx="8" ry="3" fill="#333"/>`);
+ if(o(7))s+=G(7,`<rect x="18" y="150" width="100" height="30" rx="8" fill="#5b7bd8" stroke="#000" stroke-width="2"/><rect x="14" y="136" width="16" height="44" rx="6" fill="#4a68c0" stroke="#000" stroke-width="2"/><rect x="106" y="136" width="16" height="44" rx="6" fill="#4a68c0" stroke="#000" stroke-width="2"/><rect x="28" y="128" width="80" height="26" rx="8" fill="#6f8ee6" stroke="#000" stroke-width="2"/>`);
+ if(o(18))s+=G(18,`<ellipse cx="68" cy="200" rx="38" ry="9" fill="#6b4422" stroke="#000" stroke-width="2"/><rect x="64" y="204" width="8" height="18" fill="#6b4422"/><rect x="58" y="192" width="10" height="5" fill="#fff"/>`);
+ if(o(3))s+=G(3,`<rect x="124" y="140" width="28" height="40" fill="#6b4422" stroke="#000"/><rect x="128" y="118" width="20" height="22" fill="#333" stroke="#000"/><rect x="132" y="128" width="12" height="10" fill="#fff"/>`);
+ if(o(20))s+=G(20,`<rect x="156" y="150" width="40" height="30" fill="#6b4422" stroke="#000"/><rect x="156" y="120" width="40" height="30" fill="#7fd7ff" stroke="#000" stroke-width="2"/><path d="M168 135l6-4v8z" fill="#ff9f43"/><circle cx="166" cy="135" r="4" fill="#ff9f43"/><path d="M186 140l4-3v6z" fill="#ffd23f"/><circle cx="183" cy="140" r="3" fill="#ffd23f"/>`);
+ if(o(13))s+=G(13,`<rect x="308" y="128" width="20" height="44" fill="#eee" stroke="#000" stroke-width="1.5"/><rect x="310" y="108" width="16" height="22" rx="4" fill="#7fd7ff" stroke="#000" stroke-width="1.5"/>`);
+ // 책상
+ s+=`<rect x="200" y="128" width="100" height="10" fill="#6b4422" stroke="#000" stroke-width="2"/><rect x="206" y="138" width="8" height="40" fill="#6b4422"/><rect x="286" y="138" width="8" height="40" fill="#6b4422"/>`;
+ s+=o(17)?`<rect x="222" y="94" width="56" height="32" rx="2" fill="#1a1030" stroke="#000" stroke-width="2"/><rect x="226" y="98" width="48" height="24" fill="#3b7dd8"/><rect x="246" y="126" width="8" height="3" fill="#555"/>`:`<rect x="232" y="108" width="34" height="20" rx="2" fill="#2d3c96" stroke="#000" stroke-width="2"/><rect x="226" y="126" width="46" height="3" fill="#aaa"/>`;
+ if(o(22))s+=G(22,`<rect x="262" y="150" width="28" height="28" fill="#555" stroke="#000" stroke-width="2"/><circle cx="276" cy="164" r="6" fill="#999" stroke="#000"/>`);
+ s+=`<rect x="210" y="140" width="80" height="16" fill="${o(29)?'#ffcf33':'#fffaf0'}" stroke="${o(29)?'#8a6400':'#000'}" stroke-width="1.5"/><text x="250" y="152" text-anchor="middle" font-size="9" font-weight="900" fill="#3b2f6e">${rk}</text>`;
+ if(o(11))s+=G(11,`<g fill="#ffcf33" stroke="#8a6400" stroke-width="1.2"><rect x="213" y="104" width="3" height="24"/><rect x="204" y="106" width="22" height="2.5"/><path d="M200 108l4 8h-8z"/><path d="M226 108l4 8h-8z"/><ellipse cx="204" cy="116" rx="6" ry="2"/><ellipse cx="226" cy="116" rx="6" ry="2"/></g>`);
+ if(o(9))s+=G(9,`<g transform="translate(278 102)"><path d="M0 0h14v6c0 6-3 10-7 10s-7-4-7-10z" fill="#ffcf33" stroke="#8a6400" stroke-width="1.5"/><rect x="4" y="16" width="6" height="5" fill="#ffcf33"/><rect x="1" y="21" width="12" height="4" fill="#8a6400"/></g>`);
+ if(o(24))s+=G(24,`<path d="M440 216h28l-4 22h-20z" fill="#c0603a" stroke="#000" stroke-width="1.5"/><path d="M454 216V150" stroke="#8a5a2b" stroke-width="5"/>${[-40,-15,15,40].map(a=>`<path d="M454 152q${a} -8 ${a*1.2} 18" stroke="#2f9e44" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}`);
+ if(o(0))s+=G(0,`<path d="M384 192h22l-3 20h-16z" fill="#c0603a" stroke="#000" stroke-width="1.5"/><path d="M395 192c-10-12-14-22-8-30M395 192c2-14 6-24 14-28M395 192c-2-10 0-26 0-34" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+ if(o(8))s+=G(8,`<g transform="translate(330 196)"><ellipse cx="10" cy="16" rx="14" ry="8" fill="#f5a142" stroke="#000" stroke-width="1.5"/><circle cx="-2" cy="8" r="8" fill="#f5a142" stroke="#000" stroke-width="1.5"/><path d="M-8 2l2-7 4 5M2 2l2-7-6 5" fill="#f5a142" stroke="#000" stroke-width="1.2"/><circle cx="-5" cy="7" r="1.3"/><circle cx="1" cy="7" r="1.3"/><path d="M24 14q8-6 4-14" stroke="#000" stroke-width="2" fill="none"/></g>`);
+ if(o(21))s+=G(21,`<g transform="translate(160 200)"><ellipse cx="12" cy="16" rx="15" ry="8" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="0" cy="8" r="8" fill="#fff" stroke="#000" stroke-width="1.5"/><ellipse cx="-7" cy="8" rx="3" ry="6" fill="#8a5a2b"/><ellipse cx="7" cy="8" rx="3" ry="6" fill="#8a5a2b"/><circle cx="-3" cy="7" r="1.3"/><circle cx="3" cy="7" r="1.3"/><circle cx="0" cy="11" r="1.6"/></g>`);
+ if(o(37))s+=G(37,`<rect x="20" y="6" width="100" height="26" rx="3" fill="#3b2f6e" stroke="#ffcf33" stroke-width="2"/><text x="70" y="18" text-anchor="middle" font-size="8" font-weight="900" fill="#ffcf33">소비자 기본법</text><text x="70" y="28" text-anchor="middle" font-size="7" fill="#fff">소비자의 8가지 권리</text>`);
+ if(o(38))s+=G(38,`<path d="M178 0V14" stroke="#555" stroke-width="1.5"/><circle cx="178" cy="24" r="10" fill="#cfd8e6" stroke="#555"/>${[[-5,-4],[2,-6],[6,1],[-3,4],[1,3],[-7,1]].map(([x,y])=>`<rect x="${178+x}" y="${24+y}" width="3" height="3" fill="#fff"/>`).join('')}`);
+ if(o(31))s+=G(31,`<rect x="130" y="96" width="62" height="36" rx="3" fill="#1a1030" stroke="#000" stroke-width="2"/><rect x="134" y="100" width="54" height="24" fill="#ffe66b"/><text x="161" y="116" text-anchor="middle" font-size="8" font-weight="900" fill="#c01818">과장 광고 X</text>`);
+ if(o(34))s+=G(34,`<rect x="326" y="56" width="30" height="30" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="326" y="56" width="30" height="8" fill="#e94b4b"/><text x="341" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#1a1030">7</text>`);
+ if(o(33))s+=G(33,`<path d="M400 70V58" stroke="#333" stroke-width="2"/><path d="M390 58a10 10 0 0 1 20 0" stroke="#1a1030" stroke-width="3" fill="none"/><rect x="386" y="56" width="6" height="9" rx="2" fill="#3b7dd8"/><rect x="408" y="56" width="6" height="9" rx="2" fill="#3b7dd8"/>`);
+ if(o(39))s+=G(39,`<g transform="translate(306 104)"><path d="M0 0l5 10 5-10z" fill="#3b7dd8"/><circle cx="5" cy="16" r="7" fill="#ffcf33" stroke="#8a6400" stroke-width="1.5"/><path d="M5 12l1.3 2.6 2.7.4-2 1.9.5 2.7L5 18.3 2.5 19.6 3 16.9 1 15l2.7-.4z" fill="#fff6a8"/></g>`);
+ if(o(30))s+=G(30,`<rect x="300" y="170" width="14" height="28" rx="5" fill="#e94b4b" stroke="#000" stroke-width="1.5"/><path d="M304 170v-6h6" stroke="#333" stroke-width="2" fill="none"/><rect x="302" y="178" width="10" height="6" fill="#fff"/>`);
+ if(o(32))s+=G(32,`<g transform="translate(118 192)"><path d="M0 0h6l5 16h20l4-11H9" stroke="#333" stroke-width="2" fill="none"/><rect x="10" y="5" width="24" height="10" fill="#7fd7ff" opacity=".7"/><circle cx="14" cy="21" r="3" fill="#333"/><circle cx="28" cy="21" r="3" fill="#333"/></g>`);
+ if(o(35))s+=G(35,`<g transform="translate(196 210)"><rect width="30" height="18" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/><path d="M15 3v12M9 9h12" stroke="#e94b4b" stroke-width="3"/></g>`);
+ if(o(36))s+=G(36,`<g transform="translate(40 222)"><rect x="0" y="-10" width="40" height="12" rx="2" fill="#e94b4b" stroke="#000" stroke-width="1.5"/><rect x="28" y="-16" width="12" height="8" fill="#7fd7ff" stroke="#000"/><path d="M2 -12l22 -8" stroke="#ccc" stroke-width="2"/><circle cx="9" cy="3" r="4" fill="#333"/><circle cx="32" cy="3" r="4" fill="#333"/></g>`);
+ if(o(40))s+=G(40,`<rect x="380" y="18" width="60" height="54" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="380" y="18" width="60" height="13" fill="#0e7c86"/><text x="410" y="28" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">청약 철회</text><text x="410" y="56" text-anchor="middle" font-size="20" font-weight="900" fill="#c01818">7일</text><text x="410" y="67" text-anchor="middle" font-size="6" fill="#333">온라인 구매</text>`);
+ if(o(41))s+=G(41,`<rect x="206" y="104" width="30" height="18" rx="2" fill="#d9e4f5" stroke="#000" stroke-width="1.2"/><path d="M211 104v-8h6v8M220 104v-11h6v11M229 104v-6h4v6" fill="#fff" stroke="#888"/>`);
+ if(o(42))s+=G(42,`<path d="M436 206h30l-4 26h-22z" fill="#2d3c96" stroke="#000" stroke-width="1.5"/><ellipse cx="439" cy="190" rx="13" ry="8" transform="rotate(-30 439 190)" fill="#2f9e44" stroke="#1b5e20" stroke-width="1.2"/><ellipse cx="463" cy="190" rx="13" ry="8" transform="rotate(30 463 190)" fill="#2f9e44" stroke="#1b5e20" stroke-width="1.2"/><ellipse cx="443" cy="174" rx="13" ry="8" transform="rotate(-60 443 174)" fill="#2f9e44" stroke="#1b5e20" stroke-width="1.2"/><ellipse cx="460" cy="172" rx="13" ry="8" transform="rotate(60 460 172)" fill="#2f9e44" stroke="#1b5e20" stroke-width="1.2"/><ellipse cx="451" cy="162" rx="13" ry="8" transform="rotate(90 451 162)" fill="#2f9e44" stroke="#1b5e20" stroke-width="1.2"/><path d="M451 206V168" stroke="#1b5e20" stroke-width="2"/>`);
+ if(o(43))s+=G(43,`<rect x="12" y="176" width="24" height="8" rx="2" fill="#e74c3c" stroke="#000" stroke-width="1.2"/><rect x="14" y="156" width="20" height="20" rx="3" fill="#ff6b5b" stroke="#000" stroke-width="1.2"/><path d="M15 184v12M33 184v12" stroke="#333" stroke-width="2"/><rect x="40" y="176" width="24" height="8" rx="2" fill="#e74c3c" stroke="#000" stroke-width="1.2"/><rect x="42" y="156" width="20" height="20" rx="3" fill="#ff6b5b" stroke="#000" stroke-width="1.2"/><path d="M43 184v12M61 184v12" stroke="#333" stroke-width="2"/><rect x="68" y="176" width="24" height="8" rx="2" fill="#e74c3c" stroke="#000" stroke-width="1.2"/><rect x="70" y="156" width="20" height="20" rx="3" fill="#ff6b5b" stroke="#000" stroke-width="1.2"/><path d="M71 184v12M89 184v12" stroke="#333" stroke-width="2"/>`);
+ if(o(44))s+=G(44,`<rect x="284" y="108" width="20" height="14" rx="3" fill="#e74c3c" stroke="#000" stroke-width="1.2"/><path d="M284 106q10-8 20 0" stroke="#000" stroke-width="3" fill="none"/><text x="294" y="101" text-anchor="middle" font-size="7" font-weight="900" fill="#0e7c86">1372</text>`);
+ if(o(45))s+=G(45,`<rect x="360" y="150" width="70" height="8" fill="#8a5a2b" stroke="#000" stroke-width="1.2"/><path d="M366 158v40M424 158v40" stroke="#6b4422" stroke-width="4"/><rect x="368" y="136" width="18" height="14" fill="#ffd23f" stroke="#000"/><circle cx="406" cy="138" r="8" fill="#cfe8ff" stroke="#000" stroke-width="2"/><path d="M412 144l8 6" stroke="#000" stroke-width="3"/>`);
+ if(o(46))s+=G(46,`<path d="M232 36h52" stroke="#555" stroke-width="2"/><rect x="236" y="38" width="44" height="50" fill="#2d3c96" stroke="#000" stroke-width="1.5"/><text x="258" y="58" text-anchor="middle" font-size="11" font-weight="900" fill="#ffd23f">공정</text><text x="258" y="74" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">거래</text><path d="M236 88l11 8 11-8 11 8 11-8" fill="#2d3c96" stroke="#000" stroke-width="1"/>`);
+ if(o(47))s+=G(47,`<path d="M252 204h22l3 26h-28z" fill="#ff8fb1" stroke="#000" stroke-width="1.2"/><path d="M257 204q6-10 12 0" stroke="#000" fill="none"/><path d="M270 210h20l2 20h-24z" fill="#ffd23f" stroke="#000" stroke-width="1.2"/><path d="M274 210q6-9 12 0" stroke="#000" fill="none"/>`);
+ if(o(48))s+=G(48,`<g transform="translate(340 200)"><circle cx="0" cy="0" r="9" fill="#b07a4a" stroke="#000" stroke-width="1.2"/><circle cx="-7" cy="-7" r="4" fill="#b07a4a" stroke="#000"/><circle cx="7" cy="-7" r="4" fill="#b07a4a" stroke="#000"/><ellipse cx="0" cy="18" rx="12" ry="11" fill="#b07a4a" stroke="#000" stroke-width="1.2"/><circle cx="-3" cy="-1" r="1.3"/><circle cx="3" cy="-1" r="1.3"/><ellipse cx="0" cy="3" rx="3" ry="2" fill="#f5d6b8"/><path d="M-6 14l12 0" stroke="#e74c3c" stroke-width="3"/></g>`);
+ if(o(49))s+=G(49,`<rect x="384" y="80" width="84" height="44" rx="3" fill="#1a1030" stroke="#000" stroke-width="1.5"/><text x="426" y="91" text-anchor="middle" font-size="7" font-weight="900" fill="#ffd23f">소비자 피해 건수</text><rect x="392" y="96" width="9" height="24" fill="#3fdc86"/><rect x="406" y="101" width="9" height="19" fill="#3fdc86"/><rect x="420" y="106" width="9" height="14" fill="#3fdc86"/><rect x="434" y="111" width="9" height="9" fill="#3fdc86"/><rect x="448" y="114" width="9" height="6" fill="#3fdc86"/><path d="M392 96l58 20" stroke="#ff6b5b" stroke-width="2"/>`);
+ if(o(50))s+=G(50,`<g transform="translate(176 96)"><path d="M0 0h14v6c0 6-3 10-7 10s-7-4-7-10z" fill="#c0c0c0" stroke="#666" stroke-width="1.5"/><rect x="4" y="16" width="6" height="5" fill="#c0c0c0"/><rect x="1" y="21" width="12" height="4" fill="#666"/></g>`);
+ if(o(52))s+=G(52,`<path d="M330 0V22" stroke="#333" stroke-width="1.5"/><path d="M320 34l10-12 10 12z" fill="#ffd23f" stroke="#000" stroke-width="1.2"/><ellipse cx="330" cy="40" rx="12" ry="5" fill="#fff6a8" opacity=".6"/><path d="M366 0V22" stroke="#333" stroke-width="1.5"/><path d="M356 34l10-12 10 12z" fill="#ffd23f" stroke="#000" stroke-width="1.2"/><ellipse cx="366" cy="40" rx="12" ry="5" fill="#fff6a8" opacity=".6"/>`);
+ if(o(53))s+=G(53,`<rect x="112" y="46" width="76" height="16" rx="3" fill="#ffcf33" stroke="#8a6400" stroke-width="2"/><text x="150" y="58" text-anchor="middle" font-size="8.5" font-weight="900" fill="#5a3b00">소비자 수호자</text>`);
+ if(!d.it&&!d.it2&&!d.it3)s+=`<text x="240" y="84" text-anchor="middle" font-size="13" fill="#8a6440" font-weight="800">텅 빈 사무실… 보수로 꾸며 보세요!</text>`;
+ return s+'</svg>'}
+function badgeRow(d){return `<div class="car-badges">${JOBS.map((j,i)=>`<div class="car-bd ${d.g[i]?'':'off'} ${i===ST-1?'now':''}"><i>${j[0]}</i>${j[1]}<br>${d.g[i]?`<em>${GR[d.g[i]]}등급</em>`:'<em style="background:#999;color:#fff">미획득</em>'}${d.g[i]?`<br><span style="font-size:12px">${medal(d,i)>=0?MED[medal(d,i)][1]+' ':''}기록 ${(d.c[i]*20).toLocaleString()}</span>`:''}</div>`).join('')}</div>`}
+function dexN(d){return KITS.reduce((a,k,i)=>a+(d.g[i]?k.length:0),0)}const DEXT=KITS.reduce((a,k)=>a+k.length,0);
+function modal(html){const m=document.createElement('div');m.className='car-m';m.innerHTML=`<div><button type="button" class="car-x" aria-label="닫기">✕</button>${html}</div>`;document.body.appendChild(m);['keydown','keyup','keypress'].forEach(t=>m.addEventListener(t,e=>{e.stopPropagation();if(t==='keydown'&&e.key==='Enter'){const ok=m.querySelector('#carOk');if(ok)ok.click()}if(t==='keydown'&&e.key==='Escape')m.remove()}));const close=()=>m.remove();m.querySelector('.car-x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});return m}
+function openDex(){const m=modal(`<h3 style="margin:0 0 4px">📖 법률 카드 도감 <small>(${dexN(D)} / ${DEXT})</small></h3><p style="margin:0;font-size:14px;color:#555">스테이지를 완주하면 그 스테이지의 생존 키트 카드가 열려요. 카드를 누르면 내용을 다시 볼 수 있어요.</p><div class="car-dex">${KITS.map((k,i)=>`<h4>${JOBS[i][0]} ${JOBS[i][2]}</h4><div class="cards">${k.map((c,j)=>`<button type="button" class="${D.g[i]?'':'lock'}" data-s="${i}" data-j="${j}" ${D.g[i]?'':'disabled'}>${D.g[i]?esc(c[0]):'🔒 잠긴 카드'}</button>`).join('')}<div class="car-dd" id="cdd${i}" hidden></div></div>`).join('')}</div>`);
+ m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s,c=KITS[i][+b.dataset.j],dd=m.querySelector('#cdd'+i);dd.hidden=false;dd.innerHTML=`<b>${esc(c[0])}</b><br>${esc(c[1])}<br><small style="color:#555">${esc(c[2])}</small>`})}
+function openMyCode(){const code=enc(D);const m=modal(`<h3 style="margin:0 0 6px">🔑 내 이어하기 코드</h3><p style="margin:0 0 8px;font-size:14px">지금까지의 배지·보수·사무실이 모두 담긴 코드예요. 다른 기기나 다른 스테이지 첫 화면의 「📥 이어하기 코드 넣기」에 넣으면 그대로 이어져요. 본부의 「코드 기록장」에도 적어 두세요.</p><p class="car-mycode">${code}</p><div class="car-row"><button type="button" class="car-btn" id="carMc">📋 복사하기</button></div><p style="margin:6px 0 0;font-size:13px;color:#555">🏢 ${rank(D)} · 배지 ${badges(D)}/${NST} · 💰 ${wallet(D).toLocaleString()}</p>`);
+ m.querySelector('#carMc').onclick=()=>{const b=m.querySelector('#carMc');try{navigator.clipboard.writeText(code).then(()=>b.textContent='복사됨 ✓',()=>b.textContent='길게 눌러 직접 복사해 주세요')}catch(e){b.textContent='길게 눌러 직접 복사해 주세요'}}}
+function openCode(after){const m=modal(`<h3 style="margin:0 0 6px">📥 이어하기 코드 넣기</h3><p style="margin:0 0 10px;font-size:14px">다른 스테이지 결과 화면에서 받은 코드를 넣으면 배지·보수·사무실이 이어져요. (예: K7Q2-M9XA-3PTB-8RNC-…)</p><input id="carIn" maxlength="40" autocomplete="off" placeholder="XXXX-XXXX-…"><div class="car-row"><button type="button" class="car-btn" id="carOk">불러오기</button></div><p class="car-msg" id="carMsg"></p>`);
+ const inp=m.querySelector('#carIn');inp.focus();m.querySelector('#carOk').onclick=()=>{const e=dec(inp.value);const msg=m.querySelector('#carMsg');if(!e){msg.style.color='#c01818';msg.textContent='코드가 맞지 않아요. 글자를 다시 확인해 주세요.';return}merge(e);msg.style.color='#1f8a4c';msg.textContent=`불러왔어요! 배지 ${badges(D)}개 · 보유 보수 ${wallet(D).toLocaleString()}`;if(after)after();setTimeout(()=>m.remove(),1100)}}
+function certKind(d){const wk=[0,1,2,3].every(i=>d.g[i]>0),cs=NST>=7&&[4,5,6].every(i=>d.g[i]>0);return wk&&cs?'all':wk?'wk':cs?'cs':''}
+const CERT={all:['법과 사회 · 일하는 사람과 소비자의 권리','「법대로 파이터」 전체 완주 인증서','근로자 파트와 소비자 파트의 일곱 가지 직업을 모두 체험하고<br>일하는 사람과 소비자의 권리를 지키는 법을 익혔음을 인증합니다.'],wk:['법과 사회 · 일하는 사람의 권리','근로자 파트 완주 인증서','근로자 파트에서 네 가지 직업을 모두 체험하고<br>일하는 사람의 권리를 지키는 법을 익혔음을 인증합니다.'],cs:['법과 사회 · 소비자의 권리','소비자 파트 완주 인증서','소비자 파트에서 세 가지 직업을 모두 체험하고<br>공정한 거래와 소비자의 권리를 지키는 법을 익혔음을 인증합니다.']};
+function openCert(){const n=name();const C=CERT[certKind(D)||'wk'];const m=modal(`<div class="car-cert"><div style="font-size:14px;letter-spacing:3px;color:#8a6400">${C[0]}</div><h2>${C[1]}</h2><div class="nm"><input id="carNm" value="${esc(n)}" maxlength="12" placeholder="여기에 이름을 쓰세요" aria-label="이름"></div>${n?'':'<p class="car-nmh">✏️ 이름을 쓰면 인증서에 바로 들어가요.</p>'}<p style="margin:0">위 사람은 「법대로 파이터」 ${C[2]}</p>${badgeRow(D)}<p style="margin:4px 0;font-weight:900">사무실 등급: ${rank(D)} · 평판 ⭐ ${stars(D)} / ${NST*3} · 도감 ${dexN(D)} / ${DEXT}</p><p style="margin:4px 0;font:900 16px ui-monospace,monospace">확인 코드 ${enc(D)}</p><p style="margin:8px 0 0;font-size:13px;color:#555">${new Date().toLocaleDateString('ko-KR')} · 화면을 캡처해 제출하세요.</p></div>`);const ip=m.querySelector('#carNm');ip.oninput=()=>{try{localStorage.setItem('bdf_name',ip.value.trim())}catch(e){}const h=m.querySelector('.car-nmh');if(h&&ip.value.trim())h.remove()};if(!n)setTimeout(()=>ip.focus(),50)}
+/* 결과 화면 박스 */
+function box(earn){const gotNow=isLocked()?[]:grant(D);if(gotNow.length)save();const w=wallet(D),code=enc(D),locked=isLocked();const el=document.createElement('section');el.className='car-box';el.id='carBox';
+ el.innerHTML=`${ST===0?warnHTML():''}${ST===0?albumHTML():''}<h3>🏢 내 사무실 · 커리어</h3><p class="car-sub">번 보수로 사무실을 꾸미고, 이어하기 코드로 다음 스테이지에 가져가요.</p>
+ ${earn?`<div class="car-earn"><span>이번 판 보수 ${earn.run.toLocaleString()}</span><span>등급 보너스 +${earn.bonus}</span><span>= 이번 기록 ${earn.score.toLocaleString()}</span><span class="big">최고 기록 ${earn.best.toLocaleString()}${earn.newBest?' 🆕 경신!':''}</span></div>${chase(earn)}`:''}
+ <div class="car-grid"><div><div class="car-ofs">${office(D)}<div class="car-rank"><span>사무실 등급</span><b>${rank(D)}</b><span>⭐ ${stars(D)} / ${NST*3}<span class="rkw"> · 💰 ${wallet(D).toLocaleString()}</span></span></div></div>${(D.it||D.it2||D.it3)?`<div class="car-row" style="margin-top:6px"><button type="button" class="car-btn ${EDIT?'':'alt'}" id="carEdit">${EDIT?'✅ 꾸미기 끝':'✋ 소품 옮기기·크기 바꾸기'}</button>${EDIT?'<button type="button" class="car-btn alt" id="carPosR">↺ 위치·크기 처음대로</button>':''}</div>${EDIT?'<div class="car-sz" id="carSz"><span id="carSzN">👆 소품을 눌러 고르세요</span><button type="button" data-z="-1" disabled aria-label="작게">－ 작게</button><b id="carSzV">100%</b><button type="button" data-z="1" disabled aria-label="크게">＋ 크게</button><button type="button" data-z="0" disabled>원래 크기</button></div><p class="car-edhint">소품을 손가락(마우스)으로 끌어서 옮기고, 누른 소품은 아래 버튼으로 크기를 바꿔요(50%~200%). 다 꾸미면 「꾸미기 끝」을 누르세요. 위치와 크기는 이 기기에 저장돼요.</p>':''}`:''}${badgeRow(D)}</div>
+ <div><p class="car-wal">💰 ${w.toLocaleString()} <small>보유 보수</small></p><p class="car-brk">스테이지 최고 기록 ${recs(D).toLocaleString()} + 🎖️ 등급 수당 ${gbon(D).toLocaleString()} − 산 소품 ${spent(D).toLocaleString()}<br><small>등급 수당: 스테이지마다 최고 등급으로 한 번 · C 100 · B 300 · A 600 · S 1,000</small></p>${gotNow.length?`<p class="car-got">🎉 도전 아이템 획득! ${gotNow.join(', ')} — 사무실에 놓였어요.</p>`:''}${locked?`<p class="car-lock">🔒 위의 학습 내용(생존 키트 등)을 모두 확인하면 상점이 열려요.</p>`:''}<p class="car-own">배치한 아이템 ${ITEMS.filter((x,i)=>hasI(D,i)).length} / ${ITEMS.length}</p>${TIERS.map(([need,lab])=>{const ok=need==='C'?true:partOK(D,need);const its=ITEMS.filter(x=>need==='C'?typeof x[3]==='string':x[3]===need);if(!ok)return`<p class="car-tier off">🔒 ${lab} · 소품 ${its.length}개</p><p class="car-peek">${its.map(x=>x[0]).join(' ')}</p>`;const tl=ITEMS.map((x,i)=>[x,i]).filter(([x])=>need==='C'?typeof x[3]==='string':x[3]===need),ow=tl.filter(([x,i])=>hasI(D,i)),nw=tl.filter(([x,i])=>!hasI(D,i));return`<p class="car-tier">${lab}</p>${ow.length?`<p class="car-ownd"><b>✓ 배치됨 ${ow.length}</b> ${ow.map(([x])=>`<span title="${x[1]}">${x[0]}</span>`).join('')}</p>`:''}${nw.length?`<div class="car-shop">${nw.map(([x,i])=>{const own=hasI(D,i),rq=reqOK(D,x);return`<button type="button" data-i="${i}" class="${own?'own':''}" ${own||!rq||locked||w<x[2]?'disabled':''}><i>${x[0]}</i>${x[1]}<br>${own?(typeof x[3]==='string'?'🎉 획득 · 배치됨':'✓ 배치됨'):!rq?(typeof x[3]==='string'?'🔒 '+REQ[x[3]][0]+'<br><small>지금 '+REQ[x[3]][2](D)+'</small>':(x[3]>=0?'🔒 근로자 배지 '+x[3]+'개':'🔒 소비자 배지 '+(-x[3])+'개')):w<x[2]?'💰'+x[2]+'<br><small>'+(x[2]-w).toLocaleString()+' 부족</small>':'💰'+x[2]}</button>`}).join('')}</div>`:'<p class="car-ownd all">이 단계 소품을 모두 놓았어요 🎉</p>'}`}).join('')}
+ <div class="car-row"><button type="button" class="car-btn alt" id="carDex">📖 법률 카드 도감 ${dexN(D)}/${DEXT}</button>${certKind(D)?`<button type="button" class="car-btn" id="carCert">🏅 ${certKind(D)==='all'?'전체 완주':certKind(D)==='wk'?'근로자 파트':'소비자 파트'} 인증서</button>`:''}${ST>0&&!!HUB?`<a class="car-btn alt" href="${HUB}" ${SAME?'':'target="_blank" rel="noopener"'} style="text-decoration:none">🏠 본부</a>`:''}</div></div></div>
+ <div class="car-code"><span style="font-weight:900">이어하기 코드</span><b>${code}</b><button type="button" class="car-btn alt" id="carCp">복사</button><button type="button" class="car-btn alt" id="carLd">다른 코드 넣기</button><p>${SAME?'같은 기기·같은 브라우저에서는 기록이 저절로 이어져요. 다른 기기에서 이어 할 때만 첫 화면의 「이어하기 코드 넣기」에 이 코드를 넣으세요.':(ST>0?'다음 스테이지나 본부':'스테이지')+' 첫 화면에서 「이어하기 코드 넣기」에 이 코드를 넣으면 배지와 사무실이 이어져요. 사무실을 꾸민 뒤에는 코드가 바뀌니, 마지막 코드를 적어 두세요.'}</p></div>${submitHTML(locked)}`;
+ el.querySelectorAll('.car-shop button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isLocked()||!reqOK(D,ITEMS[i])||wallet(D)<ITEMS[i][2])return;setI(D,i);save();try{const X=window.__SFX;const f=X&&(X.obj||X.item||X.ok);f&&f.call(X)}catch(e){}NEWI=i;rebox(earn)});
+ el.querySelector('#carDex').onclick=openDex;bindEdit(el,earn);bindSend(el);const c=el.querySelector('#carCert');if(c)c.onclick=openCert;
+ el.querySelector('#carCp').onclick=()=>{try{navigator.clipboard.writeText(code);el.querySelector('#carCp').textContent='복사됨 ✓'}catch(e){}};
+ el.querySelector('#carLd').onclick=()=>openCode(()=>rebox(earn));return el}
+let lastEarn=null,NEWI=-1;
+function showNew(el){if(NEWI<0)return;const i=NEWI;NEWI=-1;const ofs=el.querySelector('.car-ofs');if(!ofs)return;const g=el.querySelector(`.car-office .car-it[data-i="${i}"]`);if(g)g.classList.add('car-new');const it=ITEMS[i];const n=document.createElement('p');n.className='car-newmsg';n.textContent=`${it[0]} ${it[1]} — 사무실에 놓였어요!`;ofs.appendChild(n);setTimeout(()=>n.remove(),2600);
+ requestAnimationFrame(()=>{const r=ofs.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){try{ofs.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){ofs.scrollIntoView()}}})}
+function bindEdit(el,earn){showNew(el);const eb=el.querySelector('#carEdit');if(eb)eb.onclick=()=>{EDIT=!EDIT;SEL=-1;rebox(earn)};const rb=el.querySelector('#carPosR');if(rb)rb.onclick=()=>{posSave({});rebox(earn)};
+ const svg=el.querySelector('.car-office');if(!svg)return;
+ requestAnimationFrame(()=>{const Q=posLoad();let ch=false;svg.querySelectorAll('.car-it').forEach(g=>{const i=g.dataset.i,q=Q[i];if(!q)return;const sc=g.querySelector('.car-sc');if(!sc)return;let b;try{b=sc.getBBox()}catch(x){return}if(!b.width)return;const s=+q[2]||1,ox=b.x+b.width*(1-s)/2,oy=b.y+b.height*(1-s);const nx=Math.round(Math.max(-ox,Math.min(480-ox-b.width*s,q[0]))),ny=Math.round(Math.max(-oy,Math.min(240-oy-b.height*s,q[1])));if(nx!==q[0]||ny!==q[1]){Q[i]=[nx,ny,s];g.setAttribute('transform',`translate(${nx} ${ny})`);ch=true}});if(ch)posSave(Q)});
+ if(!EDIT)return;svg.classList.add('edit');const P=posLoad();
+ const sz=el.querySelector('#carSz'),szN=el.querySelector('#carSzN'),szV=el.querySelector('#carSzV');
+ const pick=i=>{SEL=+i;svg.querySelectorAll('.car-it').forEach(x=>x.classList.toggle('sel',+x.dataset.i===SEL));const it=ITEMS[SEL];if(!sz||!it)return;szN.textContent=`${it[0]} ${it[1]}`;const s=+(P[SEL]||[])[2]||1;szV.textContent=Math.round(s*100)+'%';sz.querySelectorAll('[data-z]').forEach(b=>b.disabled=false);sz.querySelector('[data-z="-1"]').disabled=s<=.5;sz.querySelector('[data-z="1"]').disabled=s>=2};
+ if(sz)sz.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{if(SEL<0)return;const q=P[SEL]||[0,0,1];let s=+q[2]||1;const z=+b.dataset.z;s=z?Math.round(Math.min(2,Math.max(.5,s+z*.1))*10)/10:1;P[SEL]=[q[0]|0,q[1]|0,s];{const gi=svg.querySelector(`.car-it[data-i="${SEL}"] .car-sc`);if(gi){try{const b=gi.getBBox(),ox=b.x+b.width*(1-s)/2,oy=b.y+b.height*(1-s);P[SEL][0]=Math.round(Math.max(-ox,Math.min(480-ox-b.width*s,P[SEL][0])));P[SEL][1]=Math.round(Math.max(-oy,Math.min(240-oy-b.height*s,P[SEL][1])));const go=svg.querySelector(`.car-it[data-i="${SEL}"]`);go.setAttribute('transform',`translate(${P[SEL][0]} ${P[SEL][1]})`)}catch(x){}}}posSave(P);const g=svg.querySelector(`.car-it[data-i="${SEL}"] .car-sc`);if(g)g.style.transform=`scale(${s})`;pick(SEL)});
+ if(SEL>=0&&svg.querySelector(`.car-it[data-i="${SEL}"]`))pick(SEL);
+ svg.querySelectorAll('.car-it').forEach(g=>{g.addEventListener('pointerdown',e=>{e.preventDefault();const i=g.dataset.i;pick(i);const ctm=svg.getScreenCTM();if(!ctm)return;const k=1/ctm.a,q=P[i]||[0,0,1],sx=e.clientX,sy=e.clientY;const scg=g.querySelector('.car-sc')||g;let bb;try{bb=scg.getBBox()}catch(x){bb={x:0,y:0,width:0,height:0}}
+  const s0=+q[2]||1,vw=bb.width*s0,vh=bb.height*s0,ox=bb.x+bb.width*(1-s0)/2,oy=bb.y+bb.height*(1-s0);try{g.setPointerCapture(e.pointerId)}catch(x){}g.classList.add('drag');
+  const mv=ev=>{let dx=q[0]+(ev.clientX-sx)*k,dy=q[1]+(ev.clientY-sy)*k;dx=Math.max(-ox,Math.min(480-ox-vw,dx));dy=Math.max(-oy,Math.min(240-oy-vh,dy));P[i]=[Math.round(dx),Math.round(dy),+q[2]||1];g.setAttribute('transform',`translate(${P[i][0]} ${P[i][1]})`)};
+  const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);g.classList.remove('drag');posSave(P)};
+  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)})})}
+const LSr=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},LSw=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function submitHTML(locked){if(!SUBMIT)return'';return `<div class="car-send" id="carSendBox"><b>📤 최종 코드 제출하기</b><p>지금 코드를 선생님께 제출해요. 여러 번 내도 <b>가장 마지막 제출</b>이 기록돼요. 모든 스테이지를 마친 뒤 본부에서 한 번 더 내면 좋아요.</p>
+ ${locked?'<p class="car-lock" style="margin:6px 0">🔒 위의 학습 내용을 모두 확인하면 제출할 수 있어요.</p>':''}
+ <div class="car-sf"><label>반<input id="carCls" maxlength="10" placeholder="예: 2-3" value="${esc(LSr('bdf_cls'))}"></label><label>번호<input id="carNum" maxlength="4" inputmode="numeric" placeholder="예: 7" value="${esc(LSr('bdf_num'))}"></label><label>이름<input id="carNmS" maxlength="30" placeholder="이름" value="${esc(name())}"></label></div>
+ <div class="car-row"><button type="button" class="car-btn" id="carSend" ${locked?'disabled':''}>📤 제출하기</button><a class="car-btn alt" id="carSendLink" target="_blank" rel="noopener" hidden style="text-decoration:none">제출 창 열기 ↗</a></div><p class="car-msg" id="carSendMsg"></p></div>`}
+function bindSend(el){const b=el.querySelector('#carSend');if(!b)return;el.querySelectorAll('.car-send input').forEach(i=>['keydown','keyup','keypress'].forEach(t=>i.addEventListener(t,e=>{e.stopPropagation();if(t==='keydown'&&e.key==='Enter')b.click()})));b.onclick=()=>{const cls=el.querySelector('#carCls').value.trim(),num=el.querySelector('#carNum').value.trim(),nm=el.querySelector('#carNmS').value.trim(),msg=el.querySelector('#carSendMsg'),lk=el.querySelector('#carSendLink');
+ if(!cls||!num||!nm){msg.style.color='#c01818';msg.textContent='반, 번호, 이름을 모두 써 주세요.';return}
+ LSw('bdf_cls',cls);LSw('bdf_num',num);LSw('bdf_name',nm);
+ const q='cls='+encodeURIComponent(cls)+'&num='+encodeURIComponent(num)+'&name='+encodeURIComponent(nm)+'&code='+encodeURIComponent(enc(D))+'&from='+encodeURIComponent(ST>0?'STAGE '+ST:'본부');
+ const fall=()=>{lk.href=SUBMIT+'?'+q;lk.hidden=false;msg.style.color='#5a3b00';msg.innerHTML='👉 <b>「제출 창 열기」</b>를 누르면 새 창에서 제출이 끝나요. 「제출 완료!」가 보이면 성공이에요.'};
+ msg.style.color='#3b2f6e';msg.textContent='제출하는 중…';b.disabled=true;
+ const cb='__carCb'+Date.now();let done=false;const sc=document.createElement('script');
+ const end=()=>{done=true;b.disabled=false;try{delete window[cb]}catch(e){}sc.remove()};
+ window[cb]=r=>{if(done)return;end();if(r&&r.ok){msg.style.color='#1f8a4c';msg.textContent='✅ '+r.msg;lk.hidden=true;try{const X=window.__SFX;X&&X.good&&X.good.call(X)}catch(e){}}else{msg.style.color='#c01818';msg.textContent='⚠️ '+((r&&r.msg)||'제출하지 못했어요.')}};
+ sc.onerror=()=>{if(done)return;end();fall()};setTimeout(()=>{if(!done){end();fall()}},8000);
+ sc.src=SUBMIT+'?'+q+'&callback='+cb;document.head.appendChild(sc)}}
+function chase(e){const i=ST-1,m=medal(D,i),nx=MED[m+1];const L=[];
+ if(e.newBest&&e.gain>0)L.push(`🆕 최고 기록을 깨서 보수 <b>+${e.gain.toLocaleString()}</b>이 추가됐어요!`);else if(!e.newBest)L.push(e.best===e.score?`최고 기록과 같은 기록이에요! 조금만 더 하면 깰 수 있어요. 기록을 깨면 늘어난 만큼 보수가 추가돼요.`:`최고 기록 ${e.best.toLocaleString()}까지 <b>${(e.best-e.score).toLocaleString()}</b> 남았어요. 기록을 깨면 늘어난 만큼 보수가 추가돼요.`);
+ L.push(nx?`다음 메달 ${nx[1]} ${nx[2]}까지 <b>${Math.max(0,nx[0]-e.best).toLocaleString()}</b> · 연속 정답(×2 콤보)과 S등급(+300)이 기록을 크게 올려요.`:'💎 다이아 메달 달성! 이 스테이지 최고 단계예요.');
+ if(D.g[i]<4)L.push(`S등급을 받으면 기록 보너스 +300에 🎖️ 등급 수당이 <b>+${(GBON[4]-(GBON[D.g[i]]|0)).toLocaleString()}</b> 늘고, 평판 ⭐3개와 도전 아이템이 열려요.`);
+ return `<div class="car-chase"><b>🔁 다시 도전하면?</b><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}const isLocked=()=>{if(!cfg.end)return false;const a=document.querySelector(cfg.end+' #again');return !!(a&&a.disabled)};
+function rebox(earn){const o=document.getElementById('carBox');if(o)o.replaceWith(box(earn));titleR()}
+function finish(grade){const g=Math.max(1,GR.indexOf(grade));const run=R.done?R.lastRun||0:R.coins;const bonus=BONUS[g];const units=Math.min(127,Math.round((run+bonus)/UNIT));const i=ST-1;
+ const prev=D.c[i];const newBest=units>prev;D.c[i]=Math.max(D.c[i],units);D.g[i]=Math.max(D.g[i],g);R.lastRun=run;R.done=1;save();hudR();lastEarn={run,bonus,score:units*UNIT,best:D.c[i]*UNIT,newBest,gain:(D.c[i]-prev)*UNIT};
+ setTimeout(openEpi,700);const ov=document.querySelector(cfg.end);if(!ov)return;const old=ov.querySelector('#carBox');if(old)old.remove();const host=ov.querySelector('.res,.rwrap')||ov;const el=box(lastEarn);host.appendChild(el);const ag=ov.querySelector('#again');if(ag){let nb=ov.querySelector('#carNext');if(!nb&&cfg.next){nb=document.createElement('a');nb.id='carNext';nb.className='car-next';if(/^https?:/.test(cfg.next.url)){nb.target='_blank';nb.rel='noopener'}ag.insertAdjacentElement('afterend',nb);const row=ag.parentNode;if(row&&row!==host)row.classList.add('car-agrow');else{const w=document.createElement('div');w.className='car-agrow';ag.before(w);w.append(ag,nb)}}
+  const gate=()=>{const lk=ag.disabled;if(nb){nb.textContent=lk?'🔒 '+cfg.next.label:cfg.next.label+' ▶';if(lk){nb.removeAttribute('href');nb.classList.add('dis');nb.setAttribute('aria-disabled','true')}else{nb.href=cfg.next.url;nb.classList.remove('dis');nb.removeAttribute('aria-disabled')}}
+   ov.querySelectorAll('a[href*="claude.ai/artifact"],a[href$=".html"],a[data-carhref]').forEach(a=>{if(a===nb||a.closest('#carBox'))return;if(!a.dataset.carhref)a.dataset.carhref=a.getAttribute('href');if(lk){a.removeAttribute('href');a.classList.add('car-dis')}else{a.href=a.dataset.carhref;a.classList.remove('car-dis')}})};
+  gate();let was=ag.disabled;const mo=new MutationObserver(()=>{if(ag.disabled!==was){was=ag.disabled;gate();if(document.getElementById('carBox'))rebox(lastEarn)}});mo.observe(ag,{attributes:true,attributeFilter:['disabled']})}}
+/* 첫 화면 */
+function titleR(){const ov=document.querySelector(cfg.title);if(!ov)return;const host=cfg.titleHost&&document.querySelector(cfg.titleHost);let t=document.querySelector('.car-title');const btn=ov.querySelector(cfg.startBtn);if(!t){t=document.createElement('div');t.className='car-title'+(host?' out':'');if(host){host.insertAdjacentElement('afterend',t);const sync=()=>{t.hidden=!(ov.classList.contains('on')||getComputedStyle(ov).display!=='none'&&!ov.hidden&&ov.getBoundingClientRect().height>0)};new MutationObserver(sync).observe(ov,{attributes:true});sync()}else(btn&&btn.parentNode?btn:ov.lastElementChild).insertAdjacentElement('afterend',t);if(!host){const pa=t.parentElement;if(pa&&getComputedStyle(pa).display.includes('flex')){const br=document.createElement('div');br.className='car-br';br.style.cssText='flex-basis:100%;height:0;margin:0;padding:0';t.insertAdjacentElement('beforebegin',br)}if(ov.id!=='title'){ov.style.overflowY='auto';ov.style.justifyContent='flex-start';ov.style.webkitOverflowScrolling='touch';let c=t;while(c.parentElement&&c.parentElement!==ov)c=c.parentElement;if(c.parentElement===ov){c.style.marginTop='auto';c.style.marginBottom='auto';c.style.flexShrink='0'}}}}
+ const bi=ST-1,bs=D.c[bi]*UNIT,bm=medal(D,bi);t.innerHTML=warnHTML()+sagaCard()+`<span class="car-mini">🏢 ${rank(D)} · 배지 ${badges(D)}/${NST} · 💰 ${wallet(D).toLocaleString()}</span>${D.g[bi]?`<button type="button" class="car-mini car-recb" id="carRec">🔁 이 스테이지 최고 기록 ${bm>=0?MED[bm][1]+' ':''}${bs.toLocaleString()} · ${GR[D.g[bi]]}등급 — 다시 도전해 기록을 깨면 보수 추가!<br><u>👆 눌러서 내 이어하기 코드 보기</u></button>`:badges(D)?'<button type="button" class="car-btn alt" id="carRec">🔑 내 이어하기 코드 보기</button>':''}<button type="button" class="car-btn alt" id="carTl">📥 이어하기 코드 넣기</button><button type="button" class="car-btn alt" id="carTd">📖 도감</button>${!!HUB?`<a class="car-btn alt" href="${HUB}" ${SAME?'':'target="_blank" rel="noopener"'} style="text-decoration:none">🏠 본부</a>`:''}`;
+ t.querySelector('#carTl').onclick=e=>{e.stopPropagation();openCode(titleR)};const rc=t.querySelector('#carRec');if(rc)rc.onclick=e=>{e.stopPropagation();openMyCode()};t.querySelector('#carTd').onclick=e=>{e.stopPropagation();openDex()}}
+/* 교사 모드 */
+function teacher(){const tb=document.querySelector('#tmod .tbox');if(!tb||tb.querySelector('.car-tc'))return;const d=document.createElement('div');d.className='car-tc';d.style.cssText='margin-top:12px;padding-top:10px;border-top:2px dashed #888;text-align:left';
+ d.innerHTML=`<b>학생 코드 확인</b><p style="margin:4px 0;font-size:13px">학생의 이어하기 코드를 넣으면 배지·등급·보수를 볼 수 있어요. (이 기기 기록은 바뀌지 않아요)</p><div style="display:flex;gap:6px"><input id="carTi" maxlength="40" placeholder="XXXX-XXXX-…" style="flex:1;font:900 16px ui-monospace,monospace;padding:6px;border:2px solid #000;border-radius:8px;text-transform:uppercase"><button type="button" class="car-btn" id="carTk">확인</button></div><div id="carTo"></div>`;
+ tb.appendChild(d);d.querySelector('#carTk').onclick=()=>{const e=dec(d.querySelector('#carTi').value),o=d.querySelector('#carTo');if(!e){o.innerHTML='<p style="color:#c01818;font-weight:900">올바른 코드가 아니에요.</p>';return}
+  o.innerHTML=`<table class="car-tt"><tr><th>스테이지</th><th>등급</th><th>기록 보수</th></tr>${JOBS.map((j,i)=>`<tr><td>${j[0]} ${j[1]}</td><td>${e.g[i]?GR[e.g[i]]:'미완주'}</td><td>${(e.c[i]*UNIT).toLocaleString()}</td></tr>`).join('')}</table><p style="margin:6px 0 0;font-size:13px">사무실 등급 ${rank(e)} · 평판 ⭐${stars(e)} · 아이템 ${ITEMS.filter((x,i)=>hasI(e,i)).length}개 · 보유 보수 ${wallet(e).toLocaleString()}</p>`}}
+/* 시작 */
+function init(o){cfg=o;const X=window.__SFX||{};ST=o.stage;load();addCss();hud=document.createElement('div');hud.className='car-hud';document.body.appendChild(hud);hudR();
+ (o.good||[]).forEach(n=>{const f=X[n];if(typeof f==='function')X[n]=function(){const r=f.apply(X,arguments);hit(true);return r}});
+ (o.bad||[]).forEach(n=>{const f=X[n];if(typeof f==='function')X[n]=function(){const r=f.apply(X,arguments);hit(false);return r}});
+ document.addEventListener('pointerdown',e=>{lastXY=[e.clientX,e.clientY]},true);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&(o.restartIds||[]).includes(b.id)&&!b.disabled)restart()},true);
+ titleR();teacher();try{autoTop(o)}catch(e){}try{extras(o)}catch(e){}}
+/* 사연 건너뛰기(통과한 스테이지만) · 힌트 */
+const HINTC=20;
+function extras(o){const sk=document.createElement('button');sk.type='button';sk.id='carSkip';sk.className='car-skip';sk.innerHTML='⏭ 사연 건너뛰기<small>이미 통과한 스테이지</small>';sk.hidden=true;document.body.appendChild(sk);
+ sk.addEventListener('click',e=>{e.stopPropagation();try{window.__skipStory&&window.__skipStory()}catch(x){}});
+ const hp=document.createElement('div');hp.id='carHint';hp.className='car-hint';hp.hidden=true;document.body.appendChild(hp);
+ const hb=document.createElement('button');hb.type='button';hb.id='carHb';hb.className='car-hb';hb.textContent=`💡 힌트 (💰${HINTC})`;hb.setAttribute('aria-label',`힌트 보기, 보수 ${HINTC} 사용`);
+ hb.addEventListener('click',e=>{e.stopPropagation();openHint()});
+ setInterval(()=>{document.querySelectorAll('.kc:not(.done) .ck').forEach(e=>{if(/눌러서 확인/.test(e.textContent))e.textContent='👆 눌러서 펼치기'});const on=!!(D.g[ST-1]>0&&window.__storyOn&&window.__storyOn());if(sk.hidden===on)sk.hidden=!on;
+  const host=o.hintHost&&document.querySelector(o.hintHost);if(host&&hb.parentNode!==host)host.appendChild(hb);
+  const show=!R.done&&!(window.__storyOn&&window.__storyOn())&&!document.querySelector('.ov.on');if(hb.hidden===show)hb.hidden=!show},300)}
+function openHint(){const hp=document.getElementById('carHint');if(!hp||!KITS[ST-1])return;try{window.tPause&&window.tPause()}catch(e){}try{window.__hintPause&&window.__hintPause()}catch(e){}
+ const cost=Math.min(HINTC,R.coins);const close=()=>{hp.hidden=true;try{window.tResume&&window.tResume()}catch(x){}};
+ hp.innerHTML=`<div class="car-hin"><h3>💡 힌트를 볼까요?</h3><p class="car-sub">${cost?`힌트를 보면 보수 <b>💰${cost}</b>이(가) 빠져요. (지금 보수 💰${R.coins.toLocaleString()})`:'지금은 보수가 없어서 힌트를 무료로 볼 수 있어요.'}</p><p class="car-sub">힌트에는 정답이 나오지 않아요. 대신 이 스테이지에서 쓰는 <b>법 규칙</b>을 보여 줘요. 지금 문제를 그 규칙에 하나씩 맞춰 보면 답을 찾을 수 있어요.</p><div class="car-row"><button type="button" class="car-btn" id="carHy">${cost?`💰${cost} 쓰고 힌트 보기`:'힌트 보기'}</button><button type="button" class="car-btn alt" id="carHn">그만두기</button></div></div>`;
+ hp.hidden=false;hp.scrollTop=0;hp.onclick=e=>e.stopPropagation();hp.querySelector('#carHn').onclick=e=>{e.stopPropagation();close()};
+ hp.querySelector('#carHy').onclick=e=>{e.stopPropagation();const paid=Math.min(HINTC,R.coins);R.coins-=paid;save();hudR();
+ hp.innerHTML=`<div class="car-hin"><h3>💡 힌트 · 이 스테이지의 법 규칙</h3><p class="car-sub">${paid?`보수 💰${paid}을(를) 썼어요. `:''}아래 규칙 가운데 지금 문제에 맞는 것을 찾아보세요.</p>${KITS[ST-1].map(k=>`<div class="car-hk"><b>${k[0]}</b><p>${k[1]}</p><small>📘 ${k[2]}</small></div>`).join('')}<button type="button" class="car-btn" id="carHx">닫고 계속하기</button></div>`;
+ hp.scrollTop=0;hp.querySelector('#carHx').onclick=e=>{e.stopPropagation();close()}}}
+function hub(o){cfg=o;ST=0;load();addCss();const el=document.querySelector(o.mount);if(el){el.innerHTML='';el.appendChild(box(null))}teacher();if(o.onChange)o.onChange(D)}
+/* 새 화면이 나오면 게임 맨 위로 (같은 화면 안의 선택은 그대로) */
+function autoTop(o){if(!o.topAnchor)return;const go=()=>{const a=document.querySelector(o.topAnchor);if(!a)return;const r=a.getBoundingClientRect();if(Math.abs(r.top)>8){try{window.scrollTo({top:Math.max(0,scrollY+r.top-4),behavior:'smooth'})}catch(e){window.scrollTo(0,Math.max(0,scrollY+r.top-4))}}};
+ const sc=o.screen&&document.querySelector(o.screen);let last=null;
+ if(sc&&window.MutationObserver)new MutationObserver(ms=>{if(!ms.some(m=>m.type==='childList'&&m.target===sc))return;const sg=((sc.querySelector(o.sig||'h2,h3')||{}).textContent||'').trim();if(sg===last)return;last=sg;sc.classList.remove('car-enter');void sc.offsetWidth;sc.classList.add('car-enter');setTimeout(go,40)}).observe(sc,{childList:true});
+ document.querySelectorAll('.ov').forEach(ov=>{let was=ov.classList.contains('on');if(window.MutationObserver)new MutationObserver(()=>{const on=ov.classList.contains('on');try{hudR()}catch(e){}if(on&&!was){ov.scrollTop=0;ov.classList.remove('car-enter');void ov.offsetWidth;ov.classList.add('car-enter');if(getComputedStyle(ov).position!=='fixed')setTimeout(go,40)}was=on}).observe(ov,{attributes:true,attributeFilter:['class']})})}
+function board(el){if(!el)return;const my=String(LSr('bdf_cls')||'').trim();
+ el.innerHTML=`<p class="car-sub" style="margin:0 0 8px">최종 코드를 제출한 학생들로 <b>반 평균</b>을 비교해요. 이름과 개인 점수는 보이지 않아요.</p><button type="button" class="car-btn" id="carRk">🔄 순위 불러오기</button><div id="carRkO" class="car-rko"></div><p id="carRkL" hidden style="margin:8px 0 0"><a href="${SUBMIT}?action=rank" target="_blank" rel="noopener" class="car-btn" style="text-decoration:none;display:inline-block">↗ 새 창에서 순위 보기</a></p>`;
+ el.querySelector('#carRk').onclick=()=>{const o=el.querySelector('#carRkO'),lk=el.querySelector('#carRkL');o.textContent='불러오는 중…';const cb='__bdfRk'+Date.now();let done=false;const s=document.createElement('script');
+  const end=()=>{done=true;try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()};const fail=m=>{if(done)return;end();o.textContent=m||'여기서는 순위를 불러오지 못했어요. 아래 버튼을 누르세요.';lk.hidden=false};
+  const tm=setTimeout(()=>fail(),8000);
+  window[cb]=r=>{if(done)return;clearTimeout(tm);end();if(!r||!r.ok){o.textContent='순위를 불러오지 못했어요.';lk.hidden=false;return}
+   const L=r.classes||[];o.innerHTML=L.length?`<p style="margin:8px 0 4px;font-size:13px;color:#555">${esc(r.at||'')} 기준</p><table class="car-tt car-rk"><tr><th>순위</th><th>반</th><th>참여</th><th>평균 완주</th><th>전체 완주율</th><th>1인당 S</th></tr>${L.map(x=>`<tr class="${x.cls===my?'me':''}"><td>${x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':x.rank}</td><td><b>${esc(x.cls)}</b>${x.cls===my?' ⭐':''}</td><td>${x.n}명</td><td>${x.avg} / 7</td><td>${x.finRate}%</td><td>${x.sAvg}</td></tr>`).join('')}</table><p style="margin:6px 0 0;font-size:12.5px;color:#555">순위: 평균 완주 스테이지(7개 중) → 전체(7개) 완주율 → 1인당 S등급 순. ⭐ = 우리 반</p>`:'<p>아직 제출한 반이 없어요.</p>'};
+  s.onerror=()=>{clearTimeout(tm);fail()};s.src=SUBMIT+'?action=rank&callback='+cb;document.head.appendChild(s)}}
+window.CAR={moodFail,board,hub,openCode:a=>openCode(()=>{rebox(null);a&&a()}),openDex,openCert,badges:()=>badges(D),rank:()=>rank(D),init,finish,enc,dec,hit,_D:()=>D,_R:()=>R,wallet:()=>wallet(D)};
+})();
+
+CAR.init({hintHost:'.bar',stage:2,topAnchor:'.bar',screen:'#desk',sig:'.nm',next:{url:'stage3.html',label:'다음 스테이지 열기 · STAGE 3'},good:['good'],bad:['bad'],title:'#ovTitle',startBtn:'#bstart',end:'#ovEnd',restartIds:['bstart','again']});
+</script>
+</body>
+</html>
